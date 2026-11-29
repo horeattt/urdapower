@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2c7k2p"
+  "_ping": "mx2c9elf"
  },
  "cats": [
   {
@@ -512,7 +512,7 @@
    "cat": "frigidere",
    "pret": 1650,
    "pretVechi": null,
-   "spec": "320 L",
+   "spec": "348 L",
    "orientativ": true,
    "putere": null,
    "autonomie": null,
@@ -644,5 +644,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2c7k2p"
+ "_mediaVer": "mx2c9elf"
 }
