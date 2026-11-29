@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2dlacp"
+  "_ping": "mx2dlcch"
  },
  "cats": [
   {
@@ -132,6 +132,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx2dokk9hir",
+   "nume": "Combina frigorifica RTS RAC-FSRD358DBE-W",
+   "cat": "frigidere",
+   "pret": 1200,
+   "pretVechi": null,
+   "spec": "268 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD358DBE-W, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Alb",
+   "dotari": "Design modern si ergonomic\nCombina frigorifica RTS RAC-FSRD358DBE-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 268 L\nVolum alimente proaspete:  197 L\nVolum congelator: 71 L\nCapacitate de congelare:  3.5Kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 209 kWh\nTip de racire: Manual\nIluminare LED\nUsa reversibila: Da\nPicioare reglabile: Da\nAgent frigorific: R600a\nClasa climatica: SN/N/ST/T\nNivel de zgomot (dB): ≤ 40\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nSertar congelator (nr.): 3\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 550 × 586 × 1780 mm\nGreutate neta: 49 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2dokk9hir-0-ed7a0010df.jpg",
+    "media/pmx2dokk9hir-1-fb0d65189d.jpg",
+    "media/pmx2dokk9hir-2-06744f0fa7.jpg"
+   ],
+   "img": "media/pmx2dokk9hir-0-ed7a0010df.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx2dl3ewlj7",
    "nume": "Combina frigorifica RTS RAC-FSRD358DBE-S",
@@ -879,5 +902,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2dlacp"
+ "_mediaVer": "mx2dlcch"
 }
