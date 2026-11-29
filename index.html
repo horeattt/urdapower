@@ -684,7 +684,7 @@ const DEFAULTS={
      desc:"Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",dotari:""},
     {id:"p6",nume:"ATV electric",cat:"atv",pret:null,pretVechi:null,putere:null,autonomie:null,viteza:null,faraPermis:false,activ:true,exemplu:true,img:"",
      desc:"Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",dotari:""},
-    {id:"e1",nume:"Frigider combinat",cat:"frigidere",pret:1899,pretVechi:2299,spec:"348 L",orientativ:true,putere:null,autonomie:null,viteza:null,faraPermis:false,activ:true,exemplu:false,img:"asset:e1",
+    {id:"e1",nume:"Frigider combinat",cat:"frigidere",pret:1899,pretVechi:2299,spec:"320 L",orientativ:true,putere:null,autonomie:null,viteza:null,faraPermis:false,activ:true,exemplu:false,img:"asset:e1",
      desc:"Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",dotari:"348 L"},
     {id:"e2",nume:"Mașină de spălat rufe",cat:"spalatoare",pret:1499,pretVechi:1799,spec:"8 kg",orientativ:true,putere:null,autonomie:null,viteza:null,faraPermis:false,activ:true,exemplu:false,img:"asset:e2",
      desc:"Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",dotari:"8 kg"},
@@ -1827,7 +1827,7 @@ function defaultFaraPermis(catId){
 }
 function prodForm(id){
   const defaultCat=(S.cats[0]||{}).id;
-  const p=id?S.products.find(x=>x.id===id):{nume:"",cat:defaultCat,pret:"",pretVechi:"",putere:"",autonomie:"",viteza:25,faraPermis:defaultFaraPermis(defaultCat),activ:true,exemplu:false,img:"",imgs:[],stoc:"in_stoc",desc:"",dotari:""};
+  const p=id?S.products.find(x=>x.id===id):{nume:"",cat:defaultCat,pret:"",pretVechi:"",spec:"",putere:"",autonomie:"",viteza:25,faraPermis:defaultFaraPermis(defaultCat),activ:true,exemplu:false,img:"",imgs:[],stoc:"in_stoc",desc:"",dotari:""};
   const imgs=prodImgs(p);
   const v=x=>x===null||x===undefined?"":esc(x);
   const st=p.stoc||"in_stoc";
@@ -1837,6 +1837,7 @@ function prodForm(id){
    <div class="fld"><label for="pc">Categorie</label><select class="inp" id="pc" name="cat">${S.cats.map(c=>`<option value="${esc(c.id)}" ${p.cat===c.id?"selected":""}>${esc(c.nume)}</option>`).join("")}</select></div></div>
    <div class="f2"><div class="fld"><label for="pp">Preț (lei)</label><input class="inp" id="pp" name="pret" inputmode="numeric" value="${v(p.pret)}" placeholder="gol = preț la cerere"></div>
    <div class="fld"><label for="pv2">Preț vechi (lei), pentru reducere</label><input class="inp" id="pv2" name="pretVechi" inputmode="numeric" value="${v(p.pretVechi)}"></div></div>
+   <div class="fld"><label for="pspec">Specificație pe card (ex: 320 L, 8 kg, 43 inch)</label><input class="inp" id="pspec" name="spec" value="${v(p.spec)}" placeholder="Lasă gol ca să nu apară pe card"><p class="hint">Apare ca etichetă pe produs (ex. „320 L”). Șterge textul și salvează ca să dispară.</p></div>
    <div class="f3"><div class="fld"><label for="pw">Putere motor (W)</label><input class="inp" id="pw" name="putere" inputmode="numeric" value="${v(p.putere)}"></div>
    <div class="fld"><label for="pa">Autonomie (km)</label><input class="inp" id="pa" name="autonomie" inputmode="numeric" value="${v(p.autonomie)}"></div>
    <div class="fld"><label for="ps">Viteză maximă (km/h)</label><input class="inp" id="ps" name="viteza" inputmode="numeric" value="${v(p.viteza)}"></div></div>
@@ -1992,7 +1993,7 @@ document.addEventListener("submit",e=>{
     if(pv!==null&&pret!==null&&pv<=pret){$("#perr").textContent="Prețul vechi trebuie să fie mai mare decât prețul actual.";return}
     const imgs=currentImgs();
     const stoc=(d.stoc in STOC_MAP)?d.stoc:"in_stoc";
-    const o={nume:d.nume.trim(),cat:d.cat,pret,pretVechi:pv,putere:numOrNull(d.putere),autonomie:numOrNull(d.autonomie),viteza:numOrNull(d.viteza),desc:d.desc.trim(),dotari:d.dotari.trim(),faraPermis:!!d.faraPermis,activ:!!d.activ,exemplu:!!d.exemplu,imgs,img:imgs[0]||"",stoc};
+    const o={nume:d.nume.trim(),cat:d.cat,pret,pretVechi:pv,spec:(d.spec||"").trim(),putere:numOrNull(d.putere),autonomie:numOrNull(d.autonomie),viteza:numOrNull(d.viteza),desc:d.desc.trim(),dotari:d.dotari.trim(),faraPermis:!!d.faraPermis,activ:!!d.activ,exemplu:!!d.exemplu,imgs,img:imgs[0]||"",stoc};
     const id=f.dataset.id;if(id)Object.assign(S.products.find(x=>x.id===id),o);else S.products.unshift(Object.assign({id:uid("p")},o));
     pendingImgs=undefined;
     if(save("Produs salvat")){closeModal();renderAdmin()}
