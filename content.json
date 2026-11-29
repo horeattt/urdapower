@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23g86p"
+  "_ping": "mx23g9ri"
  },
  "cats": [
   {
@@ -126,6 +126,28 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx23jz9usym",
+   "nume": "Frigider Side By Side RTS RAC-FSBS501WP-S",
+   "cat": "frigidere",
+   "pret": null,
+   "pretVechi": null,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Frigider Side By Side RTS RAC-FSBS501WP-S, 473 L, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 178.5cm, Argintiu",
+   "dotari": "Frigider Side by side RTS RAC-FSBS501WP-S, 473 L, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 178.5cm, Argintiu\n\nDesign modern si ergonomic\n\nFrigider Side by side RTS RAC-FSBS501WP-S este o solutie ideala pentru familii numeroase, birouri, case de vacanta sau pensiuni, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, frigiderul iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nMulti Flow\n\nSistemul Multi Flow distribuie uniform aerul rece in toate compartimentele combinei frigorifice prin intermediul mai multor orificii de ventilatie. Astfel, temperatura ramane constanta pe fiecare raft, alimentele sunt racite mai rapid, iar prospetimea lor este pastrata pentru mai mult timp. In plus, circulatia uniforma a aerului contribuie la reducerea fluctuatiilor de temperatura cauzate de deschiderea frecventa a usii.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul inteligent cu ecran tactil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nFunctii principale:\n\nSmart Mode (Mod Inteligent) - Regleaza automat temperatura in functie de temperatura ambientala si de conditiile din interiorul aparatului, pentru o functionare optima si un consum redus de energie.\n\nQuick Cooling (Racire Rapida) - Reduce rapid temperatura din compartimentul combinei frigorifice, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive. Sunt disponibile doua programe: 6 ore sau 48 de ore.\n\nHoliday Mode (Mod Vacanta) - Optimizeaza automat temperatura in timpul perioadelor de absenta, reducand consumul de energie si mentinand aparatul in conditii optime de functionare.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 473 L\n\nVolum alimente proaspete:  275 L\n\nVolum congelator: 198 L\n\nCapacitate de congelare: 9 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 305 kWh\n\nTip de racire: Total No Frost\n\nIluminare Smart LED\n\nMulti Flow\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST/T\n\nNivel de zgomot (dB): ≤ 42\n\nClasă de emisii de zgomot: D\n\nRaft frigider(nr.): 3\n\nRaft usa frigider (nr.):  3\n\nSertar legume (nr.): 2\n\nRaft congelator (nr.): 3+1\n\nRaft usa congelator (nr.): 3\n\nSertar congelator (nr.): 2\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 833 × 670 × 1785 mm\n\nGreutate neta: 75 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx23jz9usym-0-dde71fd172.jpg",
+    "media/pmx23jz9usym-1-3ed411b58d.jpg",
+    "media/pmx23jz9usym-2-c527fd75ca.jpg"
+   ],
+   "img": "media/pmx23jz9usym-0-dde71fd172.jpg",
+   "stoc": "la_furnizor"
+  },
   {
    "id": "pmx239808flz",
    "nume": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX",
@@ -720,5 +742,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23g86p"
+ "_mediaVer": "mx23g9ri"
 }
