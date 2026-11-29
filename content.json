@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23m6rc"
+  "_ping": "mx23mw0v"
  },
  "cats": [
   {
@@ -168,26 +168,6 @@
     "media/pmx239808flz-2-d23eb388f8.jpg"
    ],
    "img": "media/pmx239808flz-0-8b8c99f036.jpg",
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "pmx064skwaq2",
-   "nume": "Bshss",
-   "cat": "tricicluri",
-   "pret": 9999999,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": 25,
-   "desc": "",
-   "dotari": "",
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmx064skwaq2-0-ed1bafc5c4.jpg"
-   ],
-   "img": "media/pmx064skwaq2-0-ed1bafc5c4.jpg",
    "stoc": "in_stoc"
   },
   {
@@ -722,5 +702,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23m6rc"
+ "_mediaVer": "mx23mw0v"
 }
