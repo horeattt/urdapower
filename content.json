@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx24ek7w"
+  "_ping": "mx24enmw"
  },
  "cats": [
   {
@@ -531,9 +531,9 @@
   },
   {
    "id": "e6",
-   "nume": "Televizor LED 43 inch",
+   "nume": "Televizor LED Smart VORTEX V32H501VS, HD, 81cm",
    "cat": "tv",
-   "pret": 1299,
+   "pret": 700,
    "pretVechi": 1599,
    "spec": "43 inch",
    "orientativ": true,
@@ -543,11 +543,13 @@
    "faraPermis": false,
    "activ": true,
    "exemplu": false,
-   "img": "asset:e6",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "43 inch",
+   "img": "media/e6-0-7280999f71.jpg",
+   "desc": "Televizor LED Smart VORTEX V32H501VS, HD, 81cm, margini subtiri, sistem operare VIDAA, Amazon Prime, Disney+, HBO Max, Netflix, YouTube",
+   "dotari": "Ecran de inalta claritate\n\nTelevizoarele VORTEX dispun de ecrane performante, capabile sa redea imaginile cu o claritate excelenta si cu un nivel ridicat de detaliu. Fie ca urmaresti un film, un meci sau un documentar, te vei bucura de o experienta vizuala captivanta, cu culori vii si contururi bine definite. Acest tip de ecran este ideal pentru cei care isi doresc o calitate vizuala superioara si un plus de realism in fiecare scena vizionata.\n\nSistem de operare VIDAA\n\nTelevizoarele Smart Vortex vin cu sistemul de operare VIDAA, care ofera acces rapid, facil, personalizat si intuitiv la aplicatiile de streaming favorite, precum Netflix, YouTube, Disney, Prime, Antena play, Voyo, MAX. Dar si aplicatii pentru screen mirror, magazin de aplicatii personalizat si multe altele.\n\nAjutat de un sistem dezvoltat si de un design inteligent, televizorul face profilul tau urmarind intotdeauna ceea ce iti place si afiseaza preferintele tale pe ecranul principal. Este vorba despre adaptarea continutului dupa placul tau. In esenta, totul este pentru tine.\n\nSunetul de exceptie completeaza experienta vizuala!\n\nSunetul surround se completeaza perfect cu experienta vizuala. Transforma-ti sufrageria in propriul cinematograf si bucura-te de sunetul tridimensional de inalta fidelitate redat fie prin boxele televizorului, soundbar sau prin sistemele 5.1 sau 7.1.\n\nUrmareste cele mai noi productii video si lasa-te captivat de culorile si contrastul natural completat de claritatea fundalului sonor. Fie ca asculti muzica sau joci jocuri video, efectele surround vor fi redate cat mai aproape de realitate.\n\nContrast ridicat\n\nDescoperiti detaliile dramatice ale umbrelor si profunzimea de camp.\n\nAlbul este mai stralucitor, negrul este mai intunecat si mai bogat, iar celelalte culori sunt indraznete si vii. Televizorul Vortex va permite sa descoperiti mai multe detalii in umbre si culori vii si reale pentru tot continutul video preferat.\n\nEmotie prin culoare!\n\nAdaptat pentru orice tip de imagine!\n\nPentru rezultate deosebite ale imaginii si sunetului, poti ajusta setarile video/ audio direct din telecomanda in functie de tipul programului pe care il urmaresti.\n\nAi optiuni diverse de balansare a imaginii si reglare a sunetului daca urmaresti un film, o emisiune, un eveniment sportiv sau te joci pe consola.\n\nBucura-te de calitatea imaginilor. Televizorul beneficieaza de o tehnologie de imbunatatire automata a culorilor si a contrastului. Timpul mic de raspuns ofera cursivitate si dinamica cinematografica imaginilor redate.\n\nFie ca te joci sau urmaresti un film, esti mereu transpus in mijlocului actiunii datorita imaginilor redate cat mai aproape de realitat.\n\nO imagine frumoasa din toate unghiurile\n\nIndiferent unde alegeti sa va asezati in sufragerie, experienta vizuala ramane la fel de captivanta si clara. Unghiul larg de vizualizare al televizorului asigura o calitate constanta a imaginii, fara distorsiuni sau pierderi de culoare, chiar si atunci cand priviti din lateral. Acest avantaj transforma fiecare colt al camerei intr-un loc perfect pentru vizionare, astfel incat intreaga familie sau grupul de prieteni sa se poata bucura impreuna de filme, meciuri sau emisiuni preferate. Tehnologia avansata a panoului permite pastrarea culorilor vii, a contrastului bine definit si a detaliilor fine din orice pozitie, oferind o experienta cinematografica autentica in confortul propriei case. Cu acest televizor, fiecare loc devine cel mai bun loc din casa\n\nDesign elegant cu rama subtire pentru o experienta captivanta\n\nTelevizorul impresioneaza printr-un design modern si minimalist, evidentiat de rama sa extrem de subtire, care aproape ca dispare din campul vizual. Aceasta caracteristica nu doar ca adauga un plus de eleganta incaperii, dar contribuie si la maximizarea suprafetei de afisare. Imaginea pare sa se extinda dincolo de marginile ecranului, oferind o senzatie de profunzime si imersiune greu de egalat. Atunci cand urmariti un film, un documentar sau un eveniment sportiv, totul pare mai real, mai aproape, mai intens. Estetica fara compromisuri transforma televizorul intr-un element decorativ discret, care se integreaza armonios in orice stil de amenajare, fie ca vorbim de un living clasic sau de unul contemporan. Cu o astfel de rama ingusta, accentul cade pe ceea ce conteaza cu adevarat: imaginea spectaculoasa care va acapareaza privirea.",
    "imgs": [
-    "asset:e6"
+    "media/e6-0-7280999f71.jpg",
+    "media/e6-1-1ded3bee65.jpg",
+    "media/e6-2-5ccd190def.jpg"
    ],
    "stoc": "in_stoc"
   }
@@ -641,5 +643,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx24ek7w"
+ "_mediaVer": "mx24enmw"
 }
