@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23pwx5"
+  "_ping": "mx23pzcy"
  },
  "cats": [
   {
@@ -323,28 +323,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e2",
-   "nume": "Mașină de spălat rufe",
-   "cat": "spalatoare",
-   "pret": 1499,
-   "pretVechi": 1799,
-   "spec": "8 kg",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e2",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "8 kg",
-   "imgs": [
-    "asset:e2"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e4",
    "nume": "Cuptor electric",
    "cat": "cuptoare",
@@ -497,6 +475,28 @@
     "asset:e10"
    ],
    "stoc": "in_stoc"
+  },
+  {
+   "id": "e2",
+   "nume": "Mașină de spălat rufe",
+   "cat": "spalatoare",
+   "pret": 1499,
+   "pretVechi": 1799,
+   "spec": "8 kg",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e2",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "8 kg",
+   "imgs": [
+    "asset:e2"
+   ],
+   "stoc": "in_stoc"
   }
  ],
  "posts": [
@@ -588,5 +588,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23pwx5"
+ "_mediaVer": "mx23pzcy"
 }
