@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx068uw3"
+  "_ping": "mx234nl4"
  },
  "cats": [
   {
@@ -126,6 +126,28 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx239808flz",
+   "nume": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX",
+   "cat": "frigidere",
+   "pret": 3000,
+   "pretVechi": null,
+   "putere": null,
+   "autonomie": null,
+   "viteza": 25,
+   "desc": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX, 493L (320L + 173L), Clasa E, Total No Frost, Zona MOIST, Display Digital, Smart Control, Compresor Cu Invertor, H 192 cm, Culoare Inox",
+   "dotari": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX, 493L (320L + 173L), Clasa E, Total No Frost, Zona MOIST, Display Digital, Smart Control, Compresor Cu Invertor, H 192 cm, Culoare Inox\n\nSpațiu generos, organizare inteligentă și design premium\n\nCombina frigorifică RTS RAC-FSRM507WP-INOX este alegerea ideală pentru familiile care își doresc un frigider încăpător, bine compartimentat și cu un design modern.\n\nCu o capacitate totală de 493 litri, dintre care 320 litri pentru frigider și 173 litri pentru congelator, modelul oferă suficient spațiu pentru cumpărăturile întregii familii, fără să faci compromisuri atunci când vine vorba de organizare.\n\n493 litri pentru tot ce ai nevoie\n\nCompartimentul frigorific de 320 litri oferă rafturi generoase și multiple spații de depozitare pe uși, astfel încât alimentele și băuturile să fie ușor de organizat și accesat.\n\nInteriorul este conceput pentru a valorifica eficient spațiul disponibil, indiferent dacă depozitezi recipiente mari, sticle, fructe și legume sau cumpărăturile pentru întreaga săptămână.\n\nConvertible Zone & Smart Zone\n\nÎn partea inferioară a frigiderului sunt integrate două compartimente dedicate, Convertible Zone și Smart Zone, care contribuie la o organizare mai eficientă a diferitelor categorii de alimente.\n\nAstfel, poți păstra separat produsele pe care le folosești frecvent și îți poți organiza frigiderul mult mai ușor.\n\nZonă MOIST pentru alimente proaspete\n\nZona MOIST este concepută pentru gestionarea umidității în spațiul destinat alimentelor proaspete, contribuind la crearea unor condiții potrivite pentru depozitarea fructelor și legumelor.\n\nCongelator de 173L, foarte bine compartimentat\n\nCongelatorul nu oferă doar o capacitate generoasă de 173 litri, ci și o compartimentare practică.\n\nPe lângă sertarele încăpătoare, acesta dispune și de raft superior, oferindu-ți mai multe posibilități de organizare. Poți separa mai ușor carnea, legumele congelate, înghețata sau produsele pe care vrei să le ai rapid la îndemână.\n\nDesign INOX și display digital\n\nFinisajul INOX îi oferă combinei frigorifice un aspect elegant și modern, potrivit atât pentru bucătăriile minimaliste, cât și pentru cele clasice.\n\nPe partea frontală este integrat un display digital, care completează aspectul premium al aparatului și permite accesul rapid la funcțiile disponibile.\n\nUn frigider creat pentru familiile care au nevoie de spațiu\n\nCu 493 litri capacitate totală, compartimentare generoasă, congelator bine organizat, zone dedicate pentru depozitarea alimentelor și un design modern INOX, RTS RAC-FSRM507WP-INOX combină spațiul, funcționalitatea și aspectul premium într-un singur aparat electrocasnic.\n\nPe scurt: mult spațiu, mai multă ordine și un design care se integrează perfect într-o bucătărie modernă.\n\nSpecificatii:\n\nVolum total de stocare: 493 L\n\nVolum alimente proaspete: 320 L\n\nVolum congelator: 173 L\n\nClasă de eficiență energetică: EU E\n\nCapacitate de congelare: 9 kg/24h\n\nTip de răcire: Total No Frost\n\nUșă reversibilă: Nu\n\nPicior reglabil: Da\n\nMâner: Încastrat\n\nCuloare: Inox\n\nAgent frigorific: R600a\n\nClasă de emisii de zgomot: C\n\nRaft (nr.): 3 / Raft ușă (nr.): 6\n\nSertar legume (nr.): 2 / Capac sertar legume (nr.): 1\n\nSertar congelator (nr.): 1\n\nDimensiuni produs (L×A×H): 835 × 600 × 1920 mm\n\nGreutate netă: 93 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx239808flz-0-d23eb388f8.jpg",
+    "media/pmx239808flz-1-706b9c9310.jpg",
+    "media/pmx239808flz-2-d23eb388f8.jpg"
+   ],
+   "img": "media/pmx239808flz-0-d23eb388f8.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx068r9g9yq",
    "nume": "Dhdjdkdk",
@@ -698,5 +720,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx068uw3"
+ "_mediaVer": "mx234nl4"
 }
