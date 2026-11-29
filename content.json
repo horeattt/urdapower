@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2d0qh8"
+  "_ping": "mx2d0t9r"
  },
  "cats": [
   {
@@ -132,6 +132,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx2d36jzld7",
+   "nume": "Frigider cu doua usi RTS RAC-FSRD420WTAPE-S",
+   "cat": "frigidere",
+   "pret": 1600,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Frigider cu doua usi RTS RAC-FSRD420WTAPE-S, 329L (252L+77L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Compresor Cu Invertor, H 166.4 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\nFrigiderul RAC-FSRD420WTAPE-S este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, frigiderul iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nFrigiderul este incadrat in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 329 L\nVolum alimente proaspete: 252 L\nVolum congelator: 77 L\nCapacitate de congelare: 4 kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 224 kWh\nTip de răcire: Total No Frost\nIluminare LED\nUsa reversibila: Da\nPicioare reglabile: Da\nAgent frigorific: R600a\nClasa climatica: ST/T\nNivel de zgomot (dB): ≤ 40\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nRaft congelator (nr.): 1\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 595 × 644 × 1664 mm\nGreutate neta: 53 Kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2d36jzld7-0-770ba49897.jpg",
+    "media/pmx2d36jzld7-1-9f28249e6c.jpg",
+    "media/pmx2d36jzld7-2-50c16ad83e.jpg"
+   ],
+   "img": "media/pmx2d36jzld7-0-770ba49897.jpg",
+   "stoc": "la_furnizor"
+  },
   {
    "id": "pmx2d0k54x7x",
    "nume": "Combina frigorifica RTS RAC-FSRD355CBE-I",
@@ -695,5 +718,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2d0qh8"
+ "_mediaVer": "mx2d0t9r"
 }
