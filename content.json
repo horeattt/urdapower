@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2d0t9r"
+  "_ping": "mx2d3dkv"
  },
  "cats": [
   {
@@ -132,6 +132,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx2d5qb4y4k",
+   "nume": "Combina frigorifica RTS RAC-FSRD355CB1E-W",
+   "cat": "scutere",
+   "pret": 1550,
+   "pretVechi": null,
+   "spec": "290 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD355CB1E-W, 290L (201L+89L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Functie Super Cool si Super Freeze, H 185 cm, Alb",
+   "dotari": "Design modern si ergonomic\n\nCombina frigorifica RTS RAC-FSRD355CB1E-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nSuper Cool (Racire Rapida) - Reduce rapid temperatura din compartimentul frigiderului, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 290 L\n\nVolum alimente proaspete: 201 L\n\nVolum congelator: 89 L\n\nCapacitate de congelare: 6 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 238 kWh\n\nTip de racire: Total No Frost\n\nIluminare LED\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST\n\nNivel de zgomot (dB): ≤ 39\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  3\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 2+1\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 595 × 600 × 1850 mm\n\nGreutate neta: 56 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2d5qb4y4k-0-0da70ed20b.jpg",
+    "media/pmx2d5qb4y4k-1-0febbb019e.jpg",
+    "media/pmx2d5qb4y4k-2-3c4ad1dda2.jpg"
+   ],
+   "img": "media/pmx2d5qb4y4k-0-0da70ed20b.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx2d36jzld7",
    "nume": "Frigider cu doua usi RTS RAC-FSRD420WTAPE-S",
@@ -718,5 +741,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2d0t9r"
+ "_mediaVer": "mx2d3dkv"
 }
