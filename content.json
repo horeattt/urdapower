@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx24h52w"
+  "_ping": "mx24hccv"
  },
  "cats": [
   {
@@ -396,10 +396,10 @@
   },
   {
    "id": "e9",
-   "nume": "Aer condiționat",
+   "nume": "APARAT DE AER CONDITIONAT MULTI SPLIT HEINNER HACMS-HS249912WH++",
    "cat": "clima",
-   "pret": 1699,
-   "pretVechi": 2099,
+   "pret": 4750,
+   "pretVechi": null,
    "spec": "12000 BTU",
    "orientativ": true,
    "putere": null,
@@ -408,13 +408,14 @@
    "faraPermis": false,
    "activ": true,
    "exemplu": false,
-   "img": "asset:e9",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "12000 BTU",
+   "img": "media/e9-0-dbb3064c6d.jpg",
+   "desc": "",
+   "dotari": "Aparat de aer conditionat MULTI SPLIT HEINNER HACMS-HS249912WH++, 24000BTU (2 x 9000 BTU + 1 x 12000 BTU), Clasa energetica: racire A++/incalzire A+, functii: mentinere temperatura 8 grade, Ifeel, Sleep, Smart, Economy, Dimmer, temporizator 24h, auto restart, Alb",
    "imgs": [
-    "asset:e9"
+    "media/e9-0-dbb3064c6d.jpg",
+    "media/e9-1-73aac3b06d.jpg"
    ],
-   "stoc": "in_stoc"
+   "stoc": "lipsa"
   },
   {
    "id": "e7",
@@ -643,5 +644,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx24h52w"
+ "_mediaVer": "mx24hccv"
 }
