@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx24crdi"
+  "_ping": "mx24cvyd"
  },
  "cats": [
   {
@@ -367,28 +367,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e6",
-   "nume": "Televizor LED 43 inch",
-   "cat": "clima",
-   "pret": 1299,
-   "pretVechi": 1599,
-   "spec": "43 inch",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e6",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "43 inch",
-   "imgs": [
-    "asset:e6"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e3",
    "nume": "Aragaz mixt",
    "cat": "aragazuri",
@@ -544,6 +522,28 @@
     "media/e1-2-0569802008.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "e6",
+   "nume": "Televizor LED 43 inch",
+   "cat": "tv",
+   "pret": 1299,
+   "pretVechi": 1599,
+   "spec": "43 inch",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e6",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "43 inch",
+   "imgs": [
+    "asset:e6"
+   ],
+   "stoc": "in_stoc"
   }
  ],
  "posts": [
@@ -635,5 +635,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx24crdi"
+ "_mediaVer": "mx24cvyd"
 }
