@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23nem3"
+  "_ping": "mx23ngmo"
  },
  "cats": [
   {
@@ -276,24 +276,6 @@
     "media/p3-1-4afd67f9d4.jpg",
     "media/p3-2-0ad5077c5f.jpg"
    ],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "p6",
-   "nume": "ATV electric",
-   "cat": "atv",
-   "pret": null,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": true,
-   "img": "",
-   "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
-   "dotari": "testetetete",
-   "imgs": [],
    "stoc": "in_stoc"
   },
   {
@@ -606,5 +588,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23nem3"
+ "_mediaVer": "mx23ngmo"
 }
