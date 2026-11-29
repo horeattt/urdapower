@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2cl6oo"
+  "_ping": "mx2cly5j"
  },
  "cats": [
   {
@@ -152,7 +152,8 @@
     "media/pmx23ylam2nf-2-c95d3e912b.jpg"
    ],
    "img": "media/pmx23ylam2nf-0-997ac770bf.jpg",
-   "stoc": "la_furnizor"
+   "stoc": "la_furnizor",
+   "spec": "320L"
   },
   {
    "id": "pmx23vmn4cws",
@@ -645,5 +646,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2cl6oo"
+ "_mediaVer": "mx2cly5j"
 }
