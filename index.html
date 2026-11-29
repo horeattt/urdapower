@@ -768,10 +768,10 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
 const numOrNull=v=>{v=String(v??"").trim().replace(",",".");if(v==="")return null;const n=Number(v);return isFinite(n)?n:null};
 
 const GH_TOKEN_KEY="urda_gh_token";
-/* Token limitat Contents:Write doar pe horeattt/urdapower — folosit intern de Salvează */
+/* Browser publish DISABLED for security. Content edits via Cursor/GitHub only. */
 const BUILTIN_PUBLISH_TOKEN="";
-/* AES-GCM bundle; se deblochează automat la login admin pe orice dispozitiv */
-const PUB_BUNDLE="AxOmt5PwlQXqZSImulPmJ4tuHBpHpYX27ON4PKirAA42obPoID18BoIOUhCA/2v0YcHw3JsM2ixtFdi4EnKrrihaJhi4hr1nToW/V3hKLilLJh1M";
+const PUBLISH_DISABLED=true;
+const PUBLISH_DISABLED_MSG="Administrarea din browser a fost oprită din motive de securitate. Modificările se fac prin Cursor sau GitHub.";
 const STOC_MAP={in_stoc:["IN STOC","ok"],la_furnizor:["IN STOC LA FURNIZOR","furn"],lipsa:["LIPSA STOC","lipsa"]};
 const QUICK_ICONS=[
   '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
@@ -921,29 +921,14 @@ function pubSnapshot(d){
 }
 function markUnpublished(){HAS_UNPUBLISHED=true}
 let publishTimer=null, publishing=false, tokenHintShown=false, pendingSaveMsg=null;
-function getGhToken(){try{const local=(localStorage.getItem(GH_TOKEN_KEY)||"").trim();if(local)return local}catch(e){}return (BUILTIN_PUBLISH_TOKEN||"").trim()}
-function setGhToken(v){try{v?localStorage.setItem(GH_TOKEN_KEY,v.trim()):localStorage.removeItem(GH_TOKEN_KEY)}catch(e){}}
-function hasPublishToken(){return !!getGhToken().trim()}
-function b64ToBytes(b64){const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
-async function unlockPublishFromLogin(user,pass){
-  try{
-    const raw=b64ToBytes(PUB_BUNDLE);
-    const salt=raw.slice(0,16),iv=raw.slice(16,28),data=raw.slice(28);
-    const enc=new TextEncoder();
-    const base=await crypto.subtle.importKey("raw",enc.encode(String(user).toLowerCase()+":"+String(pass)),"PBKDF2",false,["deriveKey"]);
-    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
-    const token=new TextDecoder().decode(pt).trim();
-    if(!token)return false;
-    setGhToken(token);
-    return true;
-  }catch(e){return false}
+function wipePublishSecrets(){
+  try{localStorage.removeItem(GH_TOKEN_KEY)}catch(e){}
 }
-async function ensurePublishReady(user,pass){
-  if(hasPublishToken())return true;
-  if(user&&pass)return await unlockPublishFromLogin(user,pass);
-  return false;
-}
+function getGhToken(){wipePublishSecrets();return ""}
+function setGhToken(){wipePublishSecrets()}
+function hasPublishToken(){return false}
+async function unlockPublishFromLogin(){wipePublishSecrets();return false}
+async function ensurePublishReady(){wipePublishSecrets();return false}
 function consumeSetupHash(){
   try{
     const h=String(location.hash||"");
@@ -998,6 +983,8 @@ async function sha1Short(bytes){
   return Array.from(new Uint8Array(dig)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,10);
 }
 async function putGithubFile(path, contentB64, message, token){
+  wipePublishSecrets();
+  return {ok:false,err:PUBLISH_DISABLED_MSG,disabled:true};
   const api="https://api.github.com/repos/horeattt/urdapower/contents/"+path;
   const headers={Accept:"application/vnd.github+json","Content-Type":"application/json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
   async function fetchSha(){
@@ -1069,6 +1056,8 @@ async function materializeImages(obj, token){
   return x;
 }
 async function publishToGitHub(contentStr){
+  wipePublishSecrets();
+  return {ok:false,disabled:true,err:PUBLISH_DISABLED_MSG};
   const token=getGhToken().trim();
   if(!token)return {ok:false,needToken:true};
   let parsed;
@@ -1124,7 +1113,7 @@ function queuePublish(){
 async function autoPublish(){
   if(publishing){queuePublish();return}
   if(!hasPublishToken()){
-    LAST_PUBLISH_ERR="Publicarea nu e activă pe acest dispozitiv.";
+    LAST_PUBLISH_ERR=PUBLISH_DISABLED_MSG;
     if(pendingSaveMsg){toast(pendingSaveMsg+" — încă NU e pe linkul public");pendingSaveMsg=null}
     if(!tokenHintShown){tokenHintShown=true;toast("Salvat doar pe telefon. Linkul public nu s-a actualizat.")}
     updatePubBanner();
@@ -1646,17 +1635,17 @@ function openModal(html,narrow){const d=$("#dlg");d.className="dlg"+(narrow?" na
 function closeModal(){$("#modal").classList.remove("on");if(!$("#admin").classList.contains("on"))document.body.style.overflow=""}
 
 /* ============ ADMIN ============ */
-let ADMIN=false;try{ADMIN=sessionStorage.getItem("urda_admin")==="1"}catch(e){}let searchT;
+let ADMIN=false;try{sessionStorage.removeItem("urda_admin")}catch(e){}let searchT;
 let TAB="produse";let pendingImg;
 const TABS=[["produse","Produse"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
 
 function loginDlg(){
-  if(ADMIN){openAdmin();return}
-  openModal(`<button class="x" data-act="close" aria-label="Închide">×</button><h2>Administrare</h2><p class="mut" style="margin:0 0 14px">Autentifică-te pentru a gestiona site-ul.</p>
-  <form id="loginF"><div class="fld"><label for="lu">Utilizator</label><input class="inp" id="lu" autocomplete="username" required></div>
-  <div class="fld"><label for="lp">Parolă</label><input class="inp" id="lp" type="password" autocomplete="current-password" required></div>
-  <div class="err" id="lerr"></div><button class="btn" style="width:100%">Intră în cont</button></form>`,true);
-  setTimeout(()=>$("#lu")&&$("#lu").focus(),50);
+  openModal(`<button class="x" data-act="close" aria-label="Închide">×</button>
+  <h2>Administrare</h2>
+  <p style="margin:0 0 10px;line-height:1.45">Panoul din browser a fost <strong>dezactivat</strong> după auditul de securitate.</p>
+  <p class="mut" style="margin:0 0 10px;line-height:1.45">Parola și cheia de publicare nu mai sunt în pagină. Site-ul public (produse, WhatsApp, calculator) funcționează normal.</p>
+  <p class="mut" style="margin:0 0 14px;line-height:1.45">Pentru modificări de conținut: cere-i agentului Cursor sau editează pe GitHub. Revocă și cheia veche din GitHub (Settings → Developer settings → Personal access tokens).</p>
+  <button class="btn" style="width:100%" data-act="close" type="button">Închide</button>`,true);
 }
 function setAdmin(v){ADMIN=v;try{v?sessionStorage.setItem("urda_admin","1"):sessionStorage.removeItem("urda_admin")}catch(e){}$("#adminPill").classList.toggle("on",v);$("#adminLink").lastChild.textContent=v?" Panou administrare":" Administrare";updatePubBanner()}
 function openAdmin(){
@@ -1976,16 +1965,10 @@ document.addEventListener("input",e=>{
 document.addEventListener("submit",e=>{
   e.preventDefault();const f=e.target;const d=Object.fromEntries(new FormData(f));
   if(f.id==="loginF"){
-    const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
-    if(u==="sebi"&&p==="1977"){
-      (async()=>{
-        const ok=await ensurePublishReady(u,p);
-        if(!ok){$("#lerr").textContent="Autentificare ok, dar publicarea nu s-a putut activa. Reîncearcă.";return}
-        setAdmin(true);closeModal();openAdmin();
-        toast("Bine ai venit — publicare activă pe acest dispozitiv");
-        if(HAS_UNPUBLISHED)queuePublish();
-      })();
-    }else $("#lerr").textContent="Utilizator sau parolă greșită."
+    wipePublishSecrets();
+    if($("#lerr"))$("#lerr").textContent=PUBLISH_DISABLED_MSG;
+    toast(PUBLISH_DISABLED_MSG);
+    return;
   }
   else if(f.id==="prodF"){
     const pret=numOrNull(d.pret),pv=numOrNull(d.pretVechi);
@@ -2038,6 +2021,7 @@ window.addEventListener("resize",()=>{if(window.innerWidth>=900)setMenu(false)})
 $("#nav").addEventListener("click",()=>$("#nav").classList.remove("on"));
 
 (async function boot(){
+  try{wipePublishSecrets()}catch(e){}
   const remote=await fetchRemoteContent();
   const draft=loadDraft();
   LAST_REMOTE=remote;
