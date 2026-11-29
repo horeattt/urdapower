@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2cuox2"
+  "_ping": "mx2cxq3n"
  },
  "cats": [
   {
@@ -132,6 +132,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx2d0k54x7x",
+   "nume": "Combina frigorifica RTS RAC-FSRD355CBE-I",
+   "cat": "scutere",
+   "pret": 1700,
+   "pretVechi": null,
+   "spec": "290 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD355CBE-I, 290L (201L+89L), Clasa E, Total No Frost, Smart Control, Functie Super Cool, Super Freeze, Smart si Holiday, H 185 cm, Culoare Inox",
+   "dotari": "Design modern si ergonomic\nCombina frigorifica RTS RAC-FSRD355CB1E-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul inteligent cu ecran tactil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nFunctii principale:\n\nSmart Mode (Mod Inteligent) - Regleaza automat temperatura in functie de temperatura ambientala si de conditiile din interiorul aparatului, pentru o functionare optima si un consum redus de energie.\n\nSuper Cool (Racire Rapida) - Reduce rapid temperatura din compartimentul frigiderului, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive. Sunt disponibile doua programe: 6 ore sau 48 de ore.\n\nHoliday Mode (Mod Vacanta) - Optimizeaza automat temperatura in timpul perioadelor de absenta, reducand consumul de energie si mentinand aparatul in conditii optime de functionare.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 290 L\nVolum alimente proaspete: 201 L\nVolum congelator: 89 L\nCapacitate de congelare: 6 kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 238 kWh\nTip de racire: Total No Frost\nIluminare Smart LED\nUsa reversibila: Da\nPicioare reglabile: Da\nAgent frigorific: R600a\nClasa climatica: SN/N/ST\nNivel de zgomot (dB): ≤ 39\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nSertar congelator (nr.): 2+1\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 595 × 600 × 1850 mm\nGreutate neta: 56 kg",
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2d0k54x7x-0-8e57e60737.jpg",
+    "media/pmx2d0k54x7x-1-22d236faca.jpg",
+    "media/pmx2d0k54x7x-2-b94d6b0057.jpg"
+   ],
+   "img": "media/pmx2d0k54x7x-0-8e57e60737.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx2cxjq1uqs",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-S",
@@ -672,5 +695,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2cuox2"
+ "_mediaVer": "mx2cxq3n"
 }
