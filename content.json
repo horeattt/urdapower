@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx24enmw"
+  "_ping": "mx24h52w"
  },
  "cats": [
   {
@@ -534,7 +534,7 @@
    "nume": "Televizor LED Smart VORTEX V32H501VS, HD, 81cm",
    "cat": "tv",
    "pret": 700,
-   "pretVechi": 1599,
+   "pretVechi": null,
    "spec": "43 inch",
    "orientativ": true,
    "putere": null,
@@ -643,5 +643,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx24enmw"
+ "_mediaVer": "mx24h52w"
 }
