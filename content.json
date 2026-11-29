@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23p7q4"
+  "_ping": "mx23p9dr"
  },
  "cats": [
   {
@@ -323,28 +323,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e9",
-   "nume": "Aer condiționat",
-   "cat": "clima",
-   "pret": 1699,
-   "pretVechi": 2099,
-   "spec": "12000 BTU",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e9",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "12000 BTU",
-   "imgs": [
-    "asset:e9"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e7",
    "nume": "Cafetieră espresso",
    "cat": "cafea",
@@ -497,6 +475,28 @@
     "asset:e3"
    ],
    "stoc": "in_stoc"
+  },
+  {
+   "id": "e9",
+   "nume": "Aer condiționat",
+   "cat": "clima",
+   "pret": 1699,
+   "pretVechi": 2099,
+   "spec": "12000 BTU",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e9",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "12000 BTU",
+   "imgs": [
+    "asset:e9"
+   ],
+   "stoc": "in_stoc"
   }
  ],
  "posts": [
@@ -588,5 +588,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23p7q4"
+ "_mediaVer": "mx23p9dr"
 }
