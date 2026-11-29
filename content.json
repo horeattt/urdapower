@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2daf5x"
+  "_ping": "mx2dagxh"
  },
  "cats": [
   {
@@ -181,7 +181,7 @@
   {
    "id": "pmx2d5qb4y4k",
    "nume": "Combina frigorifica RTS RAC-FSRD355CB1E-W",
-   "cat": "scutere",
+   "cat": "frigidere",
    "pret": 1550,
    "pretVechi": null,
    "spec": "290 L",
@@ -787,5 +787,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2daf5x"
+ "_mediaVer": "mx2dagxh"
 }
