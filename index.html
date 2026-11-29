@@ -768,10 +768,10 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
 const numOrNull=v=>{v=String(v??"").trim().replace(",",".");if(v==="")return null;const n=Number(v);return isFinite(n)?n:null};
 
 const GH_TOKEN_KEY="urda_gh_token";
-/* Browser publish DISABLED for security. Content edits via Cursor/GitHub only. */
+/* Login: SHA-256(user:pass). GitHub token NEVER in page — only localStorage on admin phone. */
 const BUILTIN_PUBLISH_TOKEN="";
-const PUBLISH_DISABLED=true;
-const PUBLISH_DISABLED_MSG="Administrarea din browser a fost oprită din motive de securitate. Modificările se fac prin Cursor sau GitHub.";
+const ADMIN_LOGIN_HASH="42a9b2181bb257b1f36a43c3a309f1e4f56a62498b4dc990937722c4c180eb84";
+let loginFails=0, loginLockUntil=0;
 const STOC_MAP={in_stoc:["IN STOC","ok"],la_furnizor:["IN STOC LA FURNIZOR","furn"],lipsa:["LIPSA STOC","lipsa"]};
 const QUICK_ICONS=[
   '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
@@ -816,7 +816,7 @@ function updatePubBanner(){
   }
   if(ADMIN&&!hasPublishToken()){
     b.classList.add("on");
-    b.innerHTML=`Publicarea nu e activă pe acest telefon — modificările nu apar pe linkul public. Intră în Administrare și activează publicarea.`;
+    b.innerHTML=`Publicarea nu e activă pe acest telefon — lipește tokenul GitHub în tab-ul <b>Salvare automată</b> (o singură dată).`;
   }else if(ADMIN&&HAS_UNPUBLISHED){
     b.classList.add("on");
     b.innerHTML=`Modificările tale sunt doar pe acest telefon — pe linkul public încă nu apar. <button type="button" data-act="forcepub">Publică acum pe site</button>`;
@@ -921,14 +921,38 @@ function pubSnapshot(d){
 }
 function markUnpublished(){HAS_UNPUBLISHED=true}
 let publishTimer=null, publishing=false, tokenHintShown=false, pendingSaveMsg=null;
-function wipePublishSecrets(){
-  try{localStorage.removeItem(GH_TOKEN_KEY)}catch(e){}
+function getGhToken(){try{return (localStorage.getItem(GH_TOKEN_KEY)||"").trim()}catch(e){return (BUILTIN_PUBLISH_TOKEN||"").trim()}}
+function setGhToken(v){try{v&&String(v).trim()?localStorage.setItem(GH_TOKEN_KEY,String(v).trim()):localStorage.removeItem(GH_TOKEN_KEY)}catch(e){}}
+function hasPublishToken(){return !!getGhToken()}
+async function hashLogin(user,pass){
+  const enc=new TextEncoder();
+  const buf=await crypto.subtle.digest("SHA-256",enc.encode(String(user).trim().toLowerCase()+":"+String(pass)));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-function getGhToken(){wipePublishSecrets();return ""}
-function setGhToken(){wipePublishSecrets()}
-function hasPublishToken(){return false}
-async function unlockPublishFromLogin(){wipePublishSecrets();return false}
-async function ensurePublishReady(){wipePublishSecrets();return false}
+async function checkAdminLogin(user,pass){
+  if(Date.now()<loginLockUntil){
+    const sec=Math.ceil((loginLockUntil-Date.now())/1000);
+    return {ok:false,err:"Prea multe încercări. Așteaptă "+sec+"s."};
+  }
+  const h=await hashLogin(user,pass);
+  if(h===ADMIN_LOGIN_HASH){loginFails=0;return {ok:true}}
+  loginFails++;
+  if(loginFails>=5){loginLockUntil=Date.now()+30000;loginFails=0;return {ok:false,err:"Prea multe încercări. Așteaptă 30s."}}
+  return {ok:false,err:"Utilizator sau parolă greșită."};
+}
+async function ensurePublishReady(){return hasPublishToken()}
+function openPublishSetup(){
+  openModal(`<button class="x" data-act="close" aria-label="Închide">×</button>
+  <h2>Activează publicarea</h2>
+  <p class="mut" style="margin:0 0 12px;line-height:1.45">Ești logat. Ca să apară modificările pe site, lipește o dată un token GitHub pe <b>acest telefon</b> (nu se urcă în pagină).</p>
+  <ol class="mut" style="margin:0 0 12px;padding-left:18px;line-height:1.5">
+    <li>GitHub → Settings → Developer settings → Personal access tokens</li>
+    <li>Generează token cu drept pe repo <b>horeattt/urdapower</b> (Contents: Read and write)</li>
+    <li>Lipește-l mai jos → Activează</li>
+  </ol>
+  <div class="fld"><label for="ghTok">Token GitHub</label><input class="inp" id="ghTok" type="password" autocomplete="off" placeholder="ghp_… sau github_pat_…"></div>
+  <div class="cta" style="margin-top:12px"><button class="btn" type="button" data-act="activatepub">Activează publicarea</button><button class="btn ghost" type="button" data-act="close">Mai târziu</button></div>`,true);
+}
 function consumeSetupHash(){
   try{
     const h=String(location.hash||"");
@@ -983,8 +1007,6 @@ async function sha1Short(bytes){
   return Array.from(new Uint8Array(dig)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,10);
 }
 async function putGithubFile(path, contentB64, message, token){
-  wipePublishSecrets();
-  return {ok:false,err:PUBLISH_DISABLED_MSG,disabled:true};
   const api="https://api.github.com/repos/horeattt/urdapower/contents/"+path;
   const headers={Accept:"application/vnd.github+json","Content-Type":"application/json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
   async function fetchSha(){
@@ -1056,8 +1078,6 @@ async function materializeImages(obj, token){
   return x;
 }
 async function publishToGitHub(contentStr){
-  wipePublishSecrets();
-  return {ok:false,disabled:true,err:PUBLISH_DISABLED_MSG};
   const token=getGhToken().trim();
   if(!token)return {ok:false,needToken:true};
   let parsed;
@@ -1113,7 +1133,7 @@ function queuePublish(){
 async function autoPublish(){
   if(publishing){queuePublish();return}
   if(!hasPublishToken()){
-    LAST_PUBLISH_ERR=PUBLISH_DISABLED_MSG;
+    LAST_PUBLISH_ERR="Publicarea nu e activă pe acest dispozitiv.";
     if(pendingSaveMsg){toast(pendingSaveMsg+" — încă NU e pe linkul public");pendingSaveMsg=null}
     if(!tokenHintShown){tokenHintShown=true;toast("Salvat doar pe telefon. Linkul public nu s-a actualizat.")}
     updatePubBanner();
@@ -1181,8 +1201,9 @@ function activateAutoPublish(){
   if(!v){toast("Lipește tokenul GitHub în câmp, apoi apasă Activează");return}
   setGhToken(v);
   toast("Publicare automată activată");
+  closeModal();
   queuePublish();
-  if(ADMIN)renderAdmin();
+  if(ADMIN){openAdmin();renderAdmin()}
 }
 function prodImgs(p){
   if(!p)return [];
@@ -1635,17 +1656,17 @@ function openModal(html,narrow){const d=$("#dlg");d.className="dlg"+(narrow?" na
 function closeModal(){$("#modal").classList.remove("on");if(!$("#admin").classList.contains("on"))document.body.style.overflow=""}
 
 /* ============ ADMIN ============ */
-let ADMIN=false;try{sessionStorage.removeItem("urda_admin")}catch(e){}let searchT;
+let ADMIN=false;try{ADMIN=sessionStorage.getItem("urda_admin")==="1"}catch(e){}let searchT;
 let TAB="produse";let pendingImg;
 const TABS=[["produse","Produse"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
 
 function loginDlg(){
-  openModal(`<button class="x" data-act="close" aria-label="Închide">×</button>
-  <h2>Administrare</h2>
-  <p style="margin:0 0 10px;line-height:1.45">Panoul din browser a fost <strong>dezactivat</strong> după auditul de securitate.</p>
-  <p class="mut" style="margin:0 0 10px;line-height:1.45">Parola și cheia de publicare nu mai sunt în pagină. Site-ul public (produse, WhatsApp, calculator) funcționează normal.</p>
-  <p class="mut" style="margin:0 0 14px;line-height:1.45">Pentru modificări de conținut: cere-i agentului Cursor sau editează pe GitHub. Revocă și cheia veche din GitHub (Settings → Developer settings → Personal access tokens).</p>
-  <button class="btn" style="width:100%" data-act="close" type="button">Închide</button>`,true);
+  if(ADMIN){openAdmin();return}
+  openModal(`<button class="x" data-act="close" aria-label="Închide">×</button><h2>Administrare</h2><p class="mut" style="margin:0 0 14px">Autentifică-te pentru a gestiona site-ul.</p>
+  <form id="loginF"><div class="fld"><label for="lu">Utilizator</label><input class="inp" id="lu" autocomplete="username" required></div>
+  <div class="fld"><label for="lp">Parolă</label><input class="inp" id="lp" type="password" autocomplete="current-password" required></div>
+  <div class="err" id="lerr"></div><button class="btn" style="width:100%">Intră în cont</button></form>`,true);
+  setTimeout(()=>$("#lu")&&$("#lu").focus(),50);
 }
 function setAdmin(v){ADMIN=v;try{v?sessionStorage.setItem("urda_admin","1"):sessionStorage.removeItem("urda_admin")}catch(e){}$("#adminPill").classList.toggle("on",v);$("#adminLink").lastChild.textContent=v?" Panou administrare":" Administrare";updatePubBanner()}
 function openAdmin(){
@@ -1771,7 +1792,10 @@ function renderAdmin(){
   else if(TAB==="backup"){
     B.innerHTML=`<div class="ahead"><h3>Cum funcționează</h3></div><div class="panel">
       <p style="margin-top:0;font-weight:600;line-height:1.55">Adaugi, modifici sau ștergi → apeși <b>Salvează</b> → aștepți mesajul <b>„pe site — apare și pe linkul public”</b>. Abia atunci se văd modificările pe linkul partajat.</p>
-      <p class="note">${hasPublishToken()?"Publicarea automată este activă pe acest dispozitiv.":"Intră în Administrare cu user/parolă — publicarea se activează automat."}</p>
+      <p class="note">${hasPublishToken()?"Publicarea automată este activă pe acest dispozitiv.":"Publicarea nu e activă pe acest telefon — lipește tokenul GitHub mai jos (o singură dată)."}</p>
+      ${hasPublishToken()?"":`<div class="fld" style="margin-top:12px"><label for="ghTok">Token GitHub (doar pe telefon)</label><input class="inp" id="ghTok" type="password" autocomplete="off" placeholder="ghp_…"><p class="hint">Settings → Developer settings → Personal access tokens · repo horeattt/urdapower · Contents Write</p></div>
+      <div class="cta"><button class="btn" type="button" data-act="activatepub">Activează publicarea</button></div>`}
+      ${hasPublishToken()?`<div class="cta" style="margin-top:10px"><button class="btn ghost" type="button" data-act="cleartoken">Dezactivează publicarea pe telefon</button></div>`:""}
       </div>
       <details class="panel" style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">Opțiuni avansate</summary>
       <div class="cta" style="margin-top:12px"><button class="btn ghost" data-act="export">Descarcă copie .json</button><label class="btn ghost" style="cursor:pointer">Încarcă copie<input type="file" id="impF" accept="application/json,.json" hidden></label><button class="btn ghost" data-act="loaddraft">Draft local</button><button class="btn ghost" data-act="dlcontent">content.json</button><button class="btn danger" data-act="reset">Conținut inițial</button></div></details>`;
@@ -1965,9 +1989,20 @@ document.addEventListener("input",e=>{
 document.addEventListener("submit",e=>{
   e.preventDefault();const f=e.target;const d=Object.fromEntries(new FormData(f));
   if(f.id==="loginF"){
-    wipePublishSecrets();
-    if($("#lerr"))$("#lerr").textContent=PUBLISH_DISABLED_MSG;
-    toast(PUBLISH_DISABLED_MSG);
+    const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
+    (async()=>{
+      const res=await checkAdminLogin(u,p);
+      if(!res.ok){$("#lerr").textContent=res.err;return}
+      setAdmin(true);closeModal();
+      if(!hasPublishToken()){
+        toast("Bine ai venit — activează publicarea pe acest telefon");
+        openPublishSetup();
+      }else{
+        openAdmin();
+        toast("Bine ai venit — publicare activă pe acest dispozitiv");
+        if(HAS_UNPUBLISHED)queuePublish();
+      }
+    })();
     return;
   }
   else if(f.id==="prodF"){
@@ -2021,7 +2056,6 @@ window.addEventListener("resize",()=>{if(window.innerWidth>=900)setMenu(false)})
 $("#nav").addEventListener("click",()=>$("#nav").classList.remove("on"));
 
 (async function boot(){
-  try{wipePublishSecrets()}catch(e){}
   const remote=await fetchRemoteContent();
   const draft=loadDraft();
   LAST_REMOTE=remote;
