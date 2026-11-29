@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2df05y"
+  "_ping": "mx2dh0zs"
  },
  "cats": [
   {
@@ -132,6 +132,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx2dij9ml38",
+   "nume": "Combina frigorifica RTS RAC-FSRD358DBED-W",
+   "cat": "frigidere",
+   "pret": 1250,
+   "pretVechi": null,
+   "spec": "268 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD358DBED-W, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Alb",
+   "dotari": "",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2dij9ml38-0-b7387a859a.jpg",
+    "media/pmx2dij9ml38-1-9088b58d64.jpg",
+    "media/pmx2dij9ml38-2-77f7caead6.jpg"
+   ],
+   "img": "media/pmx2dij9ml38-0-b7387a859a.jpg",
+   "stoc": "la_furnizor"
+  },
   {
    "id": "pmx2dgum9awd",
    "nume": "Combina frigorifica RTS RAC-FSRD341CBY1E-W",
@@ -833,5 +856,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2df05y"
+ "_mediaVer": "mx2dh0zs"
 }
