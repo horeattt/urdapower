@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx2d3dkv"
+  "_ping": "mx2d5wtm"
  },
  "cats": [
   {
@@ -132,6 +132,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx2d7n8de1o",
+   "nume": "Combina frigorifica RTS RAC-FSRD405DBED-S",
+   "cat": "scutere",
+   "pret": 1500,
+   "pretVechi": null,
+   "spec": "296 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": 25,
+   "desc": "Combina frigorifica RTS RAC-FSRD405DBED-S, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\n\nCombina frigorifica RTS RAC-FSRD405DBED-S este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nDozator de apa integrat\n\nBucura-te de acces rapid la apa rece datorita dozatorului de apa integrat. Acesta iti permite sa iti umpli paharul fara a deschide usa frigiderului, contribuind la mentinerea unei temperaturi constante in interior si la economisirea energiei. Este o solutie practica si confortabila pentru hidratare zilnica, oferind apa rece ori de cate ori ai nevoie.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 296 L\n\nVolum alimente proaspete:  194 L\n\nVolum congelator: 102 L\n\nCapacitate de congelare: 6 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 230 kWh\n\nTip de racire: Manual\n\nIluminare LED\n\nDozator apa\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST\n\nNivel de zgomot (dB): ≤ 40\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  2\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 3\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 600*600*1850 mm\n\nGreutate neta: 60 kg",
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2d7n8de1o-0-d53f65398e.jpg",
+    "media/pmx2d7n8de1o-1-e92e4d14ab.jpg",
+    "media/pmx2d7n8de1o-2-6d57abde55.jpg"
+   ],
+   "img": "media/pmx2d7n8de1o-0-d53f65398e.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx2d5qb4y4k",
    "nume": "Combina frigorifica RTS RAC-FSRD355CB1E-W",
@@ -741,5 +764,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx2d3dkv"
+ "_mediaVer": "mx2d5wtm"
 }
