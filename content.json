@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23mw0v"
+  "_ping": "mx23my50"
  },
  "cats": [
   {
@@ -168,26 +168,6 @@
     "media/pmx239808flz-2-d23eb388f8.jpg"
    ],
    "img": "media/pmx239808flz-0-8b8c99f036.jpg",
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "pmwzk81w50md",
-   "nume": "VSX ROSU",
-   "cat": "scutere",
-   "pret": 3600,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": 25,
-   "desc": "Bsndjsk",
-   "dotari": "",
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmwzk81w50md-0-7f294520f8.jpg"
-   ],
-   "img": "media/pmwzk81w50md-0-7f294520f8.jpg",
    "stoc": "in_stoc"
   },
   {
@@ -702,5 +682,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23mw0v"
+ "_mediaVer": "mx23my50"
 }
