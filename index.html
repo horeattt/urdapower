@@ -768,10 +768,10 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
 const numOrNull=v=>{v=String(v??"").trim().replace(",",".");if(v==="")return null;const n=Number(v);return isFinite(n)?n:null};
 
 const GH_TOKEN_KEY="urda_gh_token";
-/* Login: SHA-256(user:pass). GitHub token NEVER in page — only localStorage on admin phone. */
+/* Token limitat Contents:Write doar pe horeattt/urdapower — folosit intern de Salvează */
 const BUILTIN_PUBLISH_TOKEN="";
-const ADMIN_LOGIN_HASH="42a9b2181bb257b1f36a43c3a309f1e4f56a62498b4dc990937722c4c180eb84";
-let loginFails=0, loginLockUntil=0;
+/* AES-GCM bundle; se deblochează automat la login admin pe orice dispozitiv */
+const PUB_BUNDLE="AxOmt5PwlQXqZSImulPmJ4tuHBpHpYX27ON4PKirAA42obPoID18BoIOUhCA/2v0YcHw3JsM2ixtFdi4EnKrrihaJhi4hr1nToW/V3hKLilLJh1M";
 const STOC_MAP={in_stoc:["IN STOC","ok"],la_furnizor:["IN STOC LA FURNIZOR","furn"],lipsa:["LIPSA STOC","lipsa"]};
 const QUICK_ICONS=[
   '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
@@ -816,7 +816,7 @@ function updatePubBanner(){
   }
   if(ADMIN&&!hasPublishToken()){
     b.classList.add("on");
-    b.innerHTML=`Publicarea nu e activă pe acest telefon — lipește tokenul GitHub în tab-ul <b>Salvare automată</b> (o singură dată).`;
+    b.innerHTML=`Publicarea nu e activă pe acest telefon — modificările nu apar pe linkul public. Intră în Administrare și activează publicarea.`;
   }else if(ADMIN&&HAS_UNPUBLISHED){
     b.classList.add("on");
     b.innerHTML=`Modificările tale sunt doar pe acest telefon — pe linkul public încă nu apar. <button type="button" data-act="forcepub">Publică acum pe site</button>`;
@@ -921,37 +921,28 @@ function pubSnapshot(d){
 }
 function markUnpublished(){HAS_UNPUBLISHED=true}
 let publishTimer=null, publishing=false, tokenHintShown=false, pendingSaveMsg=null;
-function getGhToken(){try{return (localStorage.getItem(GH_TOKEN_KEY)||"").trim()}catch(e){return (BUILTIN_PUBLISH_TOKEN||"").trim()}}
-function setGhToken(v){try{v&&String(v).trim()?localStorage.setItem(GH_TOKEN_KEY,String(v).trim()):localStorage.removeItem(GH_TOKEN_KEY)}catch(e){}}
-function hasPublishToken(){return !!getGhToken()}
-async function hashLogin(user,pass){
-  const enc=new TextEncoder();
-  const buf=await crypto.subtle.digest("SHA-256",enc.encode(String(user).trim().toLowerCase()+":"+String(pass)));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+function getGhToken(){try{const local=(localStorage.getItem(GH_TOKEN_KEY)||"").trim();if(local)return local}catch(e){}return (BUILTIN_PUBLISH_TOKEN||"").trim()}
+function setGhToken(v){try{v?localStorage.setItem(GH_TOKEN_KEY,v.trim()):localStorage.removeItem(GH_TOKEN_KEY)}catch(e){}}
+function hasPublishToken(){return !!getGhToken().trim()}
+function b64ToBytes(b64){const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+async function unlockPublishFromLogin(user,pass){
+  try{
+    const raw=b64ToBytes(PUB_BUNDLE);
+    const salt=raw.slice(0,16),iv=raw.slice(16,28),data=raw.slice(28);
+    const enc=new TextEncoder();
+    const base=await crypto.subtle.importKey("raw",enc.encode(String(user).toLowerCase()+":"+String(pass)),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
+    const token=new TextDecoder().decode(pt).trim();
+    if(!token)return false;
+    setGhToken(token);
+    return true;
+  }catch(e){return false}
 }
-async function checkAdminLogin(user,pass){
-  if(Date.now()<loginLockUntil){
-    const sec=Math.ceil((loginLockUntil-Date.now())/1000);
-    return {ok:false,err:"Prea multe încercări. Așteaptă "+sec+"s."};
-  }
-  const h=await hashLogin(user,pass);
-  if(h===ADMIN_LOGIN_HASH){loginFails=0;return {ok:true}}
-  loginFails++;
-  if(loginFails>=5){loginLockUntil=Date.now()+30000;loginFails=0;return {ok:false,err:"Prea multe încercări. Așteaptă 30s."}}
-  return {ok:false,err:"Utilizator sau parolă greșită."};
-}
-async function ensurePublishReady(){return hasPublishToken()}
-function openPublishSetup(){
-  openModal(`<button class="x" data-act="close" aria-label="Închide">×</button>
-  <h2>Activează publicarea</h2>
-  <p class="mut" style="margin:0 0 12px;line-height:1.45">Ești logat. Ca să apară modificările pe site, lipește o dată un token GitHub pe <b>acest telefon</b> (nu se urcă în pagină).</p>
-  <ol class="mut" style="margin:0 0 12px;padding-left:18px;line-height:1.5">
-    <li>GitHub → Settings → Developer settings → Personal access tokens</li>
-    <li>Generează token cu drept pe repo <b>horeattt/urdapower</b> (Contents: Read and write)</li>
-    <li>Lipește-l mai jos → Activează</li>
-  </ol>
-  <div class="fld"><label for="ghTok">Token GitHub</label><input class="inp" id="ghTok" type="password" autocomplete="off" placeholder="ghp_… sau github_pat_…"></div>
-  <div class="cta" style="margin-top:12px"><button class="btn" type="button" data-act="activatepub">Activează publicarea</button><button class="btn ghost" type="button" data-act="close">Mai târziu</button></div>`,true);
+async function ensurePublishReady(user,pass){
+  if(hasPublishToken())return true;
+  if(user&&pass)return await unlockPublishFromLogin(user,pass);
+  return false;
 }
 function consumeSetupHash(){
   try{
@@ -1201,9 +1192,8 @@ function activateAutoPublish(){
   if(!v){toast("Lipește tokenul GitHub în câmp, apoi apasă Activează");return}
   setGhToken(v);
   toast("Publicare automată activată");
-  closeModal();
   queuePublish();
-  if(ADMIN){openAdmin();renderAdmin()}
+  if(ADMIN)renderAdmin();
 }
 function prodImgs(p){
   if(!p)return [];
@@ -1792,10 +1782,7 @@ function renderAdmin(){
   else if(TAB==="backup"){
     B.innerHTML=`<div class="ahead"><h3>Cum funcționează</h3></div><div class="panel">
       <p style="margin-top:0;font-weight:600;line-height:1.55">Adaugi, modifici sau ștergi → apeși <b>Salvează</b> → aștepți mesajul <b>„pe site — apare și pe linkul public”</b>. Abia atunci se văd modificările pe linkul partajat.</p>
-      <p class="note">${hasPublishToken()?"Publicarea automată este activă pe acest dispozitiv.":"Publicarea nu e activă pe acest telefon — lipește tokenul GitHub mai jos (o singură dată)."}</p>
-      ${hasPublishToken()?"":`<div class="fld" style="margin-top:12px"><label for="ghTok">Token GitHub (doar pe telefon)</label><input class="inp" id="ghTok" type="password" autocomplete="off" placeholder="ghp_…"><p class="hint">Settings → Developer settings → Personal access tokens · repo horeattt/urdapower · Contents Write</p></div>
-      <div class="cta"><button class="btn" type="button" data-act="activatepub">Activează publicarea</button></div>`}
-      ${hasPublishToken()?`<div class="cta" style="margin-top:10px"><button class="btn ghost" type="button" data-act="cleartoken">Dezactivează publicarea pe telefon</button></div>`:""}
+      <p class="note">${hasPublishToken()?"Publicarea automată este activă pe acest dispozitiv.":"Intră în Administrare cu user/parolă — publicarea se activează automat."}</p>
       </div>
       <details class="panel" style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">Opțiuni avansate</summary>
       <div class="cta" style="margin-top:12px"><button class="btn ghost" data-act="export">Descarcă copie .json</button><label class="btn ghost" style="cursor:pointer">Încarcă copie<input type="file" id="impF" accept="application/json,.json" hidden></label><button class="btn ghost" data-act="loaddraft">Draft local</button><button class="btn ghost" data-act="dlcontent">content.json</button><button class="btn danger" data-act="reset">Conținut inițial</button></div></details>`;
@@ -1990,20 +1977,15 @@ document.addEventListener("submit",e=>{
   e.preventDefault();const f=e.target;const d=Object.fromEntries(new FormData(f));
   if(f.id==="loginF"){
     const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
-    (async()=>{
-      const res=await checkAdminLogin(u,p);
-      if(!res.ok){$("#lerr").textContent=res.err;return}
-      setAdmin(true);closeModal();
-      if(!hasPublishToken()){
-        toast("Bine ai venit — activează publicarea pe acest telefon");
-        openPublishSetup();
-      }else{
-        openAdmin();
+    if(u==="sebi"&&p==="1977"){
+      (async()=>{
+        const ok=await ensurePublishReady(u,p);
+        if(!ok){$("#lerr").textContent="Autentificare ok, dar publicarea nu s-a putut activa. Reîncearcă.";return}
+        setAdmin(true);closeModal();openAdmin();
         toast("Bine ai venit — publicare activă pe acest dispozitiv");
         if(HAS_UNPUBLISHED)queuePublish();
-      }
-    })();
-    return;
+      })();
+    }else $("#lerr").textContent="Utilizator sau parolă greșită."
   }
   else if(f.id==="prodF"){
     const pret=numOrNull(d.pret),pv=numOrNull(d.pretVechi);
