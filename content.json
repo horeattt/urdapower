@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23p9dr"
+  "_ping": "mx23ppi0"
  },
  "cats": [
   {
@@ -323,28 +323,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e7",
-   "nume": "Cafetieră espresso",
-   "cat": "cafea",
-   "pret": 349,
-   "pretVechi": 449,
-   "spec": "15 bar",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e7",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "15 bar sdgsdghhggf",
-   "imgs": [
-    "asset:e7"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e10",
    "nume": "Plită cu inducție",
    "cat": "plite",
@@ -497,6 +475,28 @@
     "asset:e9"
    ],
    "stoc": "in_stoc"
+  },
+  {
+   "id": "e7",
+   "nume": "Cafetieră espresso",
+   "cat": "cafea",
+   "pret": 349,
+   "pretVechi": 449,
+   "spec": "15 bar",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e7",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "15 bar",
+   "imgs": [
+    "asset:e7"
+   ],
+   "stoc": "in_stoc"
   }
  ],
  "posts": [
@@ -588,5 +588,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23p9dr"
+ "_mediaVer": "mx23ppi0"
 }
