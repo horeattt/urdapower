@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23o25q"
+  "_ping": "mx23o3k6"
  },
  "cats": [
   {
@@ -279,28 +279,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e4",
-   "nume": "Cuptor electric",
-   "cat": "cuptoare",
-   "pret": 999,
-   "pretVechi": 1299,
-   "spec": "71 L",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e4",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "71 L",
-   "imgs": [
-    "asset:e4"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e5",
    "nume": "Aspirator fără sac",
    "cat": "aspiratoare",
@@ -497,6 +475,28 @@
     "asset:e2"
    ],
    "stoc": "in_stoc"
+  },
+  {
+   "id": "e4",
+   "nume": "Cuptor electric",
+   "cat": "cuptoare",
+   "pret": 999,
+   "pretVechi": 1299,
+   "spec": "71 L",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e4",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "71 L",
+   "imgs": [
+    "asset:e4"
+   ],
+   "stoc": "in_stoc"
   }
  ],
  "posts": [
@@ -588,5 +588,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23o25q"
+ "_mediaVer": "mx23o3k6"
 }
