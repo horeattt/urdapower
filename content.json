@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx23n4q8"
+  "_ping": "mx23n7w9"
  },
  "cats": [
   {
@@ -189,26 +189,6 @@
     "media/pmwzjsy6xmw2-1-ba29cda1ca.jpg"
    ],
    "img": "media/pmwzjsy6xmw2-0-7436ae7578.jpg",
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "pmws98uzvl0b",
-   "nume": "Rdb atv",
-   "cat": "atv",
-   "pret": 4990,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": 25,
-   "desc": "125 cc",
-   "dotari": "Hendndn",
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmws98uzvl0b-0-7e919ee548.jpg"
-   ],
-   "img": "media/pmws98uzvl0b-0-7e919ee548.jpg",
    "stoc": "in_stoc"
   },
   {
@@ -662,5 +642,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx23n4q8"
+ "_mediaVer": "mx23n7w9"
 }
