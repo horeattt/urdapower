@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53twik"
+  "_ping": "mx53u348"
  },
  "cats": [
   {
@@ -509,7 +509,7 @@
   {
    "id": "pmx239808flz",
    "nume": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX",
-   "cat": "frigidere",
+   "cat": "cmx53qkz15l5",
    "pret": 3000,
    "pretVechi": null,
    "putere": null,
@@ -938,5 +938,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53twik"
+ "_mediaVer": "mx53u348"
 }
