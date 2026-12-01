@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53ks96"
+  "_ping": "mx53ly53"
  },
  "cats": [
   {
@@ -132,6 +132,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx53no1mn3r",
+   "nume": "Lada frigorifica RTS RAC-FBD300-W",
+   "cat": "cmx53kaq05xy",
+   "pret": 1000,
+   "pretVechi": null,
+   "spec": "244 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Lada frigorifica RTS RAC-FBD300-W, 244L, Functie Frigider, Clasa E, 6 Niveluri de temperatura + Super, Alb",
+   "dotari": "Lada frigorifica RTS RAC-FBD300-W cu o capacitate de 244 litri este alegerea ideala pentru pastrarea alimentelor congelate in conditii optime. Datorita dimensiunilor compacte, se integreaza cu usurinta in apartamente, case, bucatarii de vara, pensiuni sau spatii comerciale.\n\nFunctie frigider: Asigura conservarea alimentelor prin mentinerea unei temperaturi adecvate, contribuind la pastrarea prospetimii, valorii nutritive si calitatii acestora pentru o perioada indelungata.\n\nCu o capacitate de congelare de 11 kg/24 ore, aceasta permite congelarea rapida a alimentelor proaspete si mentinerea temperaturii optime pentru o perioada indelungata.\n\nControl simplu al temperaturii - Termostatul mecanic permite reglarea usoara a temperaturii in functie de necesitati, oferind o utilizare intuitiva si fiabila.\n\n6 niveluri de temperatura si functie Super pentru racire sau congelare rapida. Permite reglarea usoara a temperaturii in functie de necesitati, oferind flexibilitate pentru pastrarea alimentelor in conditii optime. Functia Super accelereaza procesul de congelare, mentinand prospetimea si calitatea produselor in timp.\n\nConsum optim si agent frigorific - Incadrata in clasa energetica E, lada frigorifica utilizeaza agentul frigorific R600a.\n\nDesign practic - Interiorul din aluminiu embosat este rezistent si usor de curatat, iar sistemul de drenaj faciliteaza procesul de dezghetare. Indicatorul luminos confirma functionarea aparatului, iar condensatorul integrat contribuie la un aspect compact.\n\nSpecificatii:\n\nVolum total de stocare: 244 L\n\nVolum congelator: 244 L\n\nClasă de eficiență energetică: EU E\n\nCapacitate de congelare: 11 kg/24h\n\nClasă de emisii de zgomot: C\n\nCuloare carcasă: Alb / Gri\n\nAgent frigorific: R600a\n\nNumăr de uși: 1\n\nControl temperatură: Mecanic\n\nTip de răcire: Manual\n\nIndicator: Da\n\nDimensiuni produs (L×A×H): 1010 × 563 × 845 mm\n\nGreutate netă: 32 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx53no1mn3r-0-baca8ce305.jpg",
+    "media/pmx53no1mn3r-1-0e74b3bdc6.jpg",
+    "media/pmx53no1mn3r-2-b739a0397a.jpg"
+   ],
+   "img": "media/pmx53no1mn3r-0-baca8ce305.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx2dqqkn3if",
    "nume": "Combina frigorifica RTS BCD258S",
@@ -909,5 +932,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53ks96"
+ "_mediaVer": "mx53ly53"
 }
