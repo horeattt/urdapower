@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53ly53"
+  "_ping": "mx53nv7o"
  },
  "cats": [
   {
@@ -129,6 +129,12 @@
    "nume": "Lada frigorifica",
    "ico": "electro",
    "hub": "electro"
+  },
+  {
+   "id": "cmx53pvq6gt4",
+   "nume": "Categorie nouă",
+   "ico": "alt",
+   "hub": "vehicule"
   }
  ],
  "products": [
@@ -932,5 +938,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53ly53"
+ "_mediaVer": "mx53nv7o"
 }
