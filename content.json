@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53imju"
+  "_ping": "mx53kdbt"
  },
  "cats": [
   {
@@ -123,12 +123,6 @@
    "id": "tv",
    "nume": "Televizoare",
    "ico": "electro"
-  },
-  {
-   "id": "cmx24ei61qvo",
-   "nume": "Categorie nouă",
-   "ico": "alt",
-   "hub": "vehicule"
   },
   {
    "id": "cmx53kaq05xy",
@@ -915,5 +909,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53imju"
+ "_mediaVer": "mx53kdbt"
 }
