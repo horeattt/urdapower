@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53ikam"
+  "_ping": "mx53imju"
  },
  "cats": [
   {
@@ -126,6 +126,12 @@
   },
   {
    "id": "cmx24ei61qvo",
+   "nume": "Categorie nouă",
+   "ico": "alt",
+   "hub": "vehicule"
+  },
+  {
+   "id": "cmx53kaq05xy",
    "nume": "Categorie nouă",
    "ico": "alt",
    "hub": "vehicule"
@@ -909,5 +915,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53ikam"
+ "_mediaVer": "mx53imju"
 }
