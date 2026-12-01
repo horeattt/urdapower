@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx542nrj"
+  "_ping": "mx545pu2"
  },
  "cats": [
   {
@@ -138,6 +138,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx547r6ss7p",
+   "nume": "Frigider cu doua usi RTS BCD210S",
+   "cat": "scutere",
+   "pret": 850,
+   "pretVechi": null,
+   "spec": "208 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Frigider cu doua usi RTS BCD210S, 208L (160L+48L), Clasa E, Rafturi din sticla, Usi reversibile, H 140 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\nFrigiderul RTS BCD210S este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, frigiderul iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nFrigiderul este incadrat in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 208 L\nVolum alimente proaspete: 160 L\nVolum congelator: 48 L\nCapacitate de congelare: 2.5kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 184 kWh\nTip de racire: Manual\nIluminare LED\nUsa reversibila: Da\nPicioare reglabile: Da\nRoti in partea din spate care faciliteaza mutarea aparatului pentru instalare sau curatenie\nAgent frigorific: R600a\nClasa climatica: N/ST/T\nNivel de zgomot (dB): ≤ 40\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nRaft congelator (nr.): 1\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 545x540x1400 mm\nGreutate neta: 34 kg\nLungime cablu: aproximativ 120-130 cm",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx547r6ss7p-0-311b78847f.jpg",
+    "media/pmx547r6ss7p-1-74ab74b3bc.jpg",
+    "media/pmx547r6ss7p-2-602fa2864c.jpg"
+   ],
+   "img": "media/pmx547r6ss7p-0-311b78847f.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx545ihaxdi",
    "nume": "Frigider cu doua usi RTS RAC-FSRD275DTE-S",
@@ -1007,5 +1030,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx542nrj"
+ "_mediaVer": "mx545pu2"
 }
