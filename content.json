@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53s7jt"
+  "_ping": "mx53sgq3"
  },
  "cats": [
   {
@@ -302,7 +302,7 @@
   {
    "id": "pmx2da8okk2j",
    "nume": "Combina frigorifica RTS RAC-FSRD405DBED-W",
-   "cat": "frigidere",
+   "cat": "cmx53qkz15l5",
    "pret": 1450,
    "pretVechi": null,
    "spec": "296 L",
@@ -938,5 +938,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53s7jt"
+ "_mediaVer": "mx53sgq3"
 }
