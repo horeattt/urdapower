@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53ways"
+  "_ping": "mx53wcwv"
  },
  "cats": [
   {
@@ -661,28 +661,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e3",
-   "nume": "Aragaz mixt",
-   "cat": "aragazuri",
-   "pret": 1199,
-   "pretVechi": 1499,
-   "spec": "4 ochiuri",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e3",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "4 ochiuri",
-   "imgs": [
-    "asset:e3"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e9",
    "nume": "APARAT DE AER CONDITIONAT MULTI SPLIT HEINNER HACMS-HS249912WH++",
    "cat": "clima",
@@ -863,6 +841,28 @@
     "asset:e5"
    ],
    "stoc": "in_stoc"
+  },
+  {
+   "id": "e3",
+   "nume": "Aragaz mixt",
+   "cat": "aragazuri",
+   "pret": 1199,
+   "pretVechi": 1499,
+   "spec": "4 ochiuri",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e3",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "4 ochiuri",
+   "imgs": [
+    "asset:e3"
+   ],
+   "stoc": "in_stoc"
   }
  ],
  "posts": [
@@ -938,5 +938,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53ways"
+ "_mediaVer": "mx53wcwv"
 }
