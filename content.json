@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53wcwv"
+  "_ping": "mx53wffu"
  },
  "cats": [
   {
@@ -138,6 +138,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx53zymjunk",
+   "nume": "Combina frigorifica RTS BCD258W",
+   "cat": "frigidere",
+   "pret": 1000,
+   "pretVechi": null,
+   "spec": "250 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS BCD258W, 250L (186L+64L), Clasa E, Rafturi din sticla, Usi reversibile, H 181.8 cm, Alb",
+   "dotari": "Design modern si ergonomic\nCombina frigorifica RTS BCD258W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 250 L\nVolum alimente proaspete: 186 L\nVolum congelator: 64 L\nCapacitate de congelare: 3 kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 201 kWh\nTip de racire: Manual\nIluminare LED\nUsa reversibila: Da\nPicioare reglabile: Da\nRoti in partea din spate care faciliteaza mutarea aparatului pentru instalare sau curatenie\nAgent frigorific: R600a\nClasa climatica: N/ST/T\nNivel de zgomot (dB): ≤ 41\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nSertar congelator (nr.): 3\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 545x565x1818 mm\nGreutate neta: 46 Kg\nLungime cablu: aproximativ 120-130 cm",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx53zymjunk-0-c5f62a706b.jpg",
+    "media/pmx53zymjunk-1-188700cf4e.jpg",
+    "media/pmx53zymjunk-2-9cd2333049.jpg"
+   ],
+   "img": "media/pmx53zymjunk-0-c5f62a706b.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx53no1mn3r",
    "nume": "Lada frigorifica RTS RAC-FBD300-W",
@@ -938,5 +961,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53wcwv"
+ "_mediaVer": "mx53wffu"
 }
