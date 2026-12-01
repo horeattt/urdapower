@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53qn4r"
+  "_ping": "mx53qw4y"
  },
  "cats": [
   {
@@ -164,7 +164,7 @@
   {
    "id": "pmx2dqqkn3if",
    "nume": "Combina frigorifica RTS BCD258S",
-   "cat": "frigidere",
+   "cat": "cmx53qkz15l5",
    "pret": 1090,
    "pretVechi": null,
    "spec": "250L",
@@ -938,5 +938,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53qn4r"
+ "_mediaVer": "mx53qw4y"
 }
