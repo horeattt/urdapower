@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx53tn6f"
+  "_ping": "mx53twik"
  },
  "cats": [
   {
@@ -440,7 +440,7 @@
   {
    "id": "pmx23ylam2nf",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-I",
-   "cat": "frigidere",
+   "cat": "cmx53qkz15l5",
    "pret": 1700,
    "pretVechi": null,
    "putere": null,
@@ -938,5 +938,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx53tn6f"
+ "_mediaVer": "mx53twik"
 }
