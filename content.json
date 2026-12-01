@@ -3,11 +3,11 @@
  "texts": {
   "anunt": "Reduceri în luna noiembrie · Rate fără avans · Livrare în județul Arad și împrejurimi",
   "heroTitlu": "Mobilitate electrică *pentru toți*",
-  "heroSub": "Scutere electrice, tricicluri, vehicule utilitare și ATV-uri, direct din showroomul nostru din Lipova. Multe modele se conduc fără permis și pot fi cumpărate în rate.",
-  "slogan": "Mobilitate electrică. Viitor sustenabil.",
+  "heroSub": "Scutere electrice, tricicluri, vehicule utilitare și ATV-uri, direct din showroomul nostru din Lipova. Multe modele se conduc fără permis și pot fi cumpărate în rate. Plus o gama mare de electocasnice la preturi accesibile.",
+  "slogan": "Mobilitate electrică. Viitor sustenabil. Produse pentru casa ta.",
   "despreTitlu": "Despre URDA Power Center",
   "despre": "URDA Power Center este showroomul de mobilitate electrică din Lipova, județul Arad. Găsești la noi scutere electrice, tricicluri pentru pasageri și marfă, vehicule electrice cu cabină și ATV-uri, pe care le poți vedea și proba pe loc.\n\nTe ajutăm să alegi modelul potrivit, îți pregătim dosarul de rate și rămânem alături de tine după cumpărare, cu service și piese de schimb.",
-  "partener": "Partener Voltarom",
+  "partener": "Partener RDB & RTS",
   "telefon": "0771 012 065",
   "whatsapp": "40771012065",
   "email": "urdapowercenter@yahoo.com",
@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx52yv8v"
+  "_ping": "mx2eaqfg"
  },
  "cats": [
   {
@@ -89,12 +89,6 @@
    "hub": "electro"
   },
   {
-   "id": "tv",
-   "nume": "Televizoare",
-   "ico": "electro",
-   "hub": "electro"
-  },
-  {
    "id": "cafea",
    "nume": "Aparate de cafea",
    "ico": "electro",
@@ -123,28 +117,410 @@
    "nume": "Avioane",
    "ico": "cargo",
    "hub": "vehicule"
+  },
+  {
+   "hub": "electro",
+   "id": "tv",
+   "nume": "Televizoare",
+   "ico": "electro"
+  },
+  {
+   "id": "cmx24ei61qvo",
+   "nume": "Categorie nouă",
+   "ico": "alt",
+   "hub": "vehicule"
   }
  ],
  "products": [
   {
-   "id": "pmwv30n313lo",
-   "nume": "Aspirator RTS HJX-2205",
-   "cat": "aspiratoare",
-   "pret": 260,
+   "id": "pmx2dqqkn3if",
+   "nume": "Combina frigorifica RTS BCD258S",
+   "cat": "frigidere",
+   "pret": 1090,
    "pretVechi": null,
-   "putere": 700,
+   "spec": "",
+   "putere": null,
    "autonomie": null,
    "viteza": null,
-   "desc": "",
-   "dotari": "Filtru HEPA",
+   "desc": "Combina frigorifica RTS BCD258S, 250L (186L+64L), Clasa E, Rafturi din sticla, Usi reversibile, H 181.8 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\nCombina frigorifica RTS BCD258S este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 250 L\nVolum alimente proaspete: 186 L\nVolum congelator: 64 L\nCapacitate de congelare: 3 kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 201 kWh\nTip de racire: Manual\nIluminare LED\nUsa reversibila: Da\nPicioare reglabile: Da\nRoti in partea din spate care faciliteaza mutarea aparatului pentru instalare sau curatenie\nAgent frigorific: R600a\nClasa climatica: N/ST/T\nNivel de zgomot (dB): ≤ 41\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nSertar congelator (nr.): 3\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 545x565x1818 mm\nGreutate neta: 46 Kg\nLungime cablu: aproximativ 120-130 cm",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2dqqkn3if-0-0c8b20cabc.jpg",
+    "media/pmx2dqqkn3if-1-21703c0336.jpg",
+    "media/pmx2dqqkn3if-2-968f79b9de.jpg"
+   ],
+   "img": "media/pmx2dqqkn3if-0-0c8b20cabc.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2dokk9hir",
+   "nume": "Combina frigorifica RTS RAC-FSRD358DBE-W",
+   "cat": "frigidere",
+   "pret": 1200,
+   "pretVechi": null,
+   "spec": "268 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD358DBE-W, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Alb",
+   "dotari": "Design modern si ergonomic\nCombina frigorifica RTS RAC-FSRD358DBE-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 268 L\nVolum alimente proaspete:  197 L\nVolum congelator: 71 L\nCapacitate de congelare:  3.5Kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 209 kWh\nTip de racire: Manual\nIluminare LED\nUsa reversibila: Da\nPicioare reglabile: Da\nAgent frigorific: R600a\nClasa climatica: SN/N/ST/T\nNivel de zgomot (dB): ≤ 40\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nSertar congelator (nr.): 3\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 550 × 586 × 1780 mm\nGreutate neta: 49 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2dokk9hir-0-ed7a0010df.jpg",
+    "media/pmx2dokk9hir-1-fb0d65189d.jpg",
+    "media/pmx2dokk9hir-2-06744f0fa7.jpg"
+   ],
+   "img": "media/pmx2dokk9hir-0-ed7a0010df.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2dl3ewlj7",
+   "nume": "Combina frigorifica RTS RAC-FSRD358DBE-S",
+   "cat": "frigidere",
+   "pret": 1250,
+   "pretVechi": null,
+   "spec": "268 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": 25,
+   "desc": "Combina frigorifica RTS RAC-FSRD358DBE-S, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\nCombina frigorifica RTS RAC-FSRD358DBE-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 268 L\nVolum alimente proaspete:  197 L\nVolum congelator: 71 L\nCapacitate de congelare:  3.5Kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 209 kWh\nTip de racire: Manual\nIluminare LED\nUsa reversibila: Da\nPicioare reglabile: Da\nAgent frigorific: R600a\nClasa climatica: SN/N/ST/T\nNivel de zgomot (dB): ≤ 40\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nSertar congelator (nr.): 3\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 550 × 586 × 1780 mm\nGreutate neta: 49 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2dl3ewlj7-0-e325895486.jpg",
+    "media/pmx2dl3ewlj7-1-dd06f8df31.jpg",
+    "media/pmx2dl3ewlj7-2-3a46d0c53b.jpg"
+   ],
+   "img": "media/pmx2dl3ewlj7-0-e325895486.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2dij9ml38",
+   "nume": "Combina frigorifica RTS RAC-FSRD358DBED-W",
+   "cat": "frigidere",
+   "pret": 1250,
+   "pretVechi": null,
+   "spec": "268 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD358DBED-W, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Alb",
+   "dotari": "",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2dij9ml38-0-b7387a859a.jpg",
+    "media/pmx2dij9ml38-1-9088b58d64.jpg",
+    "media/pmx2dij9ml38-2-77f7caead6.jpg"
+   ],
+   "img": "media/pmx2dij9ml38-0-b7387a859a.jpg",
+   "stoc": "la_furnizor"
+  },
+  {
+   "id": "pmx2dgum9awd",
+   "nume": "Combina frigorifica RTS RAC-FSRD341CBY1E-W",
+   "cat": "frigidere",
+   "pret": 1300,
+   "pretVechi": null,
+   "spec": "262 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD341CBY1E-W, 262L (191L+71L), Clasa E, Total No Frost, Multi Air Flow, Functie Super Cool si Super Freeze, H 178.9 cm, Alb",
+   "dotari": "Design modern si ergonomic\n\nCombina frigorifica RTS RAC-FSRD341CBY1E-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nMulti Air Flow\n\nSistemul Multi Air Flow distribuie uniform aerul rece in toate compartimentele combinei frigorifice prin intermediul mai multor orificii de ventilatie. Astfel, temperatura ramane constanta pe fiecare raft, alimentele sunt racite mai rapid, iar prospetimea lor este pastrata pentru mai mult timp. In plus, circulatia uniforma a aerului contribuie la reducerea fluctuatiilor de temperatura cauzate de deschiderea frecventa a usii.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nSuper Cool (Racire Rapida) - Reduce rapid temperatura din compartimentul frigiderului, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 262 L\n\nVolum alimente proaspete: 191 L\n\nVolum congelator: 71 L\n\nCapacitate de congelare: SN/N/ST\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 220 kWh\n\nCapacitate de congelare: 3,5 kg/24h\n\nTip de racire: Total No Frost\n\nIluminare LED\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST\n\nNivel de zgomot (dB): ≤ 40\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  3\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 2+1\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 550 × 588 × 1789 mm\n\nGreutate neta: 47 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2dgum9awd-0-118f32295e.jpg",
+    "media/pmx2dgum9awd-1-aa94d09ecb.jpg",
+    "media/pmx2dgum9awd-2-8b19137b2f.jpg"
+   ],
+   "img": "media/pmx2dgum9awd-0-118f32295e.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2detj2vi6",
+   "nume": "Combina frigorifica RTS RAC-FSRD358DBED-S",
+   "cat": "frigidere",
+   "pret": 1300,
+   "pretVechi": null,
+   "spec": "268 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD358DBED-S, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\nCombina frigorifica RTS RAC-FSRD358DBED-S este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nDozator de apa integrat\nBucura-te de acces rapid la apa rece datorita dozatorului de apa integrat. Acesta iti permite sa iti umpli paharul fara a deschide usa frigiderului, contribuind la mentinerea unei temperaturi constante in interior si la economisirea energiei. Este o solutie practica si confortabila pentru hidratare zilnica, oferind apa rece ori de cate ori ai nevoie.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 268 L\nVolum alimente proaspete:  197 L\nVolum congelator: 71 L\nCapacitate de congelare: 3.5Kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 209 kWh\nTip de racire: Manual\nIluminare LED\nDozator apa\nUsa reversibila: Da\nPicioare reglabile: Da\nAgent frigorific: R600a\nClasa climatica: SN/N/ST/T\nNivel de zgomot (dB): ≤ 40\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nSertar congelator (nr.): 3\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 550 × 586 × 1780 mm\nGreutate neta: 49 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2detj2vi6-0-63988d65f7.jpg",
+    "media/pmx2detj2vi6-1-5358163419.jpg",
+    "media/pmx2detj2vi6-2-6e11a7bbde.jpg"
+   ],
+   "img": "media/pmx2detj2vi6-0-63988d65f7.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2da8okk2j",
+   "nume": "Combina frigorifica RTS RAC-FSRD405DBED-W",
+   "cat": "frigidere",
+   "pret": 1450,
+   "pretVechi": null,
+   "spec": "296 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD405DBED-W, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Alb",
+   "dotari": "Design modern si ergonomic\n\nCombina frigorifica RTS RAC-FSRD405DBED-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nDozator de apa integrat\n\nBucura-te de acces rapid la apa rece datorita dozatorului de apa integrat. Acesta iti permite sa iti umpli paharul fara a deschide usa frigiderului, contribuind la mentinerea unei temperaturi constante in interior si la economisirea energiei. Este o solutie practica si confortabila pentru hidratare zilnica, oferind apa rece ori de cate ori ai nevoie.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 296 L\n\nVolum alimente proaspete:  194 L\n\nVolum congelator: 102 L\n\nCapacitate de congelare: 6 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 230 kWh\n\nTip de racire: Manual\n\nIluminare LED\n\nDozator apa\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST\n\nNivel de zgomot (dB): ≤ 40\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  2\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 3\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 600*600*1850 mm\n\nGreutate neta: 60 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2da8okk2j-0-54e5fc1d48.jpg",
+    "media/pmx2da8okk2j-1-e92e4d14ab.jpg",
+    "media/pmx2da8okk2j-2-0eda6cf50e.jpg"
+   ],
+   "img": "media/pmx2da8okk2j-0-54e5fc1d48.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2d7n8de1o",
+   "nume": "Combina frigorifica RTS RAC-FSRD405DBED-S",
+   "cat": "frigidere",
+   "pret": 1500,
+   "pretVechi": null,
+   "spec": "296 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": 25,
+   "desc": "Combina frigorifica RTS RAC-FSRD405DBED-S, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\n\nCombina frigorifica RTS RAC-FSRD405DBED-S este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nDozator de apa integrat\n\nBucura-te de acces rapid la apa rece datorita dozatorului de apa integrat. Acesta iti permite sa iti umpli paharul fara a deschide usa frigiderului, contribuind la mentinerea unei temperaturi constante in interior si la economisirea energiei. Este o solutie practica si confortabila pentru hidratare zilnica, oferind apa rece ori de cate ori ai nevoie.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 296 L\n\nVolum alimente proaspete:  194 L\n\nVolum congelator: 102 L\n\nCapacitate de congelare: 6 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 230 kWh\n\nTip de racire: Manual\n\nIluminare LED\n\nDozator apa\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST\n\nNivel de zgomot (dB): ≤ 40\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  2\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 3\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 600*600*1850 mm\n\nGreutate neta: 60 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2d7n8de1o-0-d53f65398e.jpg",
+    "media/pmx2d7n8de1o-1-e92e4d14ab.jpg",
+    "media/pmx2d7n8de1o-2-6d57abde55.jpg"
+   ],
+   "img": "media/pmx2d7n8de1o-0-d53f65398e.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2d5qb4y4k",
+   "nume": "Combina frigorifica RTS RAC-FSRD355CB1E-W",
+   "cat": "frigidere",
+   "pret": 1550,
+   "pretVechi": null,
+   "spec": "290 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD355CB1E-W, 290L (201L+89L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Functie Super Cool si Super Freeze, H 185 cm, Alb",
+   "dotari": "Design modern si ergonomic\n\nCombina frigorifica RTS RAC-FSRD355CB1E-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nSuper Cool (Racire Rapida) - Reduce rapid temperatura din compartimentul frigiderului, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 290 L\n\nVolum alimente proaspete: 201 L\n\nVolum congelator: 89 L\n\nCapacitate de congelare: 6 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 238 kWh\n\nTip de racire: Total No Frost\n\nIluminare LED\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST\n\nNivel de zgomot (dB): ≤ 39\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  3\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 2+1\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 595 × 600 × 1850 mm\n\nGreutate neta: 56 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2d5qb4y4k-0-0da70ed20b.jpg",
+    "media/pmx2d5qb4y4k-1-0febbb019e.jpg",
+    "media/pmx2d5qb4y4k-2-3c4ad1dda2.jpg"
+   ],
+   "img": "media/pmx2d5qb4y4k-0-0da70ed20b.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2d36jzld7",
+   "nume": "Frigider cu doua usi RTS RAC-FSRD420WTAPE-S",
+   "cat": "frigidere",
+   "pret": 1600,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Frigider cu doua usi RTS RAC-FSRD420WTAPE-S, 329L (252L+77L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Compresor Cu Invertor, H 166.4 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\nFrigiderul RAC-FSRD420WTAPE-S este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, frigiderul iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul reglabil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nClasa energetica E\nFrigiderul este incadrat in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 329 L\nVolum alimente proaspete: 252 L\nVolum congelator: 77 L\nCapacitate de congelare: 4 kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 224 kWh\nTip de răcire: Total No Frost\nIluminare LED\nUsa reversibila: Da\nPicioare reglabile: Da\nAgent frigorific: R600a\nClasa climatica: ST/T\nNivel de zgomot (dB): ≤ 40\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nRaft congelator (nr.): 1\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 595 × 644 × 1664 mm\nGreutate neta: 53 Kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2d36jzld7-0-770ba49897.jpg",
+    "media/pmx2d36jzld7-1-9f28249e6c.jpg",
+    "media/pmx2d36jzld7-2-50c16ad83e.jpg"
+   ],
+   "img": "media/pmx2d36jzld7-0-770ba49897.jpg",
+   "stoc": "la_furnizor"
+  },
+  {
+   "id": "pmx2d0k54x7x",
+   "nume": "Combina frigorifica RTS RAC-FSRD355CBE-I",
+   "cat": "frigidere",
+   "pret": 1700,
+   "pretVechi": null,
+   "spec": "290 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD355CBE-I, 290L (201L+89L), Clasa E, Total No Frost, Smart Control, Functie Super Cool, Super Freeze, Smart si Holiday, H 185 cm, Culoare Inox",
+   "dotari": "Design modern si ergonomic\nCombina frigorifica RTS RAC-FSRD355CB1E-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nTemperatura reglabila\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul inteligent cu ecran tactil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nFunctii principale:\n\nSmart Mode (Mod Inteligent) - Regleaza automat temperatura in functie de temperatura ambientala si de conditiile din interiorul aparatului, pentru o functionare optima si un consum redus de energie.\n\nSuper Cool (Racire Rapida) - Reduce rapid temperatura din compartimentul frigiderului, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive. Sunt disponibile doua programe: 6 ore sau 48 de ore.\n\nHoliday Mode (Mod Vacanta) - Optimizeaza automat temperatura in timpul perioadelor de absenta, reducand consumul de energie si mentinand aparatul in conditii optime de functionare.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\nVolum total de stocare: 290 L\nVolum alimente proaspete: 201 L\nVolum congelator: 89 L\nCapacitate de congelare: 6 kg/24h\nClasa eficienta energetica: Clasa E\nConsum anual energie: 238 kWh\nTip de racire: Total No Frost\nIluminare Smart LED\nUsa reversibila: Da\nPicioare reglabile: Da\nAgent frigorific: R600a\nClasa climatica: SN/N/ST\nNivel de zgomot (dB): ≤ 39\nClasa de emisii de zgomot: C\nRaft (nr.): 3\nRaft usa (nr.):  3\nSertar legume (nr.): 1\nSertar congelator (nr.): 2+1\nTensiune de alimentare: 220-240V~/ 50Hz\nDimensiuni produs (Latime * Adancime * Inaltime): 595 × 600 × 1850 mm\nGreutate neta: 56 kg",
    "faraPermis": true,
    "activ": true,
    "exemplu": false,
    "imgs": [
-    "media/pmwv30n313lo-0-ced30553e7.jpg"
+    "media/pmx2d0k54x7x-0-8e57e60737.jpg",
+    "media/pmx2d0k54x7x-1-22d236faca.jpg",
+    "media/pmx2d0k54x7x-2-b94d6b0057.jpg"
    ],
-   "img": "media/pmwv30n313lo-0-ced30553e7.jpg",
+   "img": "media/pmx2d0k54x7x-0-8e57e60737.jpg",
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmx2cxjq1uqs",
+   "nume": "Combina frigorifica RTS RAC-FSRD412CBE-S",
+   "cat": "frigidere",
+   "pret": 1700,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD412CBE-S, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Argintiu",
+   "dotari": "Design modern si ergonomic\n\nCombina frigorifica RAC-FSRD412CBE-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nMulti Flow\n\nSistemul Multi Flow distribuie uniform aerul rece in toate compartimentele combinei frigorifice prin intermediul mai multor orificii de ventilatie. Astfel, temperatura ramane constanta pe fiecare raft, alimentele sunt racite mai rapid, iar prospetimea lor este pastrata pentru mai mult timp. In plus, circulatia uniforma a aerului contribuie la reducerea fluctuatiilor de temperatura cauzate de deschiderea frecventa a usii.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul inteligent cu ecran tactil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nFunctii principale:\n\nSmart Mode (Mod Inteligent) - Regleaza automat temperatura in functie de temperatura ambientala si de conditiile din interiorul aparatului, pentru o functionare optima si un consum redus de energie.\n\nQuick Cooling (Racire Rapida) - Reduce rapid temperatura din compartimentul combinei frigorifice, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive. Sunt disponibile doua programe: 6 ore sau 48 de ore.\n\nHoliday Mode (Mod Vacanta) - Optimizeaza automat temperatura in timpul perioadelor de absenta, reducand consumul de energie si mentinand aparatul in conditii optime de functionare.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 320 L\n\nVolum alimente proaspete: 211 L (186+25 L)\n\nVolum congelator: 109 L\n\nCapacitate de congelare: 9 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 256 kWh\n\nTip de racire: Total No Frost\n\nIluminare Smart LED\n\nMulti Flow\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST/T\n\nNivel de zgomot (dB): ≤ 39\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  3\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 3\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 600 x 658 x 1850 mm\n\nGreutate neta: 63 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx2cxjq1uqs-0-3bc1d2782b.jpg",
+    "media/pmx2cxjq1uqs-1-b77666e81c.jpg",
+    "media/pmx2cxjq1uqs-2-01dfdc8fd7.jpg"
+   ],
+   "img": "media/pmx2cxjq1uqs-0-3bc1d2782b.jpg",
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "pmx23ylam2nf",
+   "nume": "Combina frigorifica RTS RAC-FSRD412CBE-I",
+   "cat": "frigidere",
+   "pret": 1700,
+   "pretVechi": null,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica RTS RAC-FSRD412CBE-I, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Culoare Inox",
+   "dotari": "Combina frigorifica RTS RAC-FSRD412CBE-I, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Culoare Inox\n\nDesign modern si ergonomic\n\nCombina frigorifica RAC-FSRD412CBE-I este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nMulti Flow\n\nSistemul Multi Flow distribuie uniform aerul rece in toate compartimentele combinei frigorifice prin intermediul mai multor orificii de ventilatie. Astfel, temperatura ramane constanta pe fiecare raft, alimentele sunt racite mai rapid, iar prospetimea lor este pastrata pentru mai mult timp. In plus, circulatia uniforma a aerului contribuie la reducerea fluctuatiilor de temperatura cauzate de deschiderea frecventa a usii.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul inteligent cu ecran tactil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nFunctii principale:\n\nSmart Mode (Mod Inteligent) - Regleaza automat temperatura in functie de temperatura ambientala si de conditiile din interiorul aparatului, pentru o functionare optima si un consum redus de energie.\n\nQuick Cooling (Racire Rapida) - Reduce rapid temperatura din compartimentul combinei frigorifice, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive. Sunt disponibile doua programe: 6 ore sau 48 de ore.\n\nHoliday Mode (Mod Vacanta) - Optimizeaza automat temperatura in timpul perioadelor de absenta, reducand consumul de energie si mentinand aparatul in conditii optime de functionare.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 320 L\n\nVolum alimente proaspete: 211 L (186+25 L)\n\nVolum congelator: 109 L\n\nCapacitate de congelare: 9 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 256 kWh\n\nTip de racire: Total No Frost\n\nIluminare Smart LED\n\nMulti Flow\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST/T\n\nNivel de zgomot (dB): ≤ 39\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  3\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 3\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 600 x 658 x 1850 mm\n\nGreutate neta: 63 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx23ylam2nf-0-997ac770bf.jpg",
+    "media/pmx23ylam2nf-1-11ceeda8fe.jpg",
+    "media/pmx23ylam2nf-2-c95d3e912b.jpg"
+   ],
+   "img": "media/pmx23ylam2nf-0-997ac770bf.jpg",
+   "stoc": "la_furnizor",
+   "spec": "320L"
+  },
+  {
+   "id": "pmx23vmn4cws",
+   "nume": "Frigider cu doua usi RTS RAC-SRD645WTP-INOX",
+   "cat": "frigidere",
+   "pret": 1900,
+   "pretVechi": null,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Frigider cu doua usi RTS RAC-SRD645WTP-INOX, 497L (382L+115L), Clasa E, Total No Frost, Multi Flow, Fresh Zone, Display Digital, Smart Control, Compresor Cu Invertor, H 175 cm, Culoare Inox",
+   "dotari": "Design modern si ergonomic\n\nFrigider cu doua usi RTS RAC-FSRD645WTP-INOX este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, frigiderul iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazut cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nMulti Flow\n\nSistemul Multi Flow distribuie uniform aerul rece in toate compartimentele frigiderului prin intermediul mai multor orificii de ventilatie. Astfel, temperatura ramane constanta pe fiecare raft, alimentele sunt racite mai rapid, iar prospetimea lor este pastrata pentru mai mult timp. In plus, circulatia uniforma a aerului contribuie la reducerea fluctuatiilor de temperatura cauzate de deschiderea frecventa a usii.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul inteligent cu ecran tactil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nFunctii principale:\n\nSmart Mode (Mod Inteligent) - Regleaza automat temperatura in functie de temperatura ambientala si de conditiile din interiorul aparatului, pentru o functionare optima si un consum redus de energie.\n\nSuper Cool (Racire Rapida) - Reduce rapid temperatura din compartimentul frigiderului, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive. Sunt disponibile doua programe: 6 ore sau 48 de ore.\n\nHoliday Mode (Mod Vacanta) - Optimizeaza automat temperatura in timpul perioadelor de absenta, reducand consumul de energie si mentinand aparatul in conditii optime de functionare.\n\nClasa energetica E\n\nFrigiderul este incadrat in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 497 L\n\nVolum alimente proaspete: 382 L\n\nVolum congelator: 115 L\n\nClasă de eficiență energetică: EU E\n\nCapacitate de congelare: 8 kg/24h\n\nTip de răcire: Total No Frost\n\nUșă reversibilă: Da\n\nPicior reglabil: Da\n\nCuloare: Inox\n\nAgent frigorific: R600a\n\nCompresor cu invertor\n\nClasă de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft ușă (nr.): 2+3\n\nSertar legume (nr.): 1\n\nRaft congelator (nr.): 1\n\nRaft ușă congelator (nr.): 2\n\nDimensiuni produs (L×A×H): 750 × 700 × 1750 mm\n\nGreutate netă: 67 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx23vmn4cws-0-d72b133c1e.jpg",
+    "media/pmx23vmn4cws-1-0a4f9ff664.jpg",
+    "media/pmx23vmn4cws-2-cfe0fc2644.jpg"
+   ],
+   "img": "media/pmx23vmn4cws-0-d72b133c1e.jpg",
+   "stoc": "la_furnizor",
+   "spec": "497L"
+  },
+  {
+   "id": "pmx23jz9usym",
+   "nume": "Frigider Side By Side RTS RAC-FSBS501WP-S",
+   "cat": "frigidere",
+   "pret": 2300,
+   "pretVechi": null,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Frigider Side By Side RTS RAC-FSBS501WP-S, 473 L, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 178.5cm, Argintiu",
+   "dotari": "Frigider Side by side RTS RAC-FSBS501WP-S, 473 L, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 178.5cm, Argintiu\n\nDesign modern si ergonomic\n\nFrigider Side by side RTS RAC-FSBS501WP-S este o solutie ideala pentru familii numeroase, birouri, case de vacanta sau pensiuni, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, frigiderul iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Acesta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nMulti Flow\n\nSistemul Multi Flow distribuie uniform aerul rece in toate compartimentele combinei frigorifice prin intermediul mai multor orificii de ventilatie. Astfel, temperatura ramane constanta pe fiecare raft, alimentele sunt racite mai rapid, iar prospetimea lor este pastrata pentru mai mult timp. In plus, circulatia uniforma a aerului contribuie la reducerea fluctuatiilor de temperatura cauzate de deschiderea frecventa a usii.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul inteligent cu ecran tactil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nFunctii principale:\n\nSmart Mode (Mod Inteligent) - Regleaza automat temperatura in functie de temperatura ambientala si de conditiile din interiorul aparatului, pentru o functionare optima si un consum redus de energie.\n\nQuick Cooling (Racire Rapida) - Reduce rapid temperatura din compartimentul combinei frigorifice, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive. Sunt disponibile doua programe: 6 ore sau 48 de ore.\n\nHoliday Mode (Mod Vacanta) - Optimizeaza automat temperatura in timpul perioadelor de absenta, reducand consumul de energie si mentinand aparatul in conditii optime de functionare.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 473 L\n\nVolum alimente proaspete:  275 L\n\nVolum congelator: 198 L\n\nCapacitate de congelare: 9 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 305 kWh\n\nTip de racire: Total No Frost\n\nIluminare Smart LED\n\nMulti Flow\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST/T\n\nNivel de zgomot (dB): ≤ 42\n\nClasă de emisii de zgomot: D\n\nRaft frigider(nr.): 3\n\nRaft usa frigider (nr.):  3\n\nSertar legume (nr.): 2\n\nRaft congelator (nr.): 3+1\n\nRaft usa congelator (nr.): 3\n\nSertar congelator (nr.): 2\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 833 × 670 × 1785 mm\n\nGreutate neta: 75 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx23jz9usym-0-dde71fd172.jpg",
+    "media/pmx23jz9usym-1-3ed411b58d.jpg",
+    "media/pmx23jz9usym-2-c527fd75ca.jpg"
+   ],
+   "img": "media/pmx23jz9usym-0-dde71fd172.jpg",
+   "stoc": "la_furnizor",
+   "spec": "473L"
+  },
+  {
+   "id": "pmx239808flz",
+   "nume": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX",
+   "cat": "frigidere",
+   "pret": 3000,
+   "pretVechi": null,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX, 493L (320L + 173L), Clasa E, Total No Frost, Zona MOIST, Display Digital, Smart Control, Compresor Cu Invertor, H 192 cm, Culoare Inox",
+   "dotari": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX, 493L (320L + 173L), Clasa E, Total No Frost, Zona MOIST, Display Digital, Smart Control, Compresor Cu Invertor, H 192 cm, Culoare Inox\n\nSpațiu generos, organizare inteligentă și design premium\n\nCombina frigorifică RTS RAC-FSRM507WP-INOX este alegerea ideală pentru familiile care își doresc un frigider încăpător, bine compartimentat și cu un design modern.\n\nCu o capacitate totală de 493 litri, dintre care 320 litri pentru frigider și 173 litri pentru congelator, modelul oferă suficient spațiu pentru cumpărăturile întregii familii, fără să faci compromisuri atunci când vine vorba de organizare.\n\n493 litri pentru tot ce ai nevoie\n\nCompartimentul frigorific de 320 litri oferă rafturi generoase și multiple spații de depozitare pe uși, astfel încât alimentele și băuturile să fie ușor de organizat și accesat.\n\nInteriorul este conceput pentru a valorifica eficient spațiul disponibil, indiferent dacă depozitezi recipiente mari, sticle, fructe și legume sau cumpărăturile pentru întreaga săptămână.\n\nConvertible Zone & Smart Zone\n\nÎn partea inferioară a frigiderului sunt integrate două compartimente dedicate, Convertible Zone și Smart Zone, care contribuie la o organizare mai eficientă a diferitelor categorii de alimente.\n\nAstfel, poți păstra separat produsele pe care le folosești frecvent și îți poți organiza frigiderul mult mai ușor.\n\nZonă MOIST pentru alimente proaspete\n\nZona MOIST este concepută pentru gestionarea umidității în spațiul destinat alimentelor proaspete, contribuind la crearea unor condiții potrivite pentru depozitarea fructelor și legumelor.\n\nCongelator de 173L, foarte bine compartimentat\n\nCongelatorul nu oferă doar o capacitate generoasă de 173 litri, ci și o compartimentare practică.\n\nPe lângă sertarele încăpătoare, acesta dispune și de raft superior, oferindu-ți mai multe posibilități de organizare. Poți separa mai ușor carnea, legumele congelate, înghețata sau produsele pe care vrei să le ai rapid la îndemână.\n\nDesign INOX și display digital\n\nFinisajul INOX îi oferă combinei frigorifice un aspect elegant și modern, potrivit atât pentru bucătăriile minimaliste, cât și pentru cele clasice.\n\nPe partea frontală este integrat un display digital, care completează aspectul premium al aparatului și permite accesul rapid la funcțiile disponibile.\n\nUn frigider creat pentru familiile care au nevoie de spațiu\n\nCu 493 litri capacitate totală, compartimentare generoasă, congelator bine organizat, zone dedicate pentru depozitarea alimentelor și un design modern INOX, RTS RAC-FSRM507WP-INOX combină spațiul, funcționalitatea și aspectul premium într-un singur aparat electrocasnic.\n\nPe scurt: mult spațiu, mai multă ordine și un design care se integrează perfect într-o bucătărie modernă.\n\nSpecificatii:\n\nVolum total de stocare: 493 L\n\nVolum alimente proaspete: 320 L\n\nVolum congelator: 173 L\n\nClasă de eficiență energetică: EU E\n\nCapacitate de congelare: 9 kg/24h\n\nTip de răcire: Total No Frost\n\nUșă reversibilă: Nu\n\nPicior reglabil: Da\n\nMâner: Încastrat\n\nCuloare: Inox\n\nAgent frigorific: R600a\n\nClasă de emisii de zgomot: C\n\nRaft (nr.): 3 / Raft ușă (nr.): 6\n\nSertar legume (nr.): 2 / Capac sertar legume (nr.): 1\n\nSertar congelator (nr.): 1\n\nDimensiuni produs (L×A×H): 835 × 600 × 1920 mm\n\nGreutate netă: 93 kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx239808flz-0-8b8c99f036.jpg",
+    "media/pmx239808flz-1-706b9c9310.jpg",
+    "media/pmx239808flz-2-d23eb388f8.jpg"
+   ],
+   "img": "media/pmx239808flz-0-8b8c99f036.jpg",
+   "stoc": "in_stoc",
+   "spec": "493L"
+  },
+  {
+   "id": "pmwzjsy6xmw2",
+   "nume": "Masina de spalat RTS WMF70270AB-S 7Kg, 1200RPM, Motor Inverter, Steam, Slim, Clasa A",
+   "cat": "spalatoare",
+   "pret": 1200,
+   "pretVechi": null,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "",
+   "dotari": "",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmwzjsy6xmw2-0-7436ae7578.jpg",
+    "media/pmwzjsy6xmw2-1-ba29cda1ca.jpg"
+   ],
+   "img": "media/pmwzjsy6xmw2-0-7436ae7578.jpg",
+   "stoc": "in_stoc",
+   "spec": "7 KG"
   },
   {
    "id": "pmws8mpyriyw",
@@ -161,30 +537,10 @@
    "activ": true,
    "exemplu": false,
    "imgs": [
-    "media/pmws8mpyriyw-0-93ea3c6be4.jpg",
-    "media/pmws8mpyriyw-1-e106c72616.jpg"
+    "media/pmws8mpyriyw-0-37829a5b00.jpg",
+    "media/pmws8mpyriyw-1-2cdbf1775a.jpg"
    ],
-   "img": "media/pmws8mpyriyw-0-93ea3c6be4.jpg",
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "pmws98uzvl0b",
-   "nume": "Rdb atv",
-   "cat": "atv",
-   "pret": 4990,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": 25,
-   "desc": "125 cc",
-   "dotari": "Hendndn",
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmws98uzvl0b-0-7e919ee548.jpg"
-   ],
-   "img": "media/pmws98uzvl0b-0-7e919ee548.jpg",
+   "img": "media/pmws8mpyriyw-0-37829a5b00.jpg",
    "stoc": "in_stoc"
   },
   {
@@ -199,12 +555,13 @@
    "faraPermis": true,
    "activ": true,
    "exemplu": false,
-   "img": "media/p1-0-844d3a025b.jpg",
+   "img": "media/p1-0-9d23592c3a.jpg",
    "desc": "Scuter electric cu design modern și confort sporit, potrivit pentru drumurile de zi cu zi.",
    "dotari": "Motor electric de 2000 W\nAutonomie de până la 60 km\nViteză maximă 25 km/h\nSe conduce fără permis\nDesign modern și confort sporit",
    "imgs": [
-    "media/p1-0-844d3a025b.jpg",
-    "media/p1-1-71b61b2f19.jpg"
+    "media/p1-0-9d23592c3a.jpg",
+    "media/p1-1-9bb1f79a09.jpg",
+    "media/p1-2-1bd63b5ba4.jpg"
    ],
    "stoc": "in_stoc"
   },
@@ -220,10 +577,14 @@
    "faraPermis": true,
    "activ": true,
    "exemplu": false,
-   "img": "",
+   "img": "media/p2-0-e1194d3e37.jpg",
    "desc": "Scuter electric economic, cu frână pe disc și afișaj digital.   vevefvfvef",
    "dotari": "Motor electric de 1000 W\nAutonomie de până la 55 km\nViteză maximă 25 km/h\nFără permis de conducere\nFrână pe disc\nAfișaj digital și suspensie confortabilă",
-   "imgs": [],
+   "imgs": [
+    "media/p2-0-e1194d3e37.jpg",
+    "media/p2-1-b8520cb5d8.jpg",
+    "media/p2-2-409fe0b760.jpg"
+   ],
    "stoc": "in_stoc"
   },
   {
@@ -238,154 +599,13 @@
    "faraPermis": true,
    "activ": true,
    "exemplu": false,
-   "img": "media/p3-0-4afd67f9d4.jpg",
+   "img": "media/p3-0-871ab8f327.jpg",
    "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
    "dotari": "",
    "imgs": [
-    "media/p3-0-4afd67f9d4.jpg",
-    "media/p3-1-0ad5077c5f.jpg"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "p4",
-   "nume": "Triciclu cargo cu benă",
-   "cat": "utilitare",
-   "pret": null,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": true,
-   "img": "",
-   "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
-   "dotari": "",
-   "imgs": [],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "p5",
-   "nume": "Vehicul electric cu cabină",
-   "cat": "utilitare",
-   "pret": null,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": true,
-   "img": "",
-   "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
-   "dotari": "",
-   "imgs": [],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "p6",
-   "nume": "ATV electric",
-   "cat": "atv",
-   "pret": null,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": true,
-   "img": "",
-   "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
-   "dotari": "testetetete",
-   "imgs": [],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "e1",
-   "nume": "Frigider combinat",
-   "cat": "frigidere",
-   "pret": 1899,
-   "pretVechi": 2299,
-   "spec": "348 L",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e1",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "348 L",
-   "imgs": [
-    "asset:e1"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "e2",
-   "nume": "Mașină de spălat rufe",
-   "cat": "spalatoare",
-   "pret": 1499,
-   "pretVechi": 1799,
-   "spec": "8 kg",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e2",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "8 kg",
-   "imgs": [
-    "asset:e2"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "e3",
-   "nume": "Aragaz mixt",
-   "cat": "aragazuri",
-   "pret": 1199,
-   "pretVechi": 1499,
-   "spec": "4 ochiuri",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e3",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "4 ochiuri",
-   "imgs": [
-    "asset:e3"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "e4",
-   "nume": "Cuptor electric",
-   "cat": "cuptoare",
-   "pret": 999,
-   "pretVechi": 1299,
-   "spec": "71 L",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e4",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "71 L",
-   "imgs": [
-    "asset:e4"
+    "media/p3-0-871ab8f327.jpg",
+    "media/p3-1-4afd67f9d4.jpg",
+    "media/p3-2-0ad5077c5f.jpg"
    ],
    "stoc": "in_stoc"
   },
@@ -412,12 +632,12 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e6",
-   "nume": "Televizor LED 43 inch",
-   "cat": "tv",
-   "pret": 1299,
-   "pretVechi": 1599,
-   "spec": "43 inch",
+   "id": "e4",
+   "nume": "Cuptor electric",
+   "cat": "cuptoare",
+   "pret": 999,
+   "pretVechi": 1299,
+   "spec": "71 L",
    "orientativ": true,
    "putere": null,
    "autonomie": null,
@@ -425,11 +645,78 @@
    "faraPermis": false,
    "activ": true,
    "exemplu": false,
-   "img": "asset:e6",
+   "img": "asset:e4",
    "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "43 inch",
+   "dotari": "71 L",
    "imgs": [
-    "asset:e6"
+    "asset:e4"
+   ],
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "e3",
+   "nume": "Aragaz mixt",
+   "cat": "aragazuri",
+   "pret": 1199,
+   "pretVechi": 1499,
+   "spec": "4 ochiuri",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e3",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "4 ochiuri",
+   "imgs": [
+    "asset:e3"
+   ],
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "e9",
+   "nume": "APARAT DE AER CONDITIONAT MULTI SPLIT HEINNER HACMS-HS249912WH++",
+   "cat": "clima",
+   "pret": 4750,
+   "pretVechi": null,
+   "spec": "12000 BTU",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/e9-0-dbb3064c6d.jpg",
+   "desc": "",
+   "dotari": "Aparat de aer conditionat MULTI SPLIT HEINNER HACMS-HS249912WH++, 24000BTU (2 x 9000 BTU + 1 x 12000 BTU), Clasa energetica: racire A++/incalzire A+, functii: mentinere temperatura 8 grade, Ifeel, Sleep, Smart, Economy, Dimmer, temporizator 24h, auto restart, Alb",
+   "imgs": [
+    "media/e9-0-dbb3064c6d.jpg",
+    "media/e9-1-73aac3b06d.jpg"
+   ],
+   "stoc": "lipsa"
+  },
+  {
+   "id": "e7",
+   "nume": "Cafetieră espresso",
+   "cat": "cafea",
+   "pret": 349,
+   "pretVechi": 449,
+   "spec": "15 bar",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e7",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "15 bar",
+   "imgs": [
+    "asset:e7"
    ],
    "stoc": "in_stoc"
   },
@@ -449,53 +736,9 @@
    "exemplu": false,
    "img": "asset:e8",
    "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "20 L hguscbuawbubaduvbdubv",
+   "dotari": "20 L",
    "imgs": [
     "asset:e8"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "e9",
-   "nume": "Aer condiționat",
-   "cat": "clima",
-   "pret": 1699,
-   "pretVechi": 2099,
-   "spec": "12000 BTU",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e9",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "12000 BTU",
-   "imgs": [
-    "asset:e9"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
-   "id": "e7",
-   "nume": "Cafetieră espresso",
-   "cat": "cafea",
-   "pret": 349,
-   "pretVechi": 449,
-   "spec": "15 bar",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e7",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "15 bar sdgsdghhggf",
-   "imgs": [
-    "asset:e7"
    ],
    "stoc": "in_stoc"
   },
@@ -520,17 +763,80 @@
     "asset:e10"
    ],
    "stoc": "in_stoc"
+  },
+  {
+   "id": "e2",
+   "nume": "Masina de spalat RTS WMF90470NB-W 9Kg",
+   "cat": "spalatoare",
+   "pret": 1300,
+   "pretVechi": null,
+   "spec": "9 kg",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/e2-0-3ee9b05566.jpg",
+   "desc": "Masina de spalat RTS WMF90470NB-W 9Kg, 1400RPM, Motor Inverter, Clasa A",
+   "dotari": "Masina de spalat rufe RTS WMF90470NB-W este alegerea ideala pentru familiile care isi doresc performanta ridicata, consum redus de energie si functii moderne de ingrijire a hainelor. Cu o capacitate generoasa de 9 kg si motor BLDC Inverter, aceasta asigura spalare eficienta, functionare silentioasa si durabilitate pe termen lung.\n\nIncadrata in clasa energetica A, masina de spalat contribuie la reducerea consumului de energie si apa, avand un consum de doar 34 kWh/100 cicluri si 45 litri de apa per ciclu. Motorul Inverter ofera o functionare stabila, cu vibratii reduse si rezultate excelente la fiecare spalare.\n\nTamburul este conceput pentru a proteja tesaturile si pentru a asigura o distributie optima a rufelor. Sistemele inteligente de detectare a incarcaturii, echilibrare automata si detectare a spumei optimizeaza fiecare ciclu pentru performanta.\n\nBeneficii principale:\nCapacitate mare de spalare de 9 kg.\nMotor BLDC Inverter pentru eficienta ridicata si functionare silentioasa.\nClasa energetica A\nFunctie Abur pentru igienizare suplimentara si reducerea cutelor.\n15 programe de spalare adaptate diferitelor tipuri de tesaturi.\nViteza de centrifugare reglabila pana la 1400 RPM.\nAfisaj LED si panou modern si intuitiv.\nFunctie de intarziere pornire intre 3 si 24 ore.\nBlocare pentru copii pentru siguranta sporita.\n\nPrograme de spalare:\nMasina ofera 15 programe: Bumbac, Eco 40-60, Sport, Plapuma, Delicate, Haine bebelusi, Spalare cu jet, Mix, Rapid 15 minute, Rapid 42 minute, 20°C, Lana, Clatire + Stoarcere, Stoarcere si Curatare cuva.\n\nFunctii suplimentare:\nPentru flexibilitate maxima, utilizatorul poate ajusta temperatura, viteza de centrifugare, numarul de clatiri si poate activa optiunile de pre-spalare sau abur. Functia de repornire automata permite continuarea programului in cazul unei intreruperi de curent.",
+   "imgs": [
+    "media/e2-0-3ee9b05566.jpg",
+    "media/e2-1-774ca197bb.jpg"
+   ],
+   "stoc": "la_furnizor"
+  },
+  {
+   "id": "e1",
+   "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W",
+   "cat": "frigidere",
+   "pret": 1650,
+   "pretVechi": null,
+   "spec": "320 L",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/e1-0-3d3fd70b63.jpg",
+   "desc": "Combina frigorifica RTS RAC-FSRD412CBE-W, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Alb",
+   "dotari": "Combina frigorifica RTS RAC-FSRD412CBE-W, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Alb\n\nDesign modern si ergonomic\n\nCombina frigorifica RAC-FSRD412CBE-W este o solutie practica pentru locuinte, birouri, case de vacanta, pensiuni sau camere de hotel, oferind un volum generos intr-un format compact cu design modern si usor de integrat oriunde. Piciorusele reglabile permit amplasarea cu usurinta oriunde pe orice suprafata.\n\nCu un interior bine organizat, combina frigorifica iti ofera spatiul necesar pentru pastrarea alimentelor in cele mai bune conditii. Aceasta este prevazuta cu rafturi din sticla securizata rezistenta care pot fi pozitionate in functie de spatiul necesar, asigurand o vizibilitate excelenta si un nivel ridicat de siguranta in utilizare. In plus, rafturile amplasate pe usa si compartimentul dedicat pentru legume si fructe permit o organizare eficienta, astfel incat alimentele si bauturile sunt mereu usor accesibile.\n\nTotal No Frost\n\nTehnologia Total No Frost mentine o temperatura constanta si impiedica formarea ghetii atat in frigider, cat si in congelator. Astfel, alimentele isi pastreaza prospetimea si proprietatile nutritive pentru o perioada mai lunga, iar dezghetarea manuala nu mai este necesara.\n\nMulti Flow\n\nSistemul Multi Flow distribuie uniform aerul rece in toate compartimentele combinei frigorifice prin intermediul mai multor orificii de ventilatie. Astfel, temperatura ramane constanta pe fiecare raft, alimentele sunt racite mai rapid, iar prospetimea lor este pastrata pentru mai mult timp. In plus, circulatia uniforma a aerului contribuie la reducerea fluctuatiilor de temperatura cauzate de deschiderea frecventa a usii.\n\nTemperatura reglabila\n\nRegleaza cu usurinta temperatura interioara in functie de tipul alimentelor depozitate si de temperatura ambientala din incapere. Termostatul inteligent cu ecran tactil iti ofera control precis asupra nivelului de racire, contribuind la pastrarea prospetimii alimentelor si la functionarea eficienta in orice sezon.\n\nFunctii principale:\n\nSmart Mode (Mod Inteligent) - Regleaza automat temperatura in functie de temperatura ambientala si de conditiile din interiorul aparatului, pentru o functionare optima si un consum redus de energie.\n\nQuick Cooling (Racire Rapida) - Reduce rapid temperatura din compartimentul combinei frigorifice, fiind ideala atunci cand introduceti o cantitate mare de alimente proaspete.\n\nSuper Freeze (Congelare Rapida) - Congeleaza rapid alimentele pentru a pastra gustul, textura si proprietatile nutritive. Sunt disponibile doua programe: 6 ore sau 48 de ore.\n\nHoliday Mode (Mod Vacanta) - Optimizeaza automat temperatura in timpul perioadelor de absenta, reducand consumul de energie si mentinand aparatul in conditii optime de functionare.\n\nClasa energetica E\nCombina frigorifica este incadrata in clasa energetica E, echipata cu agent frigorific R600a.\n\nUsi reversibile\n\nUsile pot fi montate astfel incat sa se deschida spre stanga sau spre dreapta, oferindu-ti flexibilitatea a alege sensul de deschidere care se potriveste cel mai bine nevoilor tale in functie de configuratia bucatariei si spatiul disponibil.\n\nSpecificatii:\n\nVolum total de stocare: 320 L\n\nVolum alimente proaspete: 211 L (186+25 L)\n\nVolum congelator: 109 L\n\nCapacitate de congelare: 9 kg/24h\n\nClasa eficienta energetica: Clasa E\n\nConsum anual energie: 256 kWh\n\nTip de racire: Total No Frost\n\nIluminare Smart LED\n\nMulti Flow\n\nUsa reversibila: Da\n\nPicioare reglabile: Da\n\nAgent frigorific: R600a\n\nClasa climatica: SN/N/ST/T\n\nNivel de zgomot (dB): ≤ 39\n\nClasa de emisii de zgomot: C\n\nRaft (nr.): 3\n\nRaft usa (nr.):  3\n\nSertar legume (nr.): 1\n\nSertar congelator (nr.): 3\n\nTensiune de alimentare: 220-240V~/ 50Hz\n\nDimensiuni produs (Latime * Adancime * Inaltime): 600 x 658 x 1850 mm\n\nGreutate neta: 63 kg",
+   "imgs": [
+    "media/e1-0-3d3fd70b63.jpg",
+    "media/e1-1-493f917acc.jpg",
+    "media/e1-2-0569802008.jpg"
+   ],
+   "stoc": "la_furnizor"
+  },
+  {
+   "id": "e6",
+   "nume": "Televizor LED Smart VORTEX V32H501VS, HD, 81cm",
+   "cat": "tv",
+   "pret": 700,
+   "pretVechi": null,
+   "spec": "43 inch",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/e6-0-7280999f71.jpg",
+   "desc": "Televizor LED Smart VORTEX V32H501VS, HD, 81cm, margini subtiri, sistem operare VIDAA, Amazon Prime, Disney+, HBO Max, Netflix, YouTube",
+   "dotari": "Ecran de inalta claritate\n\nTelevizoarele VORTEX dispun de ecrane performante, capabile sa redea imaginile cu o claritate excelenta si cu un nivel ridicat de detaliu. Fie ca urmaresti un film, un meci sau un documentar, te vei bucura de o experienta vizuala captivanta, cu culori vii si contururi bine definite. Acest tip de ecran este ideal pentru cei care isi doresc o calitate vizuala superioara si un plus de realism in fiecare scena vizionata.\n\nSistem de operare VIDAA\n\nTelevizoarele Smart Vortex vin cu sistemul de operare VIDAA, care ofera acces rapid, facil, personalizat si intuitiv la aplicatiile de streaming favorite, precum Netflix, YouTube, Disney, Prime, Antena play, Voyo, MAX. Dar si aplicatii pentru screen mirror, magazin de aplicatii personalizat si multe altele.\n\nAjutat de un sistem dezvoltat si de un design inteligent, televizorul face profilul tau urmarind intotdeauna ceea ce iti place si afiseaza preferintele tale pe ecranul principal. Este vorba despre adaptarea continutului dupa placul tau. In esenta, totul este pentru tine.\n\nSunetul de exceptie completeaza experienta vizuala!\n\nSunetul surround se completeaza perfect cu experienta vizuala. Transforma-ti sufrageria in propriul cinematograf si bucura-te de sunetul tridimensional de inalta fidelitate redat fie prin boxele televizorului, soundbar sau prin sistemele 5.1 sau 7.1.\n\nUrmareste cele mai noi productii video si lasa-te captivat de culorile si contrastul natural completat de claritatea fundalului sonor. Fie ca asculti muzica sau joci jocuri video, efectele surround vor fi redate cat mai aproape de realitate.\n\nContrast ridicat\n\nDescoperiti detaliile dramatice ale umbrelor si profunzimea de camp.\n\nAlbul este mai stralucitor, negrul este mai intunecat si mai bogat, iar celelalte culori sunt indraznete si vii. Televizorul Vortex va permite sa descoperiti mai multe detalii in umbre si culori vii si reale pentru tot continutul video preferat.\n\nEmotie prin culoare!\n\nAdaptat pentru orice tip de imagine!\n\nPentru rezultate deosebite ale imaginii si sunetului, poti ajusta setarile video/ audio direct din telecomanda in functie de tipul programului pe care il urmaresti.\n\nAi optiuni diverse de balansare a imaginii si reglare a sunetului daca urmaresti un film, o emisiune, un eveniment sportiv sau te joci pe consola.\n\nBucura-te de calitatea imaginilor. Televizorul beneficieaza de o tehnologie de imbunatatire automata a culorilor si a contrastului. Timpul mic de raspuns ofera cursivitate si dinamica cinematografica imaginilor redate.\n\nFie ca te joci sau urmaresti un film, esti mereu transpus in mijlocului actiunii datorita imaginilor redate cat mai aproape de realitat.\n\nO imagine frumoasa din toate unghiurile\n\nIndiferent unde alegeti sa va asezati in sufragerie, experienta vizuala ramane la fel de captivanta si clara. Unghiul larg de vizualizare al televizorului asigura o calitate constanta a imaginii, fara distorsiuni sau pierderi de culoare, chiar si atunci cand priviti din lateral. Acest avantaj transforma fiecare colt al camerei intr-un loc perfect pentru vizionare, astfel incat intreaga familie sau grupul de prieteni sa se poata bucura impreuna de filme, meciuri sau emisiuni preferate. Tehnologia avansata a panoului permite pastrarea culorilor vii, a contrastului bine definit si a detaliilor fine din orice pozitie, oferind o experienta cinematografica autentica in confortul propriei case. Cu acest televizor, fiecare loc devine cel mai bun loc din casa\n\nDesign elegant cu rama subtire pentru o experienta captivanta\n\nTelevizorul impresioneaza printr-un design modern si minimalist, evidentiat de rama sa extrem de subtire, care aproape ca dispare din campul vizual. Aceasta caracteristica nu doar ca adauga un plus de eleganta incaperii, dar contribuie si la maximizarea suprafetei de afisare. Imaginea pare sa se extinda dincolo de marginile ecranului, oferind o senzatie de profunzime si imersiune greu de egalat. Atunci cand urmariti un film, un documentar sau un eveniment sportiv, totul pare mai real, mai aproape, mai intens. Estetica fara compromisuri transforma televizorul intr-un element decorativ discret, care se integreaza armonios in orice stil de amenajare, fie ca vorbim de un living clasic sau de unul contemporan. Cu o astfel de rama ingusta, accentul cade pe ceea ce conteaza cu adevarat: imaginea spectaculoasa care va acapareaza privirea.",
+   "imgs": [
+    "media/e6-0-7280999f71.jpg",
+    "media/e6-1-1ded3bee65.jpg",
+    "media/e6-2-5ccd190def.jpg"
+   ],
+   "stoc": "in_stoc"
   }
  ],
  "posts": [
-  {
-   "id": "nmws6u4kweme",
-   "titlu": "rhm,hj,mhj,ghj,",
-   "data": "2026-11-22",
-   "text": "fgmrhjmhj",
-   "activ": true,
-   "img": ""
-  },
   {
    "id": "n1",
    "titlu": "Dă startul reducerilor în luna noiembrie!",
@@ -558,19 +864,11 @@
  ],
  "blog": [
   {
-   "id": "bmws6ujhrpv5",
-   "titlu": "ertjetye",
-   "data": "2026-11-22",
-   "text": "etyjetyjkrtyryukry",
-   "activ": true,
-   "img": "media/blog-bmws6ujhrpv5-c5e54d8782.jpg"
-  },
-  {
    "id": "b1",
    "titlu": "Showroomul din Lipova se pregătește și pentru electrocasnice",
    "data": "2026-11-15",
    "activ": true,
-   "img": "",
+   "img": "media/blog-b1-e96b9c1f56.jpg",
    "text": "URDA Power Center rămâne locul din Lipova pentru scutere electrice, tricicluri, utilitare și ATV-uri. Pregătim și zona de electrocasnice, cu peste 1.000 de produse. Dacă știi deja ce cauți, scrie-ne din formularul de contact."
   }
  ],
@@ -593,7 +891,7 @@
    "id": "r3",
    "nume": "BT Direct",
    "luni": "12,24,36,48,60",
-   "dobanda": null,
+   "dobanda": 39.9,
    "nota": "Rate fără avans"
   },
   {
@@ -611,5 +909,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx52yv8v"
+ "_mediaVer": "mx2eaqfg"
 }
