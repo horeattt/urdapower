@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o6krh"
+  "_ping": "mx6o6oi9"
  },
  "cats": [
   {
@@ -1361,28 +1361,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "p2",
-   "nume": "RDB Chilia Plus",
-   "cat": "scutere",
-   "pret": 4150,
-   "pretVechi": 4900,
-   "putere": 1000,
-   "autonomie": 55,
-   "viteza": 25,
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "img": "media/p2-0-e1194d3e37.jpg",
-   "desc": "Scuter electric economic, cu frână pe disc și afișaj digital.   vevefvfvef",
-   "dotari": "Motor electric de 1000 W\nAutonomie de până la 55 km\nViteză maximă 25 km/h\nFără permis de conducere\nFrână pe disc\nAfișaj digital și suspensie confortabilă",
-   "imgs": [
-    "media/p2-0-e1194d3e37.jpg",
-    "media/p2-1-b8520cb5d8.jpg",
-    "media/p2-2-409fe0b760.jpg"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e2",
    "nume": "Masina de spalat RTS WMF90470NB-W 9Kg",
    "cat": "cuptoare",
@@ -1404,6 +1382,28 @@
     "media/e2-1-774ca197bb.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "p2",
+   "nume": "RDB Chilia Plus",
+   "cat": "scutere",
+   "pret": 4150,
+   "pretVechi": 4900,
+   "putere": 1000,
+   "autonomie": 55,
+   "viteza": 25,
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/p2-0-e1194d3e37.jpg",
+   "desc": "Scuter electric economic, cu frână pe disc și afișaj digital.   vevefvfvef",
+   "dotari": "Motor electric de 1000 W\nAutonomie de până la 55 km\nViteză maximă 25 km/h\nFără permis de conducere\nFrână pe disc\nAfișaj digital și suspensie confortabilă",
+   "imgs": [
+    "media/p2-0-e1194d3e37.jpg",
+    "media/p2-1-b8520cb5d8.jpg",
+    "media/p2-2-409fe0b760.jpg"
+   ],
+   "stoc": "in_stoc"
   },
   {
    "id": "p3",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o6krh"
+ "_mediaVer": "mx6o6oi9"
 }
