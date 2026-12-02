@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o4gl7"
+  "_ping": "mx6o4iyo"
  },
  "cats": [
   {
@@ -1336,28 +1336,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "p3",
-   "nume": "RDB Long",
-   "cat": "tricicluri",
-   "pret": 6300,
-   "pretVechi": null,
-   "putere": 2000,
-   "autonomie": 60,
-   "viteza": null,
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "img": "media/p3-0-871ab8f327.jpg",
-   "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
-   "dotari": "",
-   "imgs": [
-    "media/p3-0-871ab8f327.jpg",
-    "media/p3-1-4afd67f9d4.jpg",
-    "media/p3-2-0ad5077c5f.jpg"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e1",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W",
    "cat": "spalatoare",
@@ -1380,6 +1358,28 @@
     "media/e1-2-0569802008.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "p3",
+   "nume": "RDB Long",
+   "cat": "tricicluri",
+   "pret": 6300,
+   "pretVechi": null,
+   "putere": 2000,
+   "autonomie": 60,
+   "viteza": null,
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/p3-0-871ab8f327.jpg",
+   "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
+   "dotari": "",
+   "imgs": [
+    "media/p3-0-871ab8f327.jpg",
+    "media/p3-1-4afd67f9d4.jpg",
+    "media/p3-2-0ad5077c5f.jpg"
+   ],
+   "stoc": "in_stoc"
   },
   {
    "id": "e4",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o4gl7"
+ "_mediaVer": "mx6o4iyo"
 }
