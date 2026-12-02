@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6nris3"
+  "_ping": "mx6ns0vz"
  },
  "cats": [
   {
@@ -1251,7 +1251,7 @@
   {
    "id": "pmwzjsy6xmw2",
    "nume": "Masina de spalat RTS WMF70270AB-S 7Kg, 1200RPM, Motor Inverter, Steam, Slim, Clasa A",
-   "cat": "spalatoare",
+   "cat": "cuptoare",
    "pret": 1200,
    "pretVechi": null,
    "putere": null,
@@ -1657,5 +1657,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6nris3"
+ "_mediaVer": "mx6ns0vz"
 }
