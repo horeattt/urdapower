@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mitvy"
+  "_ping": "mx6mk7ro"
  },
  "cats": [
   {
@@ -144,9 +144,9 @@
   },
   {
    "id": "cmx6mk52dqvu",
-   "nume": "Categorie nouă",
-   "ico": "alt",
-   "hub": "vehicule"
+   "nume": "Radio",
+   "ico": "electro",
+   "hub": "electro"
   }
  ],
  "products": [
@@ -1514,5 +1514,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mitvy"
+ "_mediaVer": "mx6mk7ro"
 }
