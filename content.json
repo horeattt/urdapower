@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6lqvsp"
+  "_ping": "mx6ltj51"
  },
  "cats": [
   {
@@ -144,6 +144,27 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6lvxjymqz",
+   "nume": "RTS 129 Sistem Audio Profesional",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 970,
+   "pretVechi": null,
+   "spec": "60 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "RTS 129 Sistem Audio Profesional cu Amplificator Bluetooth și Iluminare LED",
+   "dotari": "Transformă fiecare eveniment într-o experiență de neuitat cu RTS - 129! Acest sistem audio performant este perfect pentru petreceri, karaoke, sau uz casnic, oferind un sunet puternic și o gamă variată de funcții moderne.\n\nCaracteristici principale:\nPutere totală: 60W pe canal (2 x 60W) pentru un sunet clar și puternic.\n\nEfecte dedicate: Funcție karaoke cu efect special pentru microfon.\n\nConectivitate extinsă: Compatibil cu Bluetooth, USB, SD Card și radio FM.\n\nRedare flexibilă: Suport pentru fișiere MP3 direct de pe USB sau card SD.\n\nIntrări multiple:\n\n2 intrări de microfon (inclusiv microfon wireless 215.5 MHz).\n\nAUX RCA pentru conectarea altor dispozitive.\n\nDesign atractiv: Difuzoare echipate cu iluminare LED colorată.\n\nDetalii tehnice:\nImpedanță difuzor joase: 4-8 Ohmi.\n\nImpedanță difuzor înalte: 4-16 Ohmi.\n\nGamă de frecvențe: 16Hz – 18kHz.\n\nDimensiune difuzor: 30.48 cm (12 inch).\n\nDimensiuni totale: 78 x 43 x 77 cm.\n\nGreutate: 26 kg.\n\nFuncționalități suplimentare:\nControl complet: Telecomandă inclusă pentru o gestionare facilă.\n\nSet complet: Include două boxe (ST/DR) pentru sunet stereo.\n\nPortabilitate: Design robust cu manere pentru transport facil.\n\nInformații suplimentare:\nProducător: RTS (RAC True Sound).\n\nDistribuitor: SC RAC74 IMPEX SRL, România.\n\nCertificări: CE, RoHS.\n\nLot: 01/2024.\n\nCuloare: Negru.\n\nRTS - 129 este soluția ideală pentru cei care caută performanță audio excelentă, funcții moderne și un design elegant. Perfect pentru orice ocazie!",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6lvxjymqz-0-900ec096e9.jpg"
+   ],
+   "img": "media/pmx6lvxjymqz-0-900ec096e9.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6ltf1u78z",
    "nume": "RTS 2213 Sistem Audio Profesional",
@@ -1284,5 +1305,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6lqvsp"
+ "_mediaVer": "mx6ltj51"
 }
