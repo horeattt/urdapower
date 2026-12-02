@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mmy84"
+  "_ping": "mx6mqxbi"
  },
  "cats": [
   {
@@ -150,6 +150,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6msx639lj",
+   "nume": "Radio portabil cu incarcaracare solara RAC-RX-BT3500",
+   "cat": "cmx6mk52dqvu",
+   "pret": 76,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Radio portabil cu incarcaracare solara RAC-RX-BT3500, FM/AM/SW, USB, TF MP3, Bluetooth, Lanterna",
+   "dotari": "Incarcare solara\nFM/AM/SW\nBaterie reincarcabila\nUSB\nMP3\nBluetooth\nLanterna",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6msx639lj-0-05a5e9f93c.jpg",
+    "media/pmx6msx639lj-1-c5b061ff4c.jpg",
+    "media/pmx6msx639lj-2-4178116f3c.jpg"
+   ],
+   "img": "media/pmx6msx639lj-0-05a5e9f93c.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6mqm80x5j",
    "nume": "Radio portabil cu incarcaracare solara RAC-RX-BT3500",
@@ -1560,5 +1583,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mmy84"
+ "_mediaVer": "mx6mqxbi"
 }
