@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6nap0f"
+  "_ping": "mx6nayg6"
  },
  "cats": [
   {
@@ -918,7 +918,7 @@
   {
    "id": "pmx2dokk9hir",
    "nume": "Combina frigorifica RTS RAC-FSRD358DBE-W",
-   "cat": "cmx53qkz15l5",
+   "cat": "spalatoare",
    "pret": 1200,
    "pretVechi": null,
    "spec": "268 L",
@@ -1669,5 +1669,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6nap0f"
+ "_mediaVer": "mx6nayg6"
 }
