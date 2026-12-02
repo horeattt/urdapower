@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6nm86h"
+  "_ping": "mx6nmbn4"
  },
  "cats": [
   {
@@ -1524,28 +1524,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e3",
-   "nume": "Aragaz mixt",
-   "cat": "aragazuri",
-   "pret": 1199,
-   "pretVechi": 1499,
-   "spec": "4 ochiuri",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e3",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "4 ochiuri",
-   "imgs": [
-    "asset:e3"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e8",
    "nume": "Cuptor cu microunde",
    "cat": "microunde",
@@ -1586,6 +1564,28 @@
    "dotari": "4 zone",
    "imgs": [
     "asset:e10"
+   ],
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "e3",
+   "nume": "Aragaz mixt",
+   "cat": "aragazuri",
+   "pret": 1199,
+   "pretVechi": 1499,
+   "spec": "4 ochiuri",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e3",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "4 ochiuri",
+   "imgs": [
+    "asset:e3"
    ],
    "stoc": "in_stoc"
   }
@@ -1663,5 +1663,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6nm86h"
+ "_mediaVer": "mx6nmbn4"
 }
