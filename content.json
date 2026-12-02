@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6loktt"
+  "_ping": "mx6lqvsp"
  },
  "cats": [
   {
@@ -144,6 +144,27 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6ltf1u78z",
+   "nume": "RTS 2213 Sistem Audio Profesional",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 1200,
+   "pretVechi": null,
+   "spec": "100 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "RTS 2213 Sistem Audio Profesional Activa și Pasiva cu Amplificator Bluetooth Incorporat",
+   "dotari": "Bucură-te de un sunet puternic și captivant cu sistemul audio RTS - 2213, disponibil în variantele Activa și Pasiva. Acest set modern de boxe este ideal pentru evenimente, concerte, karaoke sau petreceri, combinând performanța cu funcționalități avansate.\n\nCaracteristici principale:\nPutere impresionantă: 100W pe canal (2 x 50W), pentru un sunet clar și dinamic.\n\nEfecte multiple: Efect dedicat pentru microfon, ideal pentru karaoke.\n\nRedare versatilă: Compatibil cu Bluetooth, USB, SD Card, și radio FM.\n\nIntrări multiple: Două intrări de microfon (inclusiv microfon wireless 215.5 MHz) și AUX RCA.\n\nIluminare LED: Difuzoarele sunt echipate cu lumini atractive care transformă atmosfera.\n\nDetalii tehnice:\nImpedanță difuzor joase: 4-8 Ohmi.\n\nImpedanță difuzor înalte: 4-16 Ohmi.\n\nGamă de frecvențe: 16Hz – 18kHz.\n\nDimensiune difuzor: 25.4 cm (10 inch).\n\nDimensiuni cutie: 40 x 40 x 102 cm.\n\nGreutate:\n\nVarianta Activă: 19 kg.\n\nVarianta Pasivă: 16.5 kg.\n\nFuncționalități suplimentare:\nControl complet: Include telecomandă pentru gestionare ușoară.\n\nDesign robust: Cu mâner pentru transport simplificat.\n\nSunet stereo: Set complet de 2 boxe (ST/DR).\n\nInformații suplimentare:\nProducător: RTS (RAC True Sound).\n\nDistribuitor: SC RAC74 IMPEX SRL, România.\n\nCertificări: CE, RoHS.\n\nLot: 01/2024.\n\nCuloare: Negru.\n\nRTS - 2213 este alegerea ideală pentru oricine caută un sistem audio profesionist, capabil să ofere performanță excepțională și design elegant. Transformă evenimentele tale într-o experiență de neuitat!",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6ltf1u78z-0-ace0ed9c15.jpg"
+   ],
+   "img": "media/pmx6ltf1u78z-0-ace0ed9c15.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6lqroaec0",
    "nume": "Sistem audio RTS 212-1",
@@ -1263,5 +1284,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6loktt"
+ "_mediaVer": "mx6lqvsp"
 }
