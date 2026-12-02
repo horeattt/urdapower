@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mkvww"
+  "_ping": "mx6mmy84"
  },
  "cats": [
   {
@@ -150,6 +150,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6mqm80x5j",
+   "nume": "Radio portabil cu incarcaracare solara RAC-RX-BT3500",
+   "cat": "cmx6mk52dqvu",
+   "pret": 76,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Radio portabil cu incarcaracare solara RAC-RX-BT3500, FM/AM/SW, USB, TF MP3, Bluetooth, Lanterna, Negru",
+   "dotari": "Incarcare solara\n\nFM/AM/SW\n\nBaterie reincarcabila\n\nUSB\n\nMP3\n\nBluetooth\n\nLanterna",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6mqm80x5j-0-d96befde13.jpg",
+    "media/pmx6mqm80x5j-1-8f1aca2b92.jpg",
+    "media/pmx6mqm80x5j-2-466eeae6a1.jpg"
+   ],
+   "img": "media/pmx6mqm80x5j-0-d96befde13.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6mmqzg9m7",
    "nume": "Radio portabil RDB BT087",
@@ -1537,5 +1560,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mkvww"
+ "_mediaVer": "mx6mmy84"
 }
