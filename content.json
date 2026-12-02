@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6l53u0"
+  "_ping": "mx6l78z2"
  },
  "cats": [
   {
@@ -138,6 +138,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6l9h46659",
+   "nume": "Lada frigorifica RTS RAC-FBD110A-W",
+   "cat": "cmx53kaq05xy",
+   "pret": 580,
+   "pretVechi": null,
+   "spec": "92 L",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Lada frigorifica RTS RAC-FBD110A-W, 92L, Functie Frigider, Clasa E, 6 Niveluri de temperatura + Super, Alb",
+   "dotari": "Lada frigorifica RTS RAC-FBD110A-W cu o capacitate de 92 litri este alegerea ideala pentru pastrarea alimentelor congelate in conditii optime. Datorita dimensiunilor compacte, se integreaza cu usurinta in apartamente, case, bucatarii de vara, pensiuni sau spatii comerciale.\n\nFunctie frigider: Asigura conservarea alimentelor prin mentinerea unei temperaturi adecvate, contribuind la pastrarea prospetimii, valorii nutritive si calitatii acestora pentru o perioada indelungata.\n\nCu o capacitate de congelare de 5 kg/24 ore, aceasta permite congelarea rapida a alimentelor proaspete si mentinerea temperaturii optime pentru o perioada indelungata.\n\nControl simplu al temperaturii - Termostatul mecanic permite reglarea usoara a temperaturii in functie de necesitati, oferind o utilizare intuitiva si fiabila.\n\n6 niveluri de temperatura si functie Super pentru racire sau congelare rapida. Permite reglarea usoara a temperaturii in functie de necesitati, oferind flexibilitate pentru pastrarea alimentelor in conditii optime. Functia Super accelereaza procesul de congelare, mentinand prospetimea si calitatea produselor in timp.\n\nConsum optim si agent frigorific - Incadrata in clasa energetica E, lada frigorifica utilizeaza agentul frigorific R600a.\n\nDesign practic - Interiorul din aluminiu embosat este rezistent si usor de curatat, iar sistemul de drenaj faciliteaza procesul de dezghetare. Indicatorul luminos confirma functionarea aparatului, iar condensatorul integrat contribuie la un aspect compact.\n\nAvantaje\n\nFunctie frigider\n\nCapacitate totala de 92 litri\n\nCongelare de pana la 5 kg/24 ore\n\nControl mecanic al temperaturii\n\nSistem de racire static cu dezghetare manuala\n\nAgent frigorific R600a\n\nInterior din aluminiu embosat\n\nDrenaj pentru evacuarea apei la dezghetare\n\nIndicator luminos de functionare\n\nDesign compact, ideal pentru spatii reduse\n\nCuloare alba, usor de integrat in orice incapere\n\nSpecificatii tehnice\n\nModel: RTS RAC-FBD110A-W\n\nTip produs: Lada frigorifica\n\nCapacitate totala: 92 L\n\nClasa energetica: E (166 kWh/an)\n\nClasa climatica: ST\n\nCapacitate de congelare: 5 kg/24 h\n\nClasa emisii zgomot: C (39 dB)\n\nAlimentare: 220-240 V / 50 Hz\n\nControl temperatura: Mecanic\n\nSistem racire: Static (dezghetare manuala)\n\nAgent frigorific: R600a\n\nNumar usi: 1\n\nDrenaj: Da\n\nIndicator luminos: Da\n\nCondensator: Interior\n\nMaterial interior: Aluminiu embosat\n\nDimensiuni produs (Latime x Adancime x Inaltime): 470 x 563 x 845 mm\n\nDimensiuni ambalaj: 495 x 585 x 879 mm\n\nGreutate neta: 19,5 kg\n\nGreutate bruta: 22 kg\n\nContinut pachet:\n\n1 x Lada frigorifica RTS RAC-FBD110A-W\n\n1 x Manual de utilizare",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6l9h46659-0-3e5447cb2c.jpg",
+    "media/pmx6l9h46659-1-7c269b272e.jpg",
+    "media/pmx6l9h46659-2-2fd03985c3.jpg"
+   ],
+   "img": "media/pmx6l9h46659-0-3e5447cb2c.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6l726uahr",
    "nume": "Lada frigorifica RTS RAC-FBD170A-W",
@@ -1122,5 +1145,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6l53u0"
+ "_mediaVer": "mx6l78z2"
 }
