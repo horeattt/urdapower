@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6nqbl7"
+  "_ping": "mx6nris3"
  },
  "cats": [
   {
@@ -1427,7 +1427,7 @@
   {
    "id": "e2",
    "nume": "Masina de spalat RTS WMF90470NB-W 9Kg",
-   "cat": "spalatoare",
+   "cat": "cuptoare",
    "pret": 1300,
    "pretVechi": null,
    "spec": "9 kg",
@@ -1657,5 +1657,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6nqbl7"
+ "_mediaVer": "mx6nris3"
 }
