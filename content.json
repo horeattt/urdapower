@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6m5xkc"
+  "_ping": "mx6m8ds1"
  },
  "cats": [
   {
@@ -144,6 +144,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6mavd3qes",
+   "nume": "Boxă Portabilă RTS-5012",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 300,
+   "pretVechi": null,
+   "spec": "30 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxă Portabilă RTS-5012 – Compactă, Versatilă și Puternică",
+   "dotari": "Boxa Portabilă RTS-5012 îmbină performanța audio de înaltă calitate cu funcționalități versatile, fiind alegerea perfectă pentru petreceri, karaoke sau ascultarea muzicii preferate oriunde te-ai afla. Cu un design portabil și o putere impresionantă, această boxă te va surprinde prin performanță și comoditate.\n\n\n\nCaracteristici principale:\nPutere RMS: 30W – oferă un sunet clar, cu bass profund și frecvențe bine echilibrate.\n\nDifuzor performant: Diametrul de 30,48 cm asigură o experiență audio plină de energie.\n\nBaterie puternică: 7,4V - 2400mAh, ideală pentru utilizare prelungită fără întreruperi.\n\n\nFuncționalități multiple și conectivitate:\nEfect de ecou pentru microfon: Perfect pentru karaoke și evenimente interactive.\n\nConectivitate Bluetooth (BT): Redă muzica preferată direct de pe telefon sau tabletă, fără cabluri.\n\nFuncție TWS (True Wireless Stereo): Conectează două boxe compatibile pentru un sunet stereo amplificat.\n\nRadio FM: Ascultă posturile tale preferate oriunde.\n\nRedare MP3: Compatibilă cu USB și carduri TF pentru o experiență audio flexibilă.\n\n\nAccesorii incluse pentru o utilizare ușoară:\nMicrofon cu cablu: Ideal pentru karaoke sau prezentări.\n\nTelecomandă: Controlează boxa de la distanță pentru o experiență confortabilă.\n\nCablu AV: Extinde conectivitatea la alte dispozitive audio.\n\n\nPortabilitate și design compact:\nDimensiuni cutie: 38 x 32 x 54 cm, ușor de transportat și depozitat.\n\n7 moduri de redare: Personalizează experiența audio în funcție de preferințe.\n\nDe ce să alegi Boxa Portabilă RTS-5012?\nPerformanță audio excelentă: Sunet puternic și clar într-un format portabil.\n\nConectivitate și funcționalitate extinsă: Perfectă pentru orice tip de eveniment.\n\nUșor de utilizat: Accesoriile incluse și funcțiile intuitive fac din RTS-5012 o alegere simplă și eficientă.\n\n\n\nBoxa Portabilă RTS-5012 este soluția ideală pentru cei care își doresc sunet de calitate, versatilitate și portabilitate într-un singur produs!",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6mavd3qes-0-c300326a45.jpg",
+    "media/pmx6mavd3qes-1-395171a0d9.jpg",
+    "media/pmx6mavd3qes-2-1676c65581.jpg"
+   ],
+   "img": "media/pmx6mavd3qes-0-c300326a45.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6m86eotu5",
    "nume": "Boxa portabila multifunctionala RTS CH-6617",
@@ -1417,5 +1440,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6m5xkc"
+ "_mediaVer": "mx6m8ds1"
 }
