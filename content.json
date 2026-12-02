@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6my69h"
+  "_ping": "mx6n10xh"
  },
  "cats": [
   {
@@ -153,7 +153,7 @@
   {
    "id": "pmx6n0s8ven8",
    "nume": "Boxa portabila H@F HF-F666",
-   "cat": "cmx6mk52dqvu",
+   "cat": "cmx6ldbyvtnj",
    "pret": 60,
    "pretVechi": null,
    "spec": "",
@@ -1652,5 +1652,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6my69h"
+ "_mediaVer": "mx6n10xh"
 }
