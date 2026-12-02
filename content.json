@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6lli4r"
+  "_ping": "mx6loktt"
  },
  "cats": [
   {
@@ -144,6 +144,27 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6lqroaec0",
+   "nume": "Sistem audio RTS 212-1",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 1200,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Sistem audio RTS 212-1, 2 subwoofere 12inch, Bluetooth, LED display, set complet",
+   "dotari": "",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6lqroaec0-0-eee9e728a3.jpg"
+   ],
+   "img": "media/pmx6lqroaec0-0-eee9e728a3.jpg",
+   "stoc": "lipsa"
+  },
   {
    "id": "pmx6lofdzxds",
    "nume": "Boxa Smart RTS 8012 cu Tableta 15.4\"",
@@ -1242,5 +1263,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6lli4r"
+ "_mediaVer": "mx6loktt"
 }
