@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o3vct"
+  "_ping": "mx6o3xr2"
  },
  "cats": [
   {
@@ -1404,29 +1404,6 @@
    "stoc": "lipsa"
   },
   {
-   "id": "e2",
-   "nume": "Masina de spalat RTS WMF90470NB-W 9Kg",
-   "cat": "cuptoare",
-   "pret": 1300,
-   "pretVechi": null,
-   "spec": "9 kg",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "media/e2-0-3ee9b05566.jpg",
-   "desc": "Masina de spalat RTS WMF90470NB-W 9Kg, 1400RPM, Motor Inverter, Clasa A",
-   "dotari": "Masina de spalat rufe RTS WMF90470NB-W este alegerea ideala pentru familiile care isi doresc performanta ridicata, consum redus de energie si functii moderne de ingrijire a hainelor. Cu o capacitate generoasa de 9 kg si motor BLDC Inverter, aceasta asigura spalare eficienta, functionare silentioasa si durabilitate pe termen lung.\n\nIncadrata in clasa energetica A, masina de spalat contribuie la reducerea consumului de energie si apa, avand un consum de doar 34 kWh/100 cicluri si 45 litri de apa per ciclu. Motorul Inverter ofera o functionare stabila, cu vibratii reduse si rezultate excelente la fiecare spalare.\n\nTamburul este conceput pentru a proteja tesaturile si pentru a asigura o distributie optima a rufelor. Sistemele inteligente de detectare a incarcaturii, echilibrare automata si detectare a spumei optimizeaza fiecare ciclu pentru performanta.\n\nBeneficii principale:\nCapacitate mare de spalare de 9 kg.\nMotor BLDC Inverter pentru eficienta ridicata si functionare silentioasa.\nClasa energetica A\nFunctie Abur pentru igienizare suplimentara si reducerea cutelor.\n15 programe de spalare adaptate diferitelor tipuri de tesaturi.\nViteza de centrifugare reglabila pana la 1400 RPM.\nAfisaj LED si panou modern si intuitiv.\nFunctie de intarziere pornire intre 3 si 24 ore.\nBlocare pentru copii pentru siguranta sporita.\n\nPrograme de spalare:\nMasina ofera 15 programe: Bumbac, Eco 40-60, Sport, Plapuma, Delicate, Haine bebelusi, Spalare cu jet, Mix, Rapid 15 minute, Rapid 42 minute, 20°C, Lana, Clatire + Stoarcere, Stoarcere si Curatare cuva.\n\nFunctii suplimentare:\nPentru flexibilitate maxima, utilizatorul poate ajusta temperatura, viteza de centrifugare, numarul de clatiri si poate activa optiunile de pre-spalare sau abur. Functia de repornire automata permite continuarea programului in cazul unei intreruperi de curent.",
-   "imgs": [
-    "media/e2-0-3ee9b05566.jpg",
-    "media/e2-1-774ca197bb.jpg"
-   ],
-   "stoc": "la_furnizor"
-  },
-  {
    "id": "e1",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W",
    "cat": "spalatoare",
@@ -1447,6 +1424,29 @@
     "media/e1-0-3d3fd70b63.jpg",
     "media/e1-1-493f917acc.jpg",
     "media/e1-2-0569802008.jpg"
+   ],
+   "stoc": "la_furnizor"
+  },
+  {
+   "id": "e2",
+   "nume": "Masina de spalat RTS WMF90470NB-W 9Kg",
+   "cat": "cuptoare",
+   "pret": 1300,
+   "pretVechi": null,
+   "spec": "9 kg",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/e2-0-3ee9b05566.jpg",
+   "desc": "Masina de spalat RTS WMF90470NB-W 9Kg, 1400RPM, Motor Inverter, Clasa A",
+   "dotari": "Masina de spalat rufe RTS WMF90470NB-W este alegerea ideala pentru familiile care isi doresc performanta ridicata, consum redus de energie si functii moderne de ingrijire a hainelor. Cu o capacitate generoasa de 9 kg si motor BLDC Inverter, aceasta asigura spalare eficienta, functionare silentioasa si durabilitate pe termen lung.\n\nIncadrata in clasa energetica A, masina de spalat contribuie la reducerea consumului de energie si apa, avand un consum de doar 34 kWh/100 cicluri si 45 litri de apa per ciclu. Motorul Inverter ofera o functionare stabila, cu vibratii reduse si rezultate excelente la fiecare spalare.\n\nTamburul este conceput pentru a proteja tesaturile si pentru a asigura o distributie optima a rufelor. Sistemele inteligente de detectare a incarcaturii, echilibrare automata si detectare a spumei optimizeaza fiecare ciclu pentru performanta.\n\nBeneficii principale:\nCapacitate mare de spalare de 9 kg.\nMotor BLDC Inverter pentru eficienta ridicata si functionare silentioasa.\nClasa energetica A\nFunctie Abur pentru igienizare suplimentara si reducerea cutelor.\n15 programe de spalare adaptate diferitelor tipuri de tesaturi.\nViteza de centrifugare reglabila pana la 1400 RPM.\nAfisaj LED si panou modern si intuitiv.\nFunctie de intarziere pornire intre 3 si 24 ore.\nBlocare pentru copii pentru siguranta sporita.\n\nPrograme de spalare:\nMasina ofera 15 programe: Bumbac, Eco 40-60, Sport, Plapuma, Delicate, Haine bebelusi, Spalare cu jet, Mix, Rapid 15 minute, Rapid 42 minute, 20°C, Lana, Clatire + Stoarcere, Stoarcere si Curatare cuva.\n\nFunctii suplimentare:\nPentru flexibilitate maxima, utilizatorul poate ajusta temperatura, viteza de centrifugare, numarul de clatiri si poate activa optiunile de pre-spalare sau abur. Functia de repornire automata permite continuarea programului in cazul unei intreruperi de curent.",
+   "imgs": [
+    "media/e2-0-3ee9b05566.jpg",
+    "media/e2-1-774ca197bb.jpg"
    ],
    "stoc": "la_furnizor"
   },
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o3vct"
+ "_mediaVer": "mx6o3xr2"
 }
