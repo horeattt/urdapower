@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mkkw7"
+  "_ping": "mx6mkvww"
  },
  "cats": [
   {
@@ -150,6 +150,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6mmqzg9m7",
+   "nume": "Radio portabil RDB BT087",
+   "cat": "cmx6mk52dqvu",
+   "pret": 80,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Radio portabil RDB BT087, functii multiple, radio FM/AM/SW, bluetooth, stereo",
+   "dotari": "Aceasta boxa portabila este partenerul perfect pentru a va aduce muzica preferata oriunde mergeti. Cu un design compact si o constructie robusta, aceasta boxa ofera sunet de inalta calitate intr-un pachet usor de transportat. Cu o boxa portabila de calitate, sunetul bun este mereu la indemana.",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6mmqzg9m7-0-46515f7300.jpg",
+    "media/pmx6mmqzg9m7-1-467962eff6.jpg",
+    "media/pmx6mmqzg9m7-2-1fd35ba551.jpg"
+   ],
+   "img": "media/pmx6mmqzg9m7-0-46515f7300.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6mimq3hh5",
    "nume": "Radio portabil RDB 2030BT",
@@ -1514,5 +1537,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mkkw7"
+ "_mediaVer": "mx6mkvww"
 }
