@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mqxbi"
+  "_ping": "mx6mt6sx"
  },
  "cats": [
   {
@@ -150,6 +150,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6muljfx4f",
+   "nume": "Radio portabil RDB 1588BT",
+   "cat": "cmx6mk52dqvu",
+   "pret": 75,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Radio portabil RDB 1588BT functii multiple, radio FM/AM/SW, Bluetooth, stereo, Negru",
+   "dotari": "Aceasta boxa portabila este partenerul perfect pentru a va aduce muzica preferata oriunde mergeti.\n\n﻿Cu un design compact si o constructie robusta, aceasta boxa ofera sunet de inalta calitate intr-un pachet usor de transportat.\n\nCu o boxa portabila de calitate, sunetul bun este mereu la indemana.",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6muljfx4f-0-6b960eb483.jpg",
+    "media/pmx6muljfx4f-1-4e5c5bf5d0.jpg",
+    "media/pmx6muljfx4f-2-9c778d0640.jpg"
+   ],
+   "img": "media/pmx6muljfx4f-0-6b960eb483.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6msx639lj",
    "nume": "Radio portabil cu incarcaracare solara RAC-RX-BT3500",
@@ -1583,5 +1606,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mqxbi"
+ "_mediaVer": "mx6mt6sx"
 }
