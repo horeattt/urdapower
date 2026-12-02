@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6noi9h"
+  "_ping": "mx6npmir"
  },
  "cats": [
   {
@@ -117,12 +117,6 @@
    "id": "tv",
    "nume": "Televizoare",
    "ico": "electro"
-  },
-  {
-   "id": "cmx53kaq05xy",
-   "nume": "Lada",
-   "ico": "electro",
-   "hub": "electro"
   },
   {
    "id": "cmx6ldbyvtnj",
@@ -1663,5 +1657,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6noi9h"
+ "_mediaVer": "mx6npmir"
 }
