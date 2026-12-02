@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6m0l7h"
+  "_ping": "mx6m38yk"
  },
  "cats": [
   {
@@ -144,6 +144,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6m5qrw63e",
+   "nume": "Boxa RTS-2605",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 400,
+   "pretVechi": null,
+   "spec": "40 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxă Portabilă RTS-2605 – Compactă, Puternică și Versatilă",
+   "dotari": "Boxa RTS-2605 îți aduce performanță audio impresionantă, conectivitate avansată și un design atrăgător, perfectă pentru petreceri, karaoke sau momentele de relaxare. Cu un sunet bine definit și funcționalități moderne, această boxă este companionul ideal pentru orice ocazie.\n\n\n\nCaracteristici principale:\nPutere RMS: 40W (2x20W) – sunet clar și dinamic, ideal pentru diferite tipuri de evenimente.\n\nDifuzor de joase: Două difuzoare de 16,51 cm (2x6,5 inch) pentru un bass profund și echilibrat.\n\n\nFuncționalități multiple și conectivitate:\nIntrare pentru microfon: Cu efect de ecou, ideal pentru sesiuni de karaoke sau anunțuri.\n\nBluetooth (BT): Redă muzica preferată direct de pe dispozitive mobile, fără cabluri.\n\nFuncție TWS (True Wireless Stereo): Permite conectarea a două boxe compatibile pentru un sunet stereo mai amplu.\n\nRadio FM: Bucură-te de posturile tale preferate fără echipamente suplimentare.\n\nRedare MP3: Compatibilă cu USB și carduri TF, pentru acces rapid la muzică.\n\nIntrare auxiliară (AUX): Conectează microfoane și alte dispozitive externe prin jack dedicat.\n\n\nEfecte vizuale și accesorii incluse:\nJocuri de lumini integrate: Creează o atmosferă vibrantă, perfectă pentru petreceri.\n\nMicrofon cu cablu inclus: Ideal pentru karaoke sau activități interactive.\n\n\nPortabilitate și autonomie:\nBaterie de înaltă capacitate: 7,4V - 2400mAh, pentru ore întregi de utilizare.\n\nDimensiuni compacte: 26 x 29 x 60,5 cm, ușor de transportat și depozitat.\n\nDe ce să alegi Boxa RTS-2605?\nPerformanță audio excelentă: Potrivită pentru spații mici și medii.\n\nFuncții multiple: Karaoke, redare muzică și conectivitate extinsă.\n\nDesign modern cu lumini integrate: Adaugă un plus de stil și atmosferă.\n\n\n\nBoxa Portabilă RTS-2605 este partenerul ideal pentru cei care își doresc un produs compact, ușor de utilizat și capabil să ofere o experiență audio de calitate, oriunde și oricând.",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6m5qrw63e-0-3529a8c98a.jpg",
+    "media/pmx6m5qrw63e-1-d9b770bc24.jpg",
+    "media/pmx6m5qrw63e-2-9a015d1e8a.jpg"
+   ],
+   "img": "media/pmx6m5qrw63e-0-3529a8c98a.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6m34yk57b",
    "nume": "RTS 8500 Sistem Audio Profesional",
@@ -1371,5 +1394,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6m0l7h"
+ "_mediaVer": "mx6m38yk"
 }
