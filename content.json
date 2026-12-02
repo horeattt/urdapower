@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o4pmx"
+  "_ping": "mx6o4s8z"
  },
  "cats": [
   {
@@ -1293,27 +1293,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "pmws8mpyriyw",
-   "nume": "RDB Paris",
-   "cat": "scutere",
-   "pret": 3150,
-   "pretVechi": 3500,
-   "putere": 600,
-   "autonomie": 60,
-   "viteza": 25,
-   "desc": "",
-   "dotari": "Vsbdbdnvbsjsj",
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmws8mpyriyw-0-37829a5b00.jpg",
-    "media/pmws8mpyriyw-1-2cdbf1775a.jpg"
-   ],
-   "img": "media/pmws8mpyriyw-0-37829a5b00.jpg",
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e1",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W",
    "cat": "spalatoare",
@@ -1336,6 +1315,27 @@
     "media/e1-2-0569802008.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "pmws8mpyriyw",
+   "nume": "RDB Paris",
+   "cat": "scutere",
+   "pret": 3150,
+   "pretVechi": 3500,
+   "putere": 600,
+   "autonomie": 60,
+   "viteza": 25,
+   "desc": "",
+   "dotari": "Vsbdbdnvbsjsj",
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmws8mpyriyw-0-37829a5b00.jpg",
+    "media/pmws8mpyriyw-1-2cdbf1775a.jpg"
+   ],
+   "img": "media/pmws8mpyriyw-0-37829a5b00.jpg",
+   "stoc": "in_stoc"
   },
   {
    "id": "p2",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o4pmx"
+ "_mediaVer": "mx6o4s8z"
 }
