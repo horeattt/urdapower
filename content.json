@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o0s4g"
+  "_ping": "mx6o2uhb"
  },
  "cats": [
   {
@@ -1404,28 +1404,6 @@
    "stoc": "lipsa"
   },
   {
-   "id": "e7",
-   "nume": "Cafetieră espresso",
-   "cat": "cafea",
-   "pret": 349,
-   "pretVechi": 449,
-   "spec": "15 bar",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e7",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "15 bar",
-   "imgs": [
-    "asset:e7"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e2",
    "nume": "Masina de spalat RTS WMF90470NB-W 9Kg",
    "cat": "cuptoare",
@@ -1447,6 +1425,28 @@
     "media/e2-1-774ca197bb.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "e7",
+   "nume": "Cafetieră espresso",
+   "cat": "cafea",
+   "pret": 349,
+   "pretVechi": 449,
+   "spec": "15 bar",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e7",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "15 bar",
+   "imgs": [
+    "asset:e7"
+   ],
+   "stoc": "in_stoc"
   },
   {
    "id": "e1",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o0s4g"
+ "_mediaVer": "mx6o2uhb"
 }
