@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o6dst"
+  "_ping": "mx6o6i5x"
  },
  "cats": [
   {
@@ -1317,27 +1317,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "pmws8mpyriyw",
-   "nume": "RDB Paris",
-   "cat": "scutere",
-   "pret": 3150,
-   "pretVechi": 3500,
-   "putere": 600,
-   "autonomie": 60,
-   "viteza": 25,
-   "desc": "",
-   "dotari": "Vsbdbdnvbsjsj",
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmws8mpyriyw-0-37829a5b00.jpg",
-    "media/pmws8mpyriyw-1-2cdbf1775a.jpg"
-   ],
-   "img": "media/pmws8mpyriyw-0-37829a5b00.jpg",
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e4",
    "nume": "Masina de spalat rufe RTS RAC-WMF10456RD-W",
    "cat": "cuptoare",
@@ -1358,6 +1337,27 @@
     "media/e4-0-9c513fe9ae.jpg",
     "media/e4-1-c300152a83.jpg"
    ],
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "pmws8mpyriyw",
+   "nume": "RDB Paris",
+   "cat": "scutere",
+   "pret": 3150,
+   "pretVechi": 3500,
+   "putere": 600,
+   "autonomie": 60,
+   "viteza": 25,
+   "desc": "",
+   "dotari": "Vsbdbdnvbsjsj",
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmws8mpyriyw-0-37829a5b00.jpg",
+    "media/pmws8mpyriyw-1-2cdbf1775a.jpg"
+   ],
+   "img": "media/pmws8mpyriyw-0-37829a5b00.jpg",
    "stoc": "in_stoc"
   },
   {
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o6dst"
+ "_mediaVer": "mx6o6i5x"
 }
