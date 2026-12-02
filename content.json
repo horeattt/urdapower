@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o95m7"
+  "_ping": "mx6o9891"
  },
  "cats": [
   {
@@ -1338,7 +1338,7 @@
     "media/e2-0-3ee9b05566.jpg",
     "media/e2-1-774ca197bb.jpg"
    ],
-   "stoc": "la_furnizor"
+   "stoc": "in_stoc"
   },
   {
    "id": "p1",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o95m7"
+ "_mediaVer": "mx6o9891"
 }
