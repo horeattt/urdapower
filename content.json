@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6npmir"
+  "_ping": "mx6nqbl7"
  },
  "cats": [
   {
@@ -78,7 +78,7 @@
   },
   {
    "id": "cuptoare",
-   "nume": "Cuptoare",
+   "nume": "Masini de spalat rufe",
    "ico": "electro",
    "hub": "electro"
   },
@@ -1657,5 +1657,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6npmir"
+ "_mediaVer": "mx6nqbl7"
 }
