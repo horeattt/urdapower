@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6n10xh"
+  "_ping": "mx6n1dyk"
  },
  "cats": [
   {
@@ -150,6 +150,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6n3aeel1j",
+   "nume": "Radio portabil RDB 607B",
+   "cat": "cmx6mk52dqvu",
+   "pret": 40,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Radio portabil RDB 607B, FM/AM/SW",
+   "dotari": "Acest radio portabil este o sursa de divertisment clasica si convenabila, oferindu-va acces la posturi de radio FM/AM/SW intr-un dispozitiv compact si usor de transportat. Cu un design ergonomic si usor de utilizat, acest radio va permite sa ascultati emisiuni de radio preferate sau sa fiti la curent cu stirile si informatiile actuale. Caracteristicile includ un afisaj si control al volumului. Fie ca sunteti acasa, in drumetii sau in calatorii, acest radio portabil este partenerul ideal pentru a va bucura de muzica si informatii. Simplu, eficient si mereu la indemana.\n\nCaracteristici generale\n\nTip produs Radio portabil\n\nTuner AM/FM/SW\n\nTip alimentare Baterii\n\nMaterial Plastic\n\nCuloare Maro",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6n3aeel1j-0-069453260c.jpg",
+    "media/pmx6n3aeel1j-1-d0b6daccbf.jpg",
+    "media/pmx6n3aeel1j-2-20ab77f86f.jpg"
+   ],
+   "img": "media/pmx6n3aeel1j-0-069453260c.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6n0s8ven8",
    "nume": "Boxa portabila H@F HF-F666",
@@ -1652,5 +1675,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6n10xh"
+ "_mediaVer": "mx6n1dyk"
 }
