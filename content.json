@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o4atd"
+  "_ping": "mx6o4d06"
  },
  "cats": [
   {
@@ -1358,29 +1358,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "e4",
-   "nume": "Masina de spalat rufe RTS RAC-WMF10456RD-W",
-   "cat": "cuptoare",
-   "pret": 1600,
-   "pretVechi": null,
-   "spec": "10 KG",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "media/e4-0-9c513fe9ae.jpg",
-   "desc": "Masina de spalat rufe RTS RAC-WMF10456RD-W, 10 kg, Clasa A, 1400 RPM, Inverter Direct Drive, Steam, Alb",
-   "dotari": "Masina de spalat RTS RAC-WMF10456RD-W este alegerea ideala oferind performante excelente de spalare, consum redus de energie si o functionare fiabila datorita motorului Inverter Direct Drive. Cu o capacitate de 10 kg si viteza de centrifugare de pana la 1400 RPM, aceasta asigura rezultate eficiente pentru fiecare ciclu de spalare.\n\nPerformanta si economie\n\nIncadrata in Clasa Energetica A, masina de spalat contribuie la reducerea consumului de energie si apa. Consumul este de doar 51 kWh la 100 de cicluri si 51 litri de apa pe ciclu, oferind un echilibru optim intre eficienta si costuri reduse.\n\nMotor Inverter Direct Drive\n\nMotorul Inverter Direct Drive asigura o functionare stabila, eficienta si durabila, reducand vibratiile si contribuind la o spalare eficienta a hainelor.\n\n14 programe de spalare\n\nBeneficiezi de o gama variata de programe adaptate diferitelor tipuri de tesaturi si nevoi: Bumbac, Eco 40-60, Sport, Plapuma, Rapid 15 minute, 20°C, Lana, Clatire + Stoarcere, Doar Stoarcere, Curatare tub, Super Spa, Lenjerie intima, Geaca de puf, Spalare delicata\n\nFunctii inteligente\n\nMasina este echipata cu tehnologii moderne pentru confort si rezultate optime: Sistem inteligent de spalare, Detectare automata a incarcaturii, Echilibrare automata a tamburului, Detectare si eliminare spuma, Repornire automata dupa intreruperea alimentarii\n\nControl flexibil\n\nAlege temperatura si viteza de centrifugare potrivite fiecarui tip de tesatura:\n\nTemperaturi: Rece / 20°C / 40°C / 60°C / 90°C\n\nCentrifugare: 1400 / 1200 / 1000 / 800 / 400 RPM sau fara centrifugare\n\nFunctii suplimentare\n\nSpălare de noapte silentioasa\n\nPrespalare\n\nBlocare pentru copii\n\nPornire intarziata\n\nReglare temperatura\n\nReglare viteza de centrifugare\n\nProgramare intarziere: 3-24 h\n\nSpecificatii principale:\n\nTip model: Incarcare frontala\n\nCapacitate spalare: 10 kg\n\nViteza maxima centrifugare: 1400 RPM\n\nViteză variabilă de centrifugare: 1400 / 1200 / 1000 / 800 / 400 / fără centrifugare\n\nTemperatură variabilă (℃): Rece/30/40/60/90℃\n\nAfișaj: LED\n\nPanou de comanda: Touchscreen\n\nMotor: Inverter Direct Drive\n\nClasa energetica: A\n\nConsum energie: 51 kWh / 100 cicluri\n\nConsum apa: 51 l/ciclu\n\nVolum tambur: 64 l\n\nDimensiune tambur interior: Φ510 x 363.5\n\nNivel zgomot spalare: 60 dBA\n\nNivel zgomot centrifugare: 76 dBA\n\nDimensiuni (L x A x I): 595 x 600 x 850 mm\n\nDimensiune ușă (diametru ramă exterioară): 520mm\n\nUnghi deschidere ușă: 150°\n\nGreutate: 73 kg (Greutate cu ambalaj: 79 kg)\n\nTensiune de operare: AC 220-240V\n\nFrecvență nominală: 50Hz\n\nPutere nominală de încălzire (W): 1800W\n\nPutere maximă de intrare (W): 1850W\n\nPutere nominală de spălare (W): 200W\n\nPutere centrifugare (W): 500W\n\nPerformanță centrifugare: B\n\nIndice eficiență spălare: 1.10 \n\nClasă impermeabilitate: IPX4\n\nPresiune apă (Mpa): 0.03-1\n\nRTS RAC-WMF10456RD-W combina eficienta energetica, tehnologia moderna si usurinta in utilizare, oferind rezultate excelente la fiecare spalare.",
-   "imgs": [
-    "media/e4-0-9c513fe9ae.jpg",
-    "media/e4-1-c300152a83.jpg"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e1",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W",
    "cat": "spalatoare",
@@ -1403,6 +1380,29 @@
     "media/e1-2-0569802008.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "e4",
+   "nume": "Masina de spalat rufe RTS RAC-WMF10456RD-W",
+   "cat": "cuptoare",
+   "pret": 1600,
+   "pretVechi": null,
+   "spec": "10 KG",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/e4-0-9c513fe9ae.jpg",
+   "desc": "Masina de spalat rufe RTS RAC-WMF10456RD-W, 10 kg, Clasa A, 1400 RPM, Inverter Direct Drive, Steam, Alb",
+   "dotari": "Masina de spalat RTS RAC-WMF10456RD-W este alegerea ideala oferind performante excelente de spalare, consum redus de energie si o functionare fiabila datorita motorului Inverter Direct Drive. Cu o capacitate de 10 kg si viteza de centrifugare de pana la 1400 RPM, aceasta asigura rezultate eficiente pentru fiecare ciclu de spalare.\n\nPerformanta si economie\n\nIncadrata in Clasa Energetica A, masina de spalat contribuie la reducerea consumului de energie si apa. Consumul este de doar 51 kWh la 100 de cicluri si 51 litri de apa pe ciclu, oferind un echilibru optim intre eficienta si costuri reduse.\n\nMotor Inverter Direct Drive\n\nMotorul Inverter Direct Drive asigura o functionare stabila, eficienta si durabila, reducand vibratiile si contribuind la o spalare eficienta a hainelor.\n\n14 programe de spalare\n\nBeneficiezi de o gama variata de programe adaptate diferitelor tipuri de tesaturi si nevoi: Bumbac, Eco 40-60, Sport, Plapuma, Rapid 15 minute, 20°C, Lana, Clatire + Stoarcere, Doar Stoarcere, Curatare tub, Super Spa, Lenjerie intima, Geaca de puf, Spalare delicata\n\nFunctii inteligente\n\nMasina este echipata cu tehnologii moderne pentru confort si rezultate optime: Sistem inteligent de spalare, Detectare automata a incarcaturii, Echilibrare automata a tamburului, Detectare si eliminare spuma, Repornire automata dupa intreruperea alimentarii\n\nControl flexibil\n\nAlege temperatura si viteza de centrifugare potrivite fiecarui tip de tesatura:\n\nTemperaturi: Rece / 20°C / 40°C / 60°C / 90°C\n\nCentrifugare: 1400 / 1200 / 1000 / 800 / 400 RPM sau fara centrifugare\n\nFunctii suplimentare\n\nSpălare de noapte silentioasa\n\nPrespalare\n\nBlocare pentru copii\n\nPornire intarziata\n\nReglare temperatura\n\nReglare viteza de centrifugare\n\nProgramare intarziere: 3-24 h\n\nSpecificatii principale:\n\nTip model: Incarcare frontala\n\nCapacitate spalare: 10 kg\n\nViteza maxima centrifugare: 1400 RPM\n\nViteză variabilă de centrifugare: 1400 / 1200 / 1000 / 800 / 400 / fără centrifugare\n\nTemperatură variabilă (℃): Rece/30/40/60/90℃\n\nAfișaj: LED\n\nPanou de comanda: Touchscreen\n\nMotor: Inverter Direct Drive\n\nClasa energetica: A\n\nConsum energie: 51 kWh / 100 cicluri\n\nConsum apa: 51 l/ciclu\n\nVolum tambur: 64 l\n\nDimensiune tambur interior: Φ510 x 363.5\n\nNivel zgomot spalare: 60 dBA\n\nNivel zgomot centrifugare: 76 dBA\n\nDimensiuni (L x A x I): 595 x 600 x 850 mm\n\nDimensiune ușă (diametru ramă exterioară): 520mm\n\nUnghi deschidere ușă: 150°\n\nGreutate: 73 kg (Greutate cu ambalaj: 79 kg)\n\nTensiune de operare: AC 220-240V\n\nFrecvență nominală: 50Hz\n\nPutere nominală de încălzire (W): 1800W\n\nPutere maximă de intrare (W): 1850W\n\nPutere nominală de spălare (W): 200W\n\nPutere centrifugare (W): 500W\n\nPerformanță centrifugare: B\n\nIndice eficiență spălare: 1.10 \n\nClasă impermeabilitate: IPX4\n\nPresiune apă (Mpa): 0.03-1\n\nRTS RAC-WMF10456RD-W combina eficienta energetica, tehnologia moderna si usurinta in utilizare, oferind rezultate excelente la fiecare spalare.",
+   "imgs": [
+    "media/e4-0-9c513fe9ae.jpg",
+    "media/e4-1-c300152a83.jpg"
+   ],
+   "stoc": "in_stoc"
   },
   {
    "id": "e9",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o4atd"
+ "_mediaVer": "mx6o4d06"
 }
