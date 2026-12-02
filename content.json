@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6lbpd1"
+  "_ping": "mx6ldeb1"
  },
  "cats": [
   {
@@ -138,9 +138,9 @@
   },
   {
    "id": "cmx6ldbyvtnj",
-   "nume": "Categorie nouă",
-   "ico": "alt",
-   "hub": "vehicule"
+   "nume": "Boxe",
+   "ico": "electro",
+   "hub": "electro"
   }
  ],
  "products": [
@@ -1174,5 +1174,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6lbpd1"
+ "_mediaVer": "mx6ldeb1"
 }
