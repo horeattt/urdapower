@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o6i5x"
+  "_ping": "mx6o6krh"
  },
  "cats": [
   {
@@ -1295,28 +1295,6 @@
    "spec": "7 KG"
   },
   {
-   "id": "p1",
-   "nume": "RDB Inspire",
-   "cat": "scutere",
-   "pret": 4500,
-   "pretVechi": 4900,
-   "putere": 2000,
-   "autonomie": 60,
-   "viteza": 25,
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "img": "media/p1-0-9d23592c3a.jpg",
-   "desc": "Scuter electric cu design modern și confort sporit, potrivit pentru drumurile de zi cu zi.",
-   "dotari": "Motor electric de 2000 W\nAutonomie de până la 60 km\nViteză maximă 25 km/h\nSe conduce fără permis\nDesign modern și confort sporit",
-   "imgs": [
-    "media/p1-0-9d23592c3a.jpg",
-    "media/p1-1-9bb1f79a09.jpg",
-    "media/p1-2-1bd63b5ba4.jpg"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e4",
    "nume": "Masina de spalat rufe RTS RAC-WMF10456RD-W",
    "cat": "cuptoare",
@@ -1336,6 +1314,28 @@
    "imgs": [
     "media/e4-0-9c513fe9ae.jpg",
     "media/e4-1-c300152a83.jpg"
+   ],
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "p1",
+   "nume": "RDB Inspire",
+   "cat": "scutere",
+   "pret": 4500,
+   "pretVechi": 4900,
+   "putere": 2000,
+   "autonomie": 60,
+   "viteza": 25,
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/p1-0-9d23592c3a.jpg",
+   "desc": "Scuter electric cu design modern și confort sporit, potrivit pentru drumurile de zi cu zi.",
+   "dotari": "Motor electric de 2000 W\nAutonomie de până la 60 km\nViteză maximă 25 km/h\nSe conduce fără permis\nDesign modern și confort sporit",
+   "imgs": [
+    "media/p1-0-9d23592c3a.jpg",
+    "media/p1-1-9bb1f79a09.jpg",
+    "media/p1-2-1bd63b5ba4.jpg"
    ],
    "stoc": "in_stoc"
   },
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o6i5x"
+ "_mediaVer": "mx6o6krh"
 }
