@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o4zkz"
+  "_ping": "mx6o528h"
  },
  "cats": [
   {
@@ -1249,28 +1249,6 @@
    "spec": "493L"
   },
   {
-   "id": "pmwzjsy6xmw2",
-   "nume": "Masina de spalat RTS WMF70270AB-S 7Kg, 1200RPM, Motor Inverter, Steam, Slim, Clasa A",
-   "cat": "cuptoare",
-   "pret": 1200,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "desc": "",
-   "dotari": "",
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmwzjsy6xmw2-0-7436ae7578.jpg",
-    "media/pmwzjsy6xmw2-1-ba29cda1ca.jpg"
-   ],
-   "img": "media/pmwzjsy6xmw2-0-7436ae7578.jpg",
-   "stoc": "in_stoc",
-   "spec": "7 KG"
-  },
-  {
    "id": "e1",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W",
    "cat": "spalatoare",
@@ -1293,6 +1271,28 @@
     "media/e1-2-0569802008.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "pmwzjsy6xmw2",
+   "nume": "Masina de spalat RTS WMF70270AB-S 7Kg, 1200RPM, Motor Inverter, Steam, Slim, Clasa A",
+   "cat": "cuptoare",
+   "pret": 1200,
+   "pretVechi": null,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "",
+   "dotari": "",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmwzjsy6xmw2-0-7436ae7578.jpg",
+    "media/pmwzjsy6xmw2-1-ba29cda1ca.jpg"
+   ],
+   "img": "media/pmwzjsy6xmw2-0-7436ae7578.jpg",
+   "stoc": "in_stoc",
+   "spec": "7 KG"
   },
   {
    "id": "p1",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o4zkz"
+ "_mediaVer": "mx6o528h"
 }
