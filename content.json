@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mk7ro"
+  "_ping": "mx6mkkw7"
  },
  "cats": [
   {
@@ -153,7 +153,7 @@
   {
    "id": "pmx6mimq3hh5",
    "nume": "Radio portabil RDB 2030BT",
-   "cat": "cmx6ldbyvtnj",
+   "cat": "cmx6mk52dqvu",
    "pret": 130,
    "pretVechi": null,
    "spec": "",
@@ -1514,5 +1514,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mk7ro"
+ "_mediaVer": "mx6mkkw7"
 }
