@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6n3iug"
+  "_ping": "mx6n5x3v"
  },
  "cats": [
   {
@@ -111,12 +111,6 @@
    "nume": "Plite",
    "ico": "electro",
    "hub": "electro"
-  },
-  {
-   "id": "cmws6uuuakbd",
-   "nume": "Avioane",
-   "ico": "cargo",
-   "hub": "vehicule"
   },
   {
    "hub": "electro",
@@ -1675,5 +1669,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6n3iug"
+ "_mediaVer": "mx6n5x3v"
 }
