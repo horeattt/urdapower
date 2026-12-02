@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o55zm"
+  "_ping": "mx6o5h4v"
  },
  "cats": [
   {
@@ -1360,28 +1360,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "p3",
-   "nume": "RDB Long",
-   "cat": "tricicluri",
-   "pret": 6300,
-   "pretVechi": null,
-   "putere": 2000,
-   "autonomie": 60,
-   "viteza": null,
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "img": "media/p3-0-871ab8f327.jpg",
-   "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
-   "dotari": "",
-   "imgs": [
-    "media/p3-0-871ab8f327.jpg",
-    "media/p3-1-4afd67f9d4.jpg",
-    "media/p3-2-0ad5077c5f.jpg"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e4",
    "nume": "Masina de spalat rufe RTS RAC-WMF10456RD-W",
    "cat": "cuptoare",
@@ -1401,6 +1379,28 @@
    "imgs": [
     "media/e4-0-9c513fe9ae.jpg",
     "media/e4-1-c300152a83.jpg"
+   ],
+   "stoc": "in_stoc"
+  },
+  {
+   "id": "p3",
+   "nume": "RDB Long",
+   "cat": "tricicluri",
+   "pret": 6300,
+   "pretVechi": null,
+   "putere": 2000,
+   "autonomie": 60,
+   "viteza": null,
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/p3-0-871ab8f327.jpg",
+   "desc": "Produs exemplu. Completează din administrare modelul, prețul și specificațiile reale.",
+   "dotari": "",
+   "imgs": [
+    "media/p3-0-871ab8f327.jpg",
+    "media/p3-1-4afd67f9d4.jpg",
+    "media/p3-2-0ad5077c5f.jpg"
    ],
    "stoc": "in_stoc"
   },
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o55zm"
+ "_mediaVer": "mx6o5h4v"
 }
