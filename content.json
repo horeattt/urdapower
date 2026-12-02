@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o6oi9"
+  "_ping": "mx6o6uoh"
  },
  "cats": [
   {
@@ -1340,27 +1340,6 @@
    "stoc": "in_stoc"
   },
   {
-   "id": "pmws8mpyriyw",
-   "nume": "RDB Paris",
-   "cat": "scutere",
-   "pret": 3150,
-   "pretVechi": 3500,
-   "putere": 600,
-   "autonomie": 60,
-   "viteza": 25,
-   "desc": "",
-   "dotari": "Vsbdbdnvbsjsj",
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmws8mpyriyw-0-37829a5b00.jpg",
-    "media/pmws8mpyriyw-1-2cdbf1775a.jpg"
-   ],
-   "img": "media/pmws8mpyriyw-0-37829a5b00.jpg",
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e2",
    "nume": "Masina de spalat RTS WMF90470NB-W 9Kg",
    "cat": "cuptoare",
@@ -1382,6 +1361,27 @@
     "media/e2-1-774ca197bb.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "pmws8mpyriyw",
+   "nume": "RDB Paris",
+   "cat": "scutere",
+   "pret": 3150,
+   "pretVechi": 3500,
+   "putere": 600,
+   "autonomie": 60,
+   "viteza": 25,
+   "desc": "",
+   "dotari": "Vsbdbdnvbsjsj",
+   "faraPermis": true,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmws8mpyriyw-0-37829a5b00.jpg",
+    "media/pmws8mpyriyw-1-2cdbf1775a.jpg"
+   ],
+   "img": "media/pmws8mpyriyw-0-37829a5b00.jpg",
+   "stoc": "in_stoc"
   },
   {
    "id": "p2",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o6oi9"
+ "_mediaVer": "mx6o6uoh"
 }
