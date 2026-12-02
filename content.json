@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mdmr6"
+  "_ping": "mx6mgaug"
  },
  "cats": [
   {
@@ -144,6 +144,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6mimq3hh5",
+   "nume": "Radio portabil RDB 2030BT",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 130,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Radio portabil RDB 2030BT, functii multiple, Radio FM/AM/SW, Bluetooth, Stereo",
+   "dotari": "Radio portabil RDB 2030BT,\n\nFunctii multiple: Radio FM/AM/SW, Bluetooth, Stereo",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6mimq3hh5-0-983124ff96.jpg",
+    "media/pmx6mimq3hh5-1-84ec571125.jpg",
+    "media/pmx6mimq3hh5-2-9616a39e1b.jpg"
+   ],
+   "img": "media/pmx6mimq3hh5-0-983124ff96.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6mg4evj2u",
    "nume": "Boxa portabila multifunctionala RTS CH-2629D",
@@ -1485,5 +1508,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mdmr6"
+ "_mediaVer": "mx6mgaug"
 }
