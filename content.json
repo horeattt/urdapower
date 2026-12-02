@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6l9nyn"
+  "_ping": "mx6lbpd1"
  },
  "cats": [
   {
@@ -135,6 +135,12 @@
    "nume": "Combina frigorifica",
    "ico": "electro",
    "hub": "electro"
+  },
+  {
+   "id": "cmx6ldbyvtnj",
+   "nume": "Categorie nouă",
+   "ico": "alt",
+   "hub": "vehicule"
   }
  ],
  "products": [
@@ -1168,5 +1174,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6l9nyn"
+ "_mediaVer": "mx6lbpd1"
 }
