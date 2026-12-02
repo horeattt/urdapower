@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6ldeb1"
+  "_ping": "mx6ldq1a"
  },
  "cats": [
   {
@@ -144,6 +144,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6lg23nham",
+   "nume": "Boxa RTS-8215 Smart cu Tabletă & Microfon Wireless",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 1700,
+   "pretVechi": null,
+   "spec": "120 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxa RTS-8215 Smart cu Tabletă & Microfon Wireless\nBoxa activă RTS 8215 Smart este un sistem audio puternic, echipat cu o tabletă Android de 15,4\" și conectivitate extinsă. Ideală pentru evenimente, petreceri și prezentări, aceasta oferă un sunet clar și puternic datorită difuzoarelor sale de 2x15\" și tweetere-lor de 2x3\".\n\nCaracteristici principale:\n- Tableta integrată: Ecran tactil de 15,4\", Android 11.0, procesor Cortex A7 (1,2 GHz), 2GB RAM, 32GB stocare.\n\n- Conectivitate diversificată: Bluetooth, Wi-Fi, HDMI, USB, MicroSD, AUX, Radio FM, compatibila cu mp3/ mp4/ mp5.\n\n- Microfon wireless inclus: Permite utilizarea fără cabluri, ideal pentru karaoke sau prezentări.\n\n- Sunet puternic și clar: Woofer 2x15\" + tweeter 2x3\", putere maximă de 120W, impedanță 4 ohmi.\n\n- Transport facil: Mânere , roți incorporate pentru deplasare ușoară, cutie din lemn si panou din plastic.\n\n- Accesorii incluse: Telecomandă pentru control de la distanță.\n\nAlte detalii:\n- Răspuns în frecvență: 45Hz-20kHz\n\n- Alimentare: 110-220V, 50/60Hz\n\n- Dimensiune boxa: 419x282x1300mm\n\n- Dimensiune la cutie: 478x438x1400mm\n\nDotata cu bas, ecou microfon, volum chitara, volum microfon, lumina RGB si spot light in partea de jos.\n\nBoxa RTS-8215 Smart cu Tabletă & Microfon Wireless este alegerea perfectă pentru cei care doresc un sistem audio versatil, cu funcționalități moderne și un sunet de calitate!",
+   "dotari": "",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6lg23nham-0-8800b93971.jpg",
+    "media/pmx6lg23nham-1-699830c8ab.jpg",
+    "media/pmx6lg23nham-2-dde55e0a00.jpg"
+   ],
+   "img": "media/pmx6lg23nham-0-8800b93971.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6lbio0am2",
    "nume": "Frigider cu o usa RTS RAC-FSRS120DT",
@@ -1174,5 +1197,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6ldeb1"
+ "_mediaVer": "mx6ldq1a"
 }
