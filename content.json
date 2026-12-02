@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6o3m27"
+  "_ping": "mx6o3p75"
  },
  "cats": [
   {
@@ -1427,28 +1427,6 @@
    "stoc": "lipsa"
   },
   {
-   "id": "e7",
-   "nume": "Cafetieră espresso",
-   "cat": "cafea",
-   "pret": 349,
-   "pretVechi": 449,
-   "spec": "15 bar",
-   "orientativ": true,
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "asset:e7",
-   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
-   "dotari": "15 bar",
-   "imgs": [
-    "asset:e7"
-   ],
-   "stoc": "in_stoc"
-  },
-  {
    "id": "e1",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W",
    "cat": "spalatoare",
@@ -1471,6 +1449,28 @@
     "media/e1-2-0569802008.jpg"
    ],
    "stoc": "la_furnizor"
+  },
+  {
+   "id": "e7",
+   "nume": "Cafetieră espresso",
+   "cat": "cafea",
+   "pret": 349,
+   "pretVechi": 449,
+   "spec": "15 bar",
+   "orientativ": true,
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "asset:e7",
+   "desc": "Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",
+   "dotari": "15 bar",
+   "imgs": [
+    "asset:e7"
+   ],
+   "stoc": "in_stoc"
   },
   {
    "id": "e6",
@@ -1658,5 +1658,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6o3m27"
+ "_mediaVer": "mx6o3p75"
 }
