@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6lw1lr"
+  "_ping": "mx6lxz3o"
  },
  "cats": [
   {
@@ -144,6 +144,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6m0e2lzjf",
+   "nume": "Boxa portabila RTS-2807, tip troler cu roti",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 570,
+   "pretVechi": null,
+   "spec": "60 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxa portabila RTS-2807, tip troler cu roti, 60W, Bluetooth, USB, TF, Radio FM, AUX, Telecomanda, Cablu AV, Microfon cu fir",
+   "dotari": "Functii si parametrii\n\n2* 8\" boxa reincarcabila\n\nPutere: 60W\n\nBaterie: 12V / 4.5Ah\n\nCu: USB/TF/FM/BT/Aux mic/Mic in/ Chitara in/TWS\n\nCu Master Volum/Mic PRI/REP/EQ mode\n\nCu: Mic Tones efect\n\nCu: MENIU ajustabil\n\nCu: Mufa 5V Output /Spatiu dedicat telefon\n\nBoxa portabila tip troler cu roti\n\nCu afisaj LED\n\nCu Telecomanda/Cablu AV/Cablu alimentare/Microfon cu fir\n\nCu 8 tipuri de jocuri de lumini\n\nGreutate neta: 8.08kg\n\nGreutate bruta: 9.3kg\n\nDimensiune boxa: 27 x 28 x 63,5cm\n\nDimensiune cutie: 32.3 x 30.8 x 66.5cm",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6m0e2lzjf-0-5d48fbc065.jpg",
+    "media/pmx6m0e2lzjf-1-1258ed8c20.jpg",
+    "media/pmx6m0e2lzjf-2-b7b12559f3.jpg"
+   ],
+   "img": "media/pmx6m0e2lzjf-0-5d48fbc065.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6lxtspbve",
    "nume": "Boxa portabila RTS-8202",
@@ -1327,5 +1350,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6lw1lr"
+ "_mediaVer": "mx6lxz3o"
 }
