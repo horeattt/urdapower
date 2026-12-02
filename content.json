@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6lkrfw"
+  "_ping": "mx6lli4r"
  },
  "cats": [
   {
@@ -144,6 +144,28 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6lofdzxds",
+   "nume": "Boxa Smart RTS 8012 cu Tableta 15.4\"",
+   "cat": "scutere",
+   "pret": 1500,
+   "pretVechi": null,
+   "spec": "100 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxa Smart RTS 8012 cu Tableta 15.4\", Android, WiFi, Bluetooth, HDMI, Lumini RGB, Microfon Wireless, Karaoke, USB, Card SD, Radio FM, Compatibila Google si YouTube",
+   "dotari": "Boxa RTS-8012, 100 W, ecran tactil 15,4”, Android, Wi-Fi, Bluetooth, HDMI, USB, FM, karaoke, microfon wireless inclus, iluminare RGB\n\nTransforma orice petrecere intr-o experienta completa de sunet si lumini, conceputa pentru muzica, karaoke, redare multimedia si evenimente, aceasta combina sunetul puternic cu functiile unui sistem smart si controlul intuitiv prin ecranul tactil integrat.\n\nEcranul tactil de 15,4 inch Full HD 1080P si sistemul Android permit accesarea aplicatiilor compatibile si redarea continutului multimedia. Conectivitatea Wi-Fi, Bluetooth si iesirea HDMI extind posibilitatile de utilizare, atat acasa, cat si la petreceri, prezentari sau evenimente private.\n\nSistemul audio este format dintr-un woofer de 12 inch si doua tweetere de 3 inch, cu o putere de 100 W, pentru bass profund, frecvente inalte clare si volum generos.\n\nPentru redarea continutului, RTS-8012 dispune de Bluetooth, USB, SD/TF, FM si AUX si este compatibila cu formatele MP3, MP4 si MP5. Functia TWS permite conectarea wireless a doua boxe compatibile pentru un sunet stereo mai amplu.\n\nFunctia karaoke este completata de microfonul wireless inclus, doua intrari pentru microfon si reglaje pentru volum, ecou, bass si inalte. Sunt disponibile si functii de inregistrare, repetare si prioritate microfon.\n\nIluminarea RGB integrata in zona wooferului dispune de 6 moduri de efecte luminoase, contribuind la atmosfera de petrecere. Carcasa din lemn, tableta touchscreen si telecomanda inclusa completeaza dotarile acestui sistem multimedia.\n\nCaracteristici principale:\n\nPutere: 100 W\n\nEcran tactil: 15,4 inch Full HD 1080P\n\nSistem de operare: Android 13\n\nMemorie: 2 GB RAM + 32 GB ROM\n\nConectivitate: Wi-Fi, Bluetooth si HDMI\n\nRedare: USB, SD/TF, FM si AUX\n\nFormate compatibile: MP3 / MP4 / MP5\n\nFunctie TWS\n\nMicrofon wireless inclus\n\n2 intrari pentru microfon + 1 intrare AUX\n\nReglaje: bass, inalte, ecou, volum microfon si volum general\n\nFunctie de inregistrare si redare a inregistrarilor\n\nFunctie repetare si prioritate microfon\n\nIluminare RGB cu 6 moduri de efecte luminoase\n\nDifuzoare: 1 × woofer de 12 inch + 2 × tweetere de 3 inch\n\nRaspuns in frecventa: 45 Hz – 20 kHz\n\nRaport semnal/zgomot: 88 ± 3 dB\n\nImpedanta: 4 ohmi RMS\n\nAlimentare: AC 110–220 V, 50/60 Hz\n\nDimensiuni: 40 × 38 × 109.5 cm\n\nDimensiuni ambalaj: 44 × 42.5 × 117.5 cm\n\nGreutate: 20 Kg",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6lofdzxds-0-4287145f75.jpg",
+    "media/pmx6lofdzxds-1-898c70748f.jpg"
+   ],
+   "img": "media/pmx6lofdzxds-0-4287145f75.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6lkkgeibx",
    "nume": "Boxă portabilă RTS-8015 cu tabletă integrată",
@@ -1220,5 +1242,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6lkrfw"
+ "_mediaVer": "mx6lli4r"
 }
