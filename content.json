@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mb2tt"
+  "_ping": "mx6mdmr6"
  },
  "cats": [
   {
@@ -144,6 +144,28 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6mg4evj2u",
+   "nume": "Boxa portabila multifunctionala RTS CH-2629D",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 280,
+   "pretVechi": null,
+   "spec": "20 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxa portabila multifunctionala RTS CH-2629D, 20W, Bluetooth, Telecomanda, Microfon cu fir, True Wireless Stereo, Joc de lumini RGB, Radio FM, Interfata USB, AUX, Micro SD, Acumulator 3.7V, 3600mAh, 2 Difuzoare bass de 6.5 inch, 4.5 Kg, 49 x 25 x 33 cm",
+   "dotari": "RTS CH-2629D este o boxa portabila multifunctionala, conceputa pentru muzica, petreceri, karaoke si momente de relaxare alaturi de familie sau prieteni. Cu o putere de 20W si doua difuzoare de bass de 6.5 inch, boxa ofera un sunet puternic si dinamic, potrivit atat pentru utilizarea in interior, cat si pentru diferite activitati in aer liber.\n\nConectivitate Bluetooth\n\nTehnologia Bluetooth permite redarea muzicii preferate direct de pe smartphone, tableta sau alte dispozitive compatibile, fara a fi necesara utilizarea cablurilor.\n\nFunctie True Wireless Stereo\n\nFunctia True Wireless Stereo permite conectarea wireless a doua boxe compatibile, pentru obtinerea unui sunet stereo mai amplu si o experienta audio imbunatatita.\n\n2 difuzoare de bass de 6.5 inch\n\nBoxa este echipata cu doua difuzoare de 6.5 inch, concepute pentru a oferi un sunet puternic si un bass bine evidentiat. Puterea de 20W o transforma intr-o alegere potrivita pentru petreceri, karaoke sau ascultarea muzicii preferate.\n\nJoc de lumini RGB\n\nSistemul de iluminare completeaza atmosfera si adauga un efect vizual atractiv in timpul redarii muzicii, fiind ideal pentru petreceri si seri de karaoke.\n\nMicrofon cu fir inclus\n\nBoxa RTS CH-2629D este livrata impreuna cu un microfon cu fir, astfel incat poate fi utilizata pentru karaoke, prezentari, discursuri sau diferite activitati recreative.\n\nMultiple optiuni de redare\n\nPe langa conexiunea Bluetooth, boxa dispune de interfata USB, intrare AUX si slot pentru card Micro SD. Astfel, muzica poate fi redata din mai multe surse, in functie de preferinte.\n\nRadio FM\n\nFunctia Radio FM permite ascultarea posturilor radio preferate direct de pe boxa, fara a fi necesar un dispozitiv suplimentar pentru redarea continutului audio.\n\nTelecomanda inclusa\n\nTelecomanda inclusa permite controlarea mai usoara a functiilor boxei de la distanta, oferind un plus de confort in utilizarea zilnica.\n\nAcumulator reincarcabil de 3600mAh\n\nBoxa este echipata cu un acumulator de 3.7V si 3600mAh, oferind libertate de utilizare fara conectarea permanenta la o sursa de alimentare.\n\nDesign portabil\n\nCu dimensiuni de 49 x 25 x 33 cm si o greutate de aproximativ 4.5 kg, RTS CH-2629D imbina puterea audio cu avantajele unei boxe portabile, fiind usor de integrat in diferite spatii si potrivita pentru evenimente, petreceri sau activitati recreative.\n\nCaracteristici principale:\n\nModel: RTS CH-2629D\n\nTip produs: Boxa portabila multifunctionala\n\nPutere: 20W\n\nFrecventa de lucru: 100Hz-20KHz\n\nDifuzoare: 2 x 6.5 inch\n\nBluetooth 5.3\n\nTrue Wireless Stereo (TWS)\n\nJoc de lumini RGB\n\nRadio FM\n\nInterfata USB\n\nIntrare AUX\n\nSlot card Micro SD / TF Card\n\nMicrofon cu fir inclus\n\nTelecomanda inclusa\n\nAcumulator: 3.7V, 3600 mAh\n\nGreutate: neta 4.5 kg / bruta 5 kg\n\nDimensiuni: 49 x 25 x 33 cm\n\nRTS CH-2629D este o solutie versatila pentru cei care isi doresc muzica, karaoke si multiple posibilitati de conectare intr-un singur dispozitiv. Cele doua difuzoare de 6.5 inch, iluminarea RGB, conectivitatea Bluetooth si functia TWS completeaza experienta de utilizare si transforma boxa intr-un partener potrivit pentru petreceri si momente de distractie.",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6mg4evj2u-0-bee561981f.jpg",
+    "media/pmx6mg4evj2u-1-85b13077e1.jpg"
+   ],
+   "img": "media/pmx6mg4evj2u-0-bee561981f.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6mdfb9d53",
    "nume": "Boxă Portabilă RTS-6502",
@@ -1463,5 +1485,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mb2tt"
+ "_mediaVer": "mx6mdmr6"
 }
