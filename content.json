@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6nht0p"
+  "_ping": "mx6nk4c4"
  },
  "cats": [
   {
@@ -751,7 +751,7 @@
   {
    "id": "pmx549v0zjat",
    "nume": "Lada frigorifica RTS RAC-FBD218A-W",
-   "cat": "cmx53kaq05xy",
+   "cat": "aragazuri",
    "pret": 800,
    "pretVechi": null,
    "spec": "195 L",
@@ -1663,5 +1663,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6nht0p"
+ "_mediaVer": "mx6nk4c4"
 }
