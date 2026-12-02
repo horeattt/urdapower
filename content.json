@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6m8ds1"
+  "_ping": "mx6mb2tt"
  },
  "cats": [
   {
@@ -144,6 +144,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6mdfb9d53",
+   "nume": "Boxă Portabilă RTS-6502",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 290,
+   "pretVechi": null,
+   "spec": "15 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxă Portabilă RTS-6502 – Compactă, Versatilă și Ușor de Utilizat",
+   "dotari": "Boxa RTS-6502 oferă un sunet de calitate într-un format compact, fiind perfectă pentru karaoke, muzică sau orice alt eveniment. Cu funcționalități moderne, autonomie generoasă și un design elegant, acest produs se remarcă prin ușurința în utilizare și versatilitate.\n\n\n\nCaracteristici principale:\nPutere RMS: 15W – sunet clar și echilibrat, ideal pentru spații mici și medii.\n\nDifuzor de joase: Două difuzoare de 16,51 cm pentru un bass profund și vibrant.\n\n\nFuncționalități și conectivitate extinsă:\nIntrare pentru microfon: Efect de ecou pentru sesiuni captivante de karaoke.\n\nBluetooth (BT): Conectează-te fără fir la telefon, tabletă sau alte dispozitive compatibile.\n\nFuncție TWS (True Wireless Stereo): Permite conectarea cu o altă boxă pentru sunet stereo.\n\nRadio FM: Ascultă posturile tale preferate oriunde te afli.\n\nRedare MP3: Compatibilă cu USB și carduri TF pentru acces ușor la muzica ta.\n\nIntrare auxiliară (AUX): Conectează microfoane sau alte dispozitive externe prin jack.\n\n\nEfecte vizuale și accesorii incluse:\nJocuri de lumini integrate: Adaugă o atmosferă specială fiecărui eveniment.\n\nTelecomandă inclusă: Controlează boxa de la distanță pentru o utilizare confortabilă.\n\nMicrofon cu cablu inclus: Perfect pentru karaoke sau anunțuri.\n\n\nAutonomie și portabilitate:\nBaterie puternică: 3,7V - 2400mAh, oferind ore de redare continuă.\n\nDimensiuni compacte: 48 x 22 x 25 cm, ideală pentru transport și depozitare.\n\nDe ce să alegi Boxa RTS-6502?\nPerformanță audio fiabilă: Sunet clar și dinamic pentru orice ocazie.\n\nFuncții variate: Karaoke, redare muzică și conectivitate completă.\n\nDesign compact și modern: Ideal pentru utilizare acasă sau în deplasare.\n\n\n\nBoxa Portabilă RTS-6502 este soluția perfectă pentru cei care caută o boxă ușor de utilizat, compactă și cu funcționalități care să aducă distracție la orice eveniment. Fă fiecare moment mai special cu RTS-6502!",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6mdfb9d53-0-4db9872aff.jpg",
+    "media/pmx6mdfb9d53-1-f8d0fd5cb5.jpg",
+    "media/pmx6mdfb9d53-2-e8a8f2ce8a.jpg"
+   ],
+   "img": "media/pmx6mdfb9d53-0-4db9872aff.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6mavd3qes",
    "nume": "Boxă Portabilă RTS-5012",
@@ -1440,5 +1463,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6m8ds1"
+ "_mediaVer": "mx6mb2tt"
 }
