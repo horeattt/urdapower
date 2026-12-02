@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mt6sx"
+  "_ping": "mx6mutu5"
  },
  "cats": [
   {
@@ -150,6 +150,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6mxz4p4bs",
+   "nume": "Radio portabil Meier 565BT, Baterie reincarcabila",
+   "cat": "cmx6mk52dqvu",
+   "pret": 60,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Radio portabil Meier 565BT, Baterie reincarcabila, FM/AM/SW, USB, MP3, Bluetooth, Lanterna",
+   "dotari": "FM/AM/SW\n\nBaterie reincarcabila\n\nUSB\n\nMP3\n\nBluetooth\n\nLanterna",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6mxz4p4bs-0-6759197544.jpg",
+    "media/pmx6mxz4p4bs-1-5b4514d5c5.jpg",
+    "media/pmx6mxz4p4bs-2-4d2c1b5022.jpg"
+   ],
+   "img": "media/pmx6mxz4p4bs-0-6759197544.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6muljfx4f",
    "nume": "Radio portabil RDB 1588BT",
@@ -1606,5 +1629,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mt6sx"
+ "_mediaVer": "mx6mutu5"
 }
