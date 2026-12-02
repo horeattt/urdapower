@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6m38yk"
+  "_ping": "mx6m5xkc"
  },
  "cats": [
   {
@@ -144,6 +144,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6m86eotu5",
+   "nume": "Boxa portabila multifunctionala RTS CH-6617",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 350,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxa portabila multifunctionala RTS CH-6617, 40W, Bluetooth, Telecomanda, Microfon cu fir, True Wireless Stereo, Joc de lumini RGB, Radio FM, Interfata USB, AUX, Micro SD, Acumulator 7.4V, 3600mAh, 2 Difuzoare bass de 6.5 inch, 6 Kg, 33 x 30 x 70 cm",
+   "dotari": "RTS CH-6617 este o boxa portabila multifunctionala, conceputa pentru muzica, petreceri, karaoke si momente de relaxare alaturi de familie sau prieteni. Cu o putere de 40W si doua difuzoare de bass de 6.5 inch, boxa ofera un sunet puternic si dinamic, potrivit atat pentru utilizarea in interior, cat si pentru diferite activitati in aer liber.\n\nConectivitate Bluetooth\n\nTehnologia Bluetooth permite redarea muzicii preferate direct de pe smartphone, tableta sau alte dispozitive compatibile, fara a fi necesara utilizarea cablurilor.\n\nFunctie True Wireless Stereo\n\nFunctia True Wireless Stereo permite conectarea wireless a doua boxe compatibile, pentru obtinerea unui sunet stereo mai amplu si o experienta audio imbunatatita.\n\n2 difuzoare de bass de 6.5 inch\n\nBoxa este echipata cu doua difuzoare de 6.5 inch, concepute pentru a oferi un sunet puternic si un bass bine evidentiat. Puterea de 40W o transforma intr-o alegere potrivita pentru petreceri, karaoke sau ascultarea muzicii preferate.\n\nJoc de lumini\n\nSistemul de iluminare completeaza atmosfera si adauga un efect vizual atractiv in timpul redarii muzicii, fiind ideal pentru petreceri si seri de karaoke.\n\nMicrofon cu fir inclus\n\nBoxa RTS CH-6617 este livrata impreuna cu un microfon cu fir, astfel incat poate fi utilizata pentru karaoke, prezentari, discursuri sau diferite activitati recreative.\n\nMultiple optiuni de redare\n\nPe langa conexiunea Bluetooth, boxa dispune de interfata USB, intrare AUX si slot pentru card Micro SD. Astfel, muzica poate fi redata din mai multe surse, in functie de preferinte.\n\nRadio FM\n\nFunctia Radio FM permite ascultarea posturilor radio preferate direct de pe boxa, fara a fi necesar un dispozitiv suplimentar pentru redarea continutului audio.\n\nTelecomanda inclusa\n\nTelecomanda inclusa permite controlarea mai usoara a functiilor boxei de la distanta, oferind un plus de confort in utilizarea zilnica.\n\nAcumulator reincarcabil de 3600mAh\n\nBoxa este echipata cu un acumulator de 7.4V si 3600mAh, oferind libertate de utilizare fara conectarea permanenta la o sursa de alimentare.\n\nDesign portabil\n\nCu dimensiuni de 33 x 30 x 70 cm si o greutate de aproximativ 6 kg, RTS CH-6617 imbina puterea audio cu avantajele unei boxe portabile, fiind usor de integrat in diferite spatii si potrivita pentru evenimente, petreceri sau activitati recreative.\n\nCaracteristici principale:\n\nModel: RTS CH-6617\n\nTip produs: Boxa portabila multifunctionala\n\nPutere: 40W\n\nFrecventa de lucru: 100Hz-20KHz\n\nDifuzoare: 2 x 6.5 inch\n\nBluetooth 5.3\n\nTrue Wireless Stereo (TWS)\n\nJoc de lumini RGB\n\nRadio FM\n\nInterfata USB\n\nIntrare AUX\n\nSlot card Micro SD / TF Card\n\nMicrofon cu fir inclus\n\nTelecomanda inclusa\n\nAcumulator: 7.4V, 3600mAh\n\nGreutate: neta 6 kg / bruta 7.2 kg\n\nDimensiuni: 33.3 x 29.8 x 70 cm\n\nRTS CH-6617 este o solutie versatila pentru cei care isi doresc muzica, karaoke si multiple posibilitati de conectare intr-un singur dispozitiv. Cele doua difuzoare de 6.5 inch, iluminarea RGB, conectivitatea Bluetooth si functia TWS completeaza experienta de utilizare si transforma boxa intr-un partener potrivit pentru petreceri si momente de distractie.",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6m86eotu5-0-2cc813cecf.jpg",
+    "media/pmx6m86eotu5-1-8c51eb618c.jpg",
+    "media/pmx6m86eotu5-2-ee5a881d21.jpg"
+   ],
+   "img": "media/pmx6m86eotu5-0-2cc813cecf.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6m5qrw63e",
    "nume": "Boxa RTS-2605",
@@ -1394,5 +1417,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6m38yk"
+ "_mediaVer": "mx6m5xkc"
 }
