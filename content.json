@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6mutu5"
+  "_ping": "mx6my69h"
  },
  "cats": [
   {
@@ -150,6 +150,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6n0s8ven8",
+   "nume": "Boxa portabila H@F HF-F666",
+   "cat": "cmx6mk52dqvu",
+   "pret": 60,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "Boxa portabila H@F HF-F666, 1200 mAH, Bluetooth, USB/TF/FM/MIC/AUX",
+   "dotari": "Boxa portabila H@F HF-F666, 1200 mAH, Bluetooth, USB/TF/FM/MIC/AUX\n\nBoxa portabila HF-F666 ofera un sunet clar si puternic, fiind ideala pentru utilizare acasa, in aer liber sau in calatorii. Este echipata cu tehnologie Bluetooth 5.1 pentru o conexiune stabila si rapida cu dispozitivele compatibile.\n\nDispune de o baterie reincarcabila cu capacitatea de 1200 mAh, care asigura o autonomie de pana la 8 ore de redare. Raza maxima de conectare este de pana la 10 metri.\n\nBoxa are o putere de iesire de 10W (2 x 5W), oferind un sunet echilibrat si clar. Suporta multiple functii si moduri de redare: USB, card TF, radio FM, microfon, intrare AUX, fiind versatila si usor de utilizat.\n\nDesignul compact, cu dimensiunile de 230 x 95 x 95 mm, permite transportul facil, iar difuzoarele magnetice externe de 52 mm asigura o experienta audio imbunatatita.\n\nSpecificatii tehnice:\n\nModel: HF-F666\n\nBluetooth: versiunea 5.1\n\nCapacitate baterie: 1200 mAh\n\nAutonomie: pana la 8 ore\n\nDistanta maxima de conectare: pana la 10 m\n\nTensiune de lucru: DC 5V\n\nPutere de iesire: 5W x 2\n\nDimensiuni: 230 x 95 x 95 mm\n\nDifuzoare: magnetice externe 52 mm, 3Ω, 5W\n\nFunctii: USB / TF / FM / MIC / AUX",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6n0s8ven8-0-3f2238e6b2.jpg",
+    "media/pmx6n0s8ven8-1-6ce9971d36.jpg",
+    "media/pmx6n0s8ven8-2-487f9d796f.jpg"
+   ],
+   "img": "media/pmx6n0s8ven8-0-3f2238e6b2.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6mxz4p4bs",
    "nume": "Radio portabil Meier 565BT, Baterie reincarcabila",
@@ -1629,5 +1652,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6mutu5"
+ "_mediaVer": "mx6my69h"
 }
