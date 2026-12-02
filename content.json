@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6n8ou5"
+  "_ping": "mx6na3xm"
  },
  "cats": [
   {
@@ -849,7 +849,7 @@
   {
    "id": "pmx53zymjunk",
    "nume": "Combina frigorifica RTS BCD258W",
-   "cat": "cmx53qkz15l5",
+   "cat": "spalatoare",
    "pret": 1000,
    "pretVechi": null,
    "spec": "250 L",
@@ -1669,5 +1669,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6n8ou5"
+ "_mediaVer": "mx6na3xm"
 }
