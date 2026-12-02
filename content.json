@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6libb5"
+  "_ping": "mx6lift8"
  },
  "cats": [
   {
@@ -144,6 +144,29 @@
   }
  ],
  "products": [
+  {
+   "id": "pmx6lkkgeibx",
+   "nume": "Boxă portabilă RTS-8015 cu tabletă integrată",
+   "cat": "cmx6ldbyvtnj",
+   "pret": 1500,
+   "pretVechi": null,
+   "spec": "80 W",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "desc": "",
+   "dotari": "Asculta si canta, toate mutifunctionale intr-unul singur!\nBoxă portabilă RTS-8015 cu tabletă integrată\nBucură-te de un sunet puternic și de o experiență multimedia completă cu boxa RTS-8015! Acest sistem audio portabil îți oferă funcționalități avansate, fiind echipat cu un woofer de 15” și tweetere de 2x3” pentru un sunet clar și echilibrat. În plus, vine cu o tabletă de 15,4” cu Android 11.0, care îți permite să te conectezi la internet prin Wi-Fi, să navighezi online și să vizionezi videoclipuri pe YouTube.\n\nCaracteristici principale:\n- Sunet puternic și clar – Difuzor de 15” și tweetere 2x3” pentru o gamă completă de frecvențe.\n- Tabletă Android integrată – Ecran tactil de 15,4”, procesor Cortex A7 Quad-Core, 2GB RAM și 32GB stocare.\n- Conectivitate extinsă – Intrări USB, MicroSD, AUX, AV, radio FM, mufă chitară/microfon.\n- Microfon wireless inclus – Ideal pentru karaoke, evenimente și prezentări.\n- Telecomandă inclusă – Controlează boxa ușor de la distanță.\n- Portabilitate maximă – Design cu mâner și roți, ușor de transportat.\n\nSpecificații tehnice:\n- Putere RMS: 80W\n- Răspuns în frecvență: 45Hz – 20KHz\n- Conectivitate: Wi-Fi 802.11 b/g/n\n- Alimentare: 110-220V, 50/60Hz\n- Impedanță: 4 ohmi\n- Raport semnal-zgomot: 92 dB\n\nDimensiune colet: 478x438x950mm\n\nBoxa RTS-8015 este soluția perfectă pentru petreceri, evenimente sau karaoke, oferind o experiență audio de înaltă calitate și funcționalități multimedia avansate!",
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "imgs": [
+    "media/pmx6lkkgeibx-0-e08790c1b6.jpg",
+    "media/pmx6lkkgeibx-1-a6dc43a2ab.jpg",
+    "media/pmx6lkkgeibx-2-a60e87bd2d.jpg"
+   ],
+   "img": "media/pmx6lkkgeibx-0-e08790c1b6.jpg",
+   "stoc": "in_stoc"
+  },
   {
    "id": "pmx6lg23nham",
    "nume": "Boxa RTS-8215 Smart cu Tabletă & Microfon Wireless",
@@ -1197,5 +1220,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mx6libb5"
+ "_mediaVer": "mx6lift8"
 }
