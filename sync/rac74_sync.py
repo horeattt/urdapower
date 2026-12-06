@@ -34,18 +34,23 @@ PREV_CONTENT = BACKUP_DIR / "content.prev.json"
 UA = {"User-Agent": "UrdaPowerRac74Sync/1.0 (+https://www.urdapower.ro)"}
 KNOWN_CAT_MAP = {
     "frigidere": "frigidere",
-    "combine-frigorifice": "spalatoare",
-    "lazi-frigorifice": "aragazuri",
-    "masina-de-spalat-rufe-vase-uscatoare": "cuptoare",
+    "combine-frigorifice": "combine-frigorifice",
+    "lazi-frigorifice": "lazi-frigorifice",
+    "masina-de-spalat-rufe-vase-uscatoare": "spalatoare",
     "aspiratoare-si-accesorii": "aspiratoare",
     "cuptoare-cu-microunde": "microunde",
+    "cuptoare-electrice": "cuptoare",
     "tv-si-accesorii": "tv",
     "radio": "cmx6mk52dqvu",
     "boxe-si-sisteme-audio": "cmx6ldbyvtnj",
+    "aragazuri": "aragazuri",
     "plite": "plite",
     "aparate-de-cafea": "cafea",
     "aer-conditionat": "clima",
     "clima": "clima",
+    "calorifere": "calorifere",
+    "ventilatoare": "ventilatoare",
+    "aeroterme": "aeroterme",
 }
 
 
