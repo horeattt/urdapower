@@ -1,5 +1,8 @@
 {
- "action": "",
- "processedAt": "2026-12-06T11:16:44Z",
- "lastRequestId": "full212-2612061053"
+ "requestId": "mxbsfg10",
+ "requestedAt": "2026-12-06T11:58:24.996Z",
+ "requestedBy": "admin",
+ "action": "sync_sector",
+ "sectorKey": "electrocasnice",
+ "url": "https://www.rac74.ro/electrocasnice"
 }
