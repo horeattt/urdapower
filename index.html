@@ -901,18 +901,23 @@ const HUB_META={vehicule:{titlu:"Vehicule",sub:"Alege tipul de vehicul"},electro
 function catsForHub(hub){return S.cats.filter(c=>(c.hub||"vehicule")===hub)}
 function hubForCat(id){const c=S.cats.find(x=>x.id===id);return c&&c.hub?c.hub:null}
 let HUB=null;
+function scrollToProductGrid(){
+  const g=document.getElementById("grid")||document.getElementById("produse");
+  if(g)g.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function openHub(hub,scroll){
   HUB=hub;F.cat="toate";PAGE=1;
   document.querySelectorAll("#hubs [data-act=hub]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===hub?"true":"false"));
-  const panel=$("#hubPanel");if(!panel)return;
-  const subs=catsForHub(hub);const meta=HUB_META[hub]||{titlu:hub,sub:""};
-  panel.hidden=false;panel.classList.add("on");
-  panel.innerHTML=`<h3>${esc(meta.titlu)} — ${esc(meta.sub)}</h3><div class="hub-subs"><button type="button" class="hub-all" data-act="huball" data-id="${esc(hub)}">Toate din ${esc(meta.titlu)}</button>${subs.map(c=>`<button type="button" data-act="cat" data-id="${esc(c.id)}">${esc(c.nume)}</button>`).join("")}</div>`;
+  const panel=$("#hubPanel");
+  /* După Vehicule/Electrocasnice arătăm imediat produsele; tipurile rămân în chips ca filtru opțional */
+  if(panel){panel.classList.remove("on");panel.hidden=true;panel.innerHTML=""}
   renderCats();renderGrid();
-  if(scroll!==false){const el=document.getElementById("categorii")||document.getElementById("produse");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+  if(scroll!==false)scrollToProductGrid();
 }
 function showHubAll(hub){
-  HUB=hub;F.cat="toate";PAGE=1;renderCats();renderGrid();$("#produse").scrollIntoView({behavior:"smooth"});
+  HUB=hub;F.cat="toate";PAGE=1;
+  const panel=$("#hubPanel");if(panel){panel.classList.remove("on");panel.hidden=true;panel.innerHTML=""}
+  renderCats();renderGrid();scrollToProductGrid();
 }
 function pubSnapshot(d){
   const x=clone(d);
@@ -2150,7 +2155,7 @@ document.addEventListener("click",e=>{
   if(a==="menu")setMenu(!$("#nav").classList.contains("on"));
   else if(a==="hub"){e.preventDefault();track("click",{name:(HUB_META[id]||{}).titlu||id});openHub(id)}
   else if(a==="huball"){track("click",{name:"Toate "+((HUB_META[id]||{}).titlu||id)});showHubAll(id)}
-  else if(a==="cat"){const cn=id==="toate"?"Toate":catName(id);track("click",{name:cn});const h=hubForCat(id);if(h)HUB=h;F.cat=id;PAGE=1;renderCats();renderGrid();if(!el.classList.contains("chip"))$("#produse").scrollIntoView()}
+  else if(a==="cat"){const cn=id==="toate"?"Toate":catName(id);track("click",{name:cn});const h=hubForCat(id);if(h)HUB=h;F.cat=id;PAGE=1;const panel=$("#hubPanel");if(panel){panel.classList.remove("on");panel.hidden=true;panel.innerHTML=""}renderCats();renderGrid();if(!el.classList.contains("chip"))scrollToProductGrid()}
   else if(a==="page"){PAGE=+id||1;renderGrid();$("#produse").scrollIntoView()}
   else if(a==="resetf"){HUB=null;F={q:"",cat:"toate",permis:false,promo:false,max:null,sort:"rec"};PAGE=1;$("#fq").value="";$("#fpermis").checked=$("#fpromo").checked=false;$("#fsort").value="rec";const hp=$("#hubPanel");if(hp){hp.classList.remove("on");hp.hidden=true;hp.innerHTML=""}document.querySelectorAll("#hubs [data-act=hub]").forEach(b=>b.setAttribute("aria-pressed","false"));renderCats();renderGrid()}
   else if(a==="prod")openProd(id);
