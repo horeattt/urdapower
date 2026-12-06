@@ -1732,6 +1732,36 @@ function loginDlg(){
   setTimeout(()=>$("#lu")&&$("#lu").focus(),50);
 }
 function setAdmin(v){ADMIN=v;try{v?sessionStorage.setItem("urda_admin","1"):sessionStorage.removeItem("urda_admin")}catch(e){}$("#adminPill").classList.toggle("on",v);$("#adminLink").lastChild.textContent=v?" Panou administrare":" Administrare";updatePubBanner();if(v)loadSyncMeta();else renderSyncBanner()}
+function mergeDraftOntoRemote(remote, draft){
+  if(!remote)return draft?normalizeSite(clone(draft)):normalizeSite(clone(DEFAULTS));
+  if(!draft)return normalizeSite(clone(remote));
+  const base=normalizeSite(clone(remote));
+  const draftById={};(draft.products||[]).forEach(p=>{if(p&&p.id)draftById[p.id]=p});
+  const remoteById={};(base.products||[]).forEach(p=>{remoteById[p.id]=p});
+  (base.products||[]).forEach((rp,idx)=>{
+    const dp=draftById[rp.id];
+    if(!dp)return;
+    const merged=Object.assign({}, rp, dp);
+    const dImgs=(Array.isArray(dp.imgs)?dp.imgs:[]).filter(Boolean);
+    const rImgs=(Array.isArray(rp.imgs)?rp.imgs:(rp.img?[rp.img]:[])).filter(Boolean);
+    if(!dImgs.length&&!dp.img&&rImgs.length){
+      merged.imgs=rImgs.slice(0,3);
+      merged.img=merged.imgs[0]||"";
+    }
+    base.products[idx]=merged;
+  });
+  (draft.products||[]).forEach(dp=>{
+    if(dp&&dp.id&&!remoteById[dp.id])base.products.push(dp);
+  });
+  const catIds=new Set((base.cats||[]).map(c=>c.id));
+  (draft.cats||[]).forEach(c=>{if(c&&c.id&&!catIds.has(c.id)){base.cats.push(c);catIds.add(c.id)}});
+  return base;
+}
+function draftWouldWipeRemote(draft, remote){
+  if(!draft||!remote)return false;
+  const d=(draft.products||[]).length, r=(remote.products||[]).length;
+  return r>=20 && d+5<r;
+}
 function openAdmin(){
   if(!hasPublishToken()){
     setAdmin(false);
@@ -1740,12 +1770,21 @@ function openAdmin(){
     return;
   }
   const draft=loadDraft();
-  if(draft){
+  if(LAST_REMOTE){
+    S=mergeDraftOntoRemote(LAST_REMOTE, draft);
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  }else if(draft){
     S=draft;
-    syncUnpublishedFlag();
-    if(HAS_UNPUBLISHED)queuePublish();
+  }
+  syncUnpublishedFlag();
+  /* Nu publica automat un draft incomplet care ar șterge produsele de pe site */
+  if(HAS_UNPUBLISHED&&hasPublishToken()&&!draftWouldWipeRemote(draft,LAST_REMOTE))queuePublish();
+  else if(draftWouldWipeRemote(draft,LAST_REMOTE)){
+    HAS_UNPUBLISHED=false;
+    toast("Draft local incomplet — am păstrat toate produsele de pe site în Admin");
   }
   $("#admin").classList.add("on");document.body.style.overflow="hidden";
+  TAB="produse";
   updatePubBanner();renderAdmin();
 }
 async function closeAdmin(){
@@ -2244,30 +2283,13 @@ $("#nav").addEventListener("click",()=>$("#nav").classList.remove("on"));
   if(!ADMIN){
     S=remote||normalizeSite(clone(DEFAULTS));
   }else if(draft){
-    S=draft;
     if(remote){
-      const remoteById={};(remote.products||[]).forEach(p=>{remoteById[p.id]=p});
-      (S.products||[]).forEach(dp=>{
-        const rp=remoteById[dp.id];
-        if(!rp)return;
-        const dImgs=(Array.isArray(dp.imgs)?dp.imgs:[]).filter(Boolean);
-        const rImgs=(Array.isArray(rp.imgs)?rp.imgs:(rp.img?[rp.img]:[])).filter(Boolean);
-        const draftEmpty=!dImgs.length&&!dp.img;
-        const remoteMedia=rImgs.filter(x=>String(x).indexOf("media/")===0||String(x).indexOf("asset:")===0);
-        if(draftEmpty&&remoteMedia.length){
-          dp.imgs=remoteMedia.slice(0,3);
-          dp.img=dp.imgs[0]||"";
-        }
-      });
+      S=mergeDraftOntoRemote(remote, draft);
       syncUnpublishedFlag();
-      const draftHasImgRemoteLacks=(S.products||[]).some(dp=>{
-        const rp=remoteById[dp.id];
-        const dSigs=[...(Array.isArray(dp.imgs)?dp.imgs:[]),dp.img].filter(Boolean).map(imgSig);
-        const rSigs=rp?[...(Array.isArray(rp.imgs)?rp.imgs:[]),rp.img].filter(Boolean).map(imgSig):[];
-        return dSigs.some(sig=>sig&&rSigs.indexOf(sig)<0);
-      });
-      if(draftHasImgRemoteLacks)HAS_UNPUBLISHED=true;
-    }else HAS_UNPUBLISHED=true;
+      if(draftWouldWipeRemote(draft, remote))HAS_UNPUBLISHED=false;
+    }else{
+      S=draft;HAS_UNPUBLISHED=true;
+    }
   }else{
     S=remote||normalizeSite(clone(DEFAULTS));
   }
@@ -2278,7 +2300,7 @@ $("#nav").addEventListener("click",()=>$("#nav").classList.remove("on"));
     if(pid&&S.products.some(x=>x.id===pid&&x.activ!==false))setTimeout(()=>openProd(pid),120);
   }catch(e){}
   /* Dacă adminul are modificări doar locale, le publică automat ca să apară pe linkul public */
-  if(ADMIN&&HAS_UNPUBLISHED&&hasPublishToken())queuePublish();
+  if(ADMIN&&HAS_UNPUBLISHED&&hasPublishToken()&&!draftWouldWipeRemote(draft,remote))queuePublish();
 })();
 </script>
 </body>
