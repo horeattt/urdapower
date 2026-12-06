@@ -126,7 +126,13 @@ section{padding:44px 0}
 .catbtn small{color:var(--mut)}
 
 /* filtre */
-.filters{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:22px;display:grid;gap:14px}
+.filters{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:22px;display:grid;gap:12px}
+.filters-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.filters-bar .btn[data-act=togglef]{min-height:44px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.filters-bar .btn[data-act=togglef][aria-expanded=true]{background:var(--lime);border-color:var(--lime);color:#0a0d0a}
+.filters-bar .count{margin-left:auto}
+.filters-body{display:none;grid-gap:14px}
+.filters.open .filters-body{display:grid}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{cursor:pointer;border:1px solid var(--line2);background:transparent;border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#0a0d0a}
@@ -477,23 +483,28 @@ footer a:hover{color:var(--accent)}
       <div class="sec-h">
         <div><div class="slash"></div><h2>Produsele <em>noastre</em></h2><p>Filtrează după ce ai nevoie, compară modelele și comandă direct pe WhatsApp sau la telefon.</p></div>
       </div>
-      <div class="filters">
-        <div class="chips" id="chips"></div>
-        <div class="frow">
-          <input class="inp" id="fq" type="search" placeholder="Caută model (ex. Inspire, cargo…)" aria-label="Caută produs">
-          <label class="tog"><input type="checkbox" id="fpermis"> Fără permis</label>
-          <label class="tog"><input type="checkbox" id="fpromo"> La reducere</label>
-          <select class="inp" id="fsort" aria-label="Sortare">
-            <option value="rec">Recomandate</option>
-            <option value="pasc">Preț crescător</option>
-            <option value="pdesc">Preț descrescător</option>
-            <option value="aut">Autonomie mare</option>
-          </select>
-        </div>
-        <div class="frow">
-          <div class="range"><span>Preț maxim:</span><input type="range" id="fmax" aria-label="Preț maxim"><b id="fmaxTxt"></b></div>
+      <div class="filters" id="filtersBox">
+        <div class="filters-bar">
+          <button type="button" class="btn ghost sm" data-act="togglef" id="filtToggle" aria-expanded="false" aria-controls="filtersBody">Filtre</button>
           <span class="count" id="count"></span>
-          <button class="btn ghost sm" data-act="resetf">Resetează filtrele</button>
+        </div>
+        <div class="filters-body" id="filtersBody">
+          <div class="chips" id="chips"></div>
+          <div class="frow">
+            <input class="inp" id="fq" type="search" placeholder="Caută model (ex. Inspire, cargo…)" aria-label="Caută produs">
+            <label class="tog"><input type="checkbox" id="fpermis"> Fără permis</label>
+            <label class="tog"><input type="checkbox" id="fpromo"> La reducere</label>
+            <select class="inp" id="fsort" aria-label="Sortare">
+              <option value="rec">Recomandate</option>
+              <option value="pasc">Preț crescător</option>
+              <option value="pdesc">Preț descrescător</option>
+              <option value="aut">Autonomie mare</option>
+            </select>
+          </div>
+          <div class="frow">
+            <div class="range"><span>Preț maxim:</span><input type="range" id="fmax" aria-label="Preț maxim"><b id="fmaxTxt"></b></div>
+            <button class="btn ghost sm" data-act="resetf">Resetează filtrele</button>
+          </div>
         </div>
       </div>
       <div class="grid" id="grid"></div>
@@ -2157,6 +2168,7 @@ document.addEventListener("click",e=>{
   else if(a==="huball"){track("click",{name:"Toate "+((HUB_META[id]||{}).titlu||id)});showHubAll(id)}
   else if(a==="cat"){const cn=id==="toate"?"Toate":catName(id);track("click",{name:cn});const h=hubForCat(id);if(h)HUB=h;F.cat=id;PAGE=1;const panel=$("#hubPanel");if(panel){panel.classList.remove("on");panel.hidden=true;panel.innerHTML=""}renderCats();renderGrid();if(!el.classList.contains("chip"))scrollToProductGrid()}
   else if(a==="page"){PAGE=+id||1;renderGrid();$("#produse").scrollIntoView()}
+  else if(a==="togglef"){const box=$("#filtersBox");const btn=$("#filtToggle");if(!box||!btn)return;const on=!box.classList.contains("open");box.classList.toggle("open",on);btn.setAttribute("aria-expanded",on?"true":"false")}
   else if(a==="resetf"){HUB=null;F={q:"",cat:"toate",permis:false,promo:false,max:null,sort:"rec"};PAGE=1;$("#fq").value="";$("#fpermis").checked=$("#fpromo").checked=false;$("#fsort").value="rec";const hp=$("#hubPanel");if(hp){hp.classList.remove("on");hp.hidden=true;hp.innerHTML=""}document.querySelectorAll("#hubs [data-act=hub]").forEach(b=>b.setAttribute("aria-pressed","false"));renderCats();renderGrid()}
   else if(a==="prod")openProd(id);
   else if(a==="shareprod"){e.preventDefault();shareProd(id)}
