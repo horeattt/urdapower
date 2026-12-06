@@ -117,7 +117,9 @@ section{padding:44px 0}
 .sec-h p{margin:8px 0 0;color:var(--mut);max-width:60ch}
 .slash{height:6px;width:86px;background:var(--lime);transform:skew(-30deg);margin-bottom:14px}
 
-/* categorii */
+/* categorii — ascuns: dublură cu Filtre; scoate display:none ca să restabilești */
+#categorii{display:none!important}
+/* categorii (stiluri păstrate pentru restabilire) */
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .catbtn{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px;text-align:left;transition:.15s;min-height:44px}
 .catbtn:hover{border-color:var(--lime);transform:translateY(-2px)}
@@ -430,7 +432,7 @@ footer a:hover{color:var(--accent)}
   <div class="wrap">
     <div class="brand">
       <a class="logo" href="#sus" aria-label="URDA Power Center"><b>URDA</b><span><i>POWER</i> CENTER</span></a>
-      <a class="logo-hint" href="#categorii" data-act="hub" data-id="vehicule">Mobilitate și electrocasnice</a>
+      <a class="logo-hint" href="#produse" data-act="hub" data-id="vehicule">Mobilitate și electrocasnice</a>
     </div>
     <button class="burger" data-act="menu" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="main" id="nav">
@@ -471,11 +473,11 @@ footer a:hover{color:var(--accent)}
     </div>
   </div>
 
-  <section id="categorii" style="padding-bottom:20px">
-    <div class="wrap">
+  <section id="categorii" style="padding-bottom:20px" hidden aria-hidden="true">
+      <div class="wrap">
       <div class="sec-h"><div><div class="slash"></div><h2>Alege <em>categoria</em></h2></div></div>
       <div class="cats" id="cats"></div>
-    </div>
+      </div>
   </section>
 
   <section id="produse">

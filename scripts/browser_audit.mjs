@@ -168,8 +168,8 @@ async function main() {
     await page.keyboard.press("Escape");
     await new Promise((r) => setTimeout(r, 200));
 
-    // Nav Produse
-    await page.click('header a[href="#produse"]');
+    // Nav Produse (not logo-hint which also has href=#produse + data-act=hub)
+    await page.click('#nav a[href="#produse"]');
     await new Promise((r) => setTimeout(r, 500));
     const hash = await page.evaluate(() => location.hash);
     await assert(hash === "#produse", `nav Produse → hash=${hash}`, fails, oks);
