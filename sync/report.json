@@ -1,6 +1,6 @@
 {
  "ok": true,
- "startedAt": "2026-12-06T09:00:20Z",
+ "startedAt": "2026-12-06T09:41:55Z",
  "dryRun": false,
  "conflicts": [],
  "unavailable": [],
@@ -450,7 +450,7 @@
  "priceErrors": [],
  "priceCheckOk": 166,
  "priceChecked": 197,
- "finishedAt": "2026-12-06T09:05:47Z",
+ "finishedAt": "2026-12-06T09:47:38Z",
  "productCount": 264,
  "queueAction": "verify_prices"
 }

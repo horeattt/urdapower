@@ -970,8 +970,8 @@ function consumeSetupHash(){
     if(!tok)return false;
     setGhToken(tok);
     history.replaceState(null,"",location.pathname+location.search);
-    toast("Publicare automată activată pe acest dispozitiv");
-    queuePublish();
+    toast("Token salvat — catalogul rămâne pe server; publică doar din Admin când salvezi");
+    /* Nu publica automat la activare — evita ștergerea catalogului din draft local */
     return true;
   }catch(e){return false}
 }
@@ -1090,7 +1090,20 @@ async function publishToGitHub(contentStr){
   if(!token)return {ok:false,needToken:true};
   let parsed;
   try{parsed=JSON.parse(contentStr)}catch(e){return {ok:false,err:"Conținut JSON invalid."}}
-  if(LAST_REMOTE&&draftWouldWipeRemote(parsed,LAST_REMOTE)){
+  /* Sursa de adevăr: content.json de pe GitHub — niciodată nu publicăm un draft care șterge catalogul */
+  const serverCopy=await fetchGithubContentJson(token);
+  if(serverCopy){
+    LAST_REMOTE=serverCopy;
+    if(draftWouldWipeRemote(parsed,serverCopy)||((parsed.products||[]).length+5<(serverCopy.products||[]).length&&(serverCopy.products||[]).length>=50)){
+      parsed=mergeDraftOntoRemote(serverCopy,parsed);
+    }
+    if((parsed.products||[]).length+5<(serverCopy.products||[]).length&&(serverCopy.products||[]).length>=50){
+      return {ok:false,err:"PUBLICARE BLOCATĂ: draft-ul ar șterge produse de pe server. Reîncarcă Admin și salvează din nou."};
+    }
+    if((serverCopy.products||[]).length>=100&&(parsed.products||[]).length<100){
+      return {ok:false,err:"PUBLICARE BLOCATĂ: pe server sunt "+serverCopy.products.length+" produse, draft-ul are doar "+(parsed.products||[]).length+"."};
+    }
+  }else if(LAST_REMOTE&&draftWouldWipeRemote(parsed,LAST_REMOTE)){
     parsed=mergeDraftOntoRemote(LAST_REMOTE,parsed);
   }
   let payload;
@@ -1104,6 +1117,9 @@ async function publishToGitHub(contentStr){
   if(payload.texts)note(payload.texts.heroImg,"banner");
   if(leftovers.length){
     return {ok:false,err:"Pozele nu s-au putut transforma în fișiere media: "+leftovers.slice(0,3).join(", ")+" . Reîncarcă poza și salvează din nou."};
+  }
+  if((payload.products||[]).length<50){
+    return {ok:false,err:"PUBLICARE BLOCATĂ: catalog prea mic ("+(payload.products||[]).length+" produse). Verifică legătura cu serverul."};
   }
   const publishStr=JSON.stringify(payload,null,1);
   let contentB64;
@@ -1151,14 +1167,19 @@ async function autoPublish(){
     if(ADMIN)renderAdmin();
     return;
   }
+  /* Reîncarcă mereu catalogul de pe server înainte de scriere */
+  const fresh=await fetchRemoteContentRetry(2);
+  if(fresh)LAST_REMOTE=fresh;
   const draft=loadDraft();
   if(draft)S=draft;
-  if(LAST_REMOTE&&draftWouldWipeRemote(S,LAST_REMOTE)){
-    S=mergeDraftOntoRemote(LAST_REMOTE,S);
-    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-    toast("Draft incomplet — public cu toate produsele de pe site");
-  }else{
-    S=ensurePublishPayload(S);
+  if(LAST_REMOTE){
+    if(draftWouldWipeRemote(S,LAST_REMOTE)){
+      S=mergeDraftOntoRemote(LAST_REMOTE,S);
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+      toast("Draft incomplet — păstrez toate produsele de pe server");
+    }else{
+      S=ensurePublishPayload(S);
+    }
   }
   publishing=true;LAST_PUBLISH_ERR="";
   updatePubBanner();
@@ -1193,6 +1214,8 @@ async function autoPublish(){
   toast(LAST_PUBLISH_ERR);
   updatePubBanner();
   if(ADMIN)renderAdmin();
+  /* Nu reîncearcă automat dacă publicarea a fost blocată ca să nu șteargă catalogul */
+  if(/BLOCATĂ/i.test(LAST_PUBLISH_ERR||""))return;
   setTimeout(()=>{if(HAS_UNPUBLISHED&&hasPublishToken())queuePublish()},2500);
 }
 function save(msg){
@@ -1221,8 +1244,7 @@ function activateAutoPublish(){
   const v=($("#ghTok")&&$("#ghTok").value||"").trim();
   if(!v){toast("Lipește tokenul GitHub în câmp, apoi apasă Activează");return}
   setGhToken(v);
-  toast("Publicare automată activată");
-  queuePublish();
+  toast("Token activ — publică doar când apeși Salvează în Admin");
   if(ADMIN)renderAdmin();
 }
 function prodImgs(p){
@@ -1287,6 +1309,32 @@ async function fetchRemoteContent(){
     const r=await fetch("./content.json?v="+Date.now(),{cache:"no-store"});
     if(!r.ok)return null;
     const d=await r.json();
+    if(d&&Array.isArray(d.products)&&d.texts)return normalizeSite(d);
+  }catch(e){}
+  return null;
+}
+async function fetchRemoteContentRetry(times){
+  const n=Math.max(1,times||3);
+  for(let i=0;i<n;i++){
+    const remote=await fetchRemoteContent();
+    if(remote&&Array.isArray(remote.products)&&remote.products.length)return remote;
+    await new Promise(res=>setTimeout(res,400*(i+1)));
+  }
+  return null;
+}
+async function fetchGithubContentJson(token){
+  if(!token)return null;
+  try{
+    const api="https://api.github.com/repos/horeattt/urdapower/contents/content.json?ref=main&_="+Date.now();
+    const r=await fetch(api,{headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});
+    if(!r.ok)return null;
+    const j=await r.json();
+    if(!j||!j.content)return null;
+    const bin=atob(String(j.content).replace(/\n/g,""));
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const text=new TextDecoder().decode(bytes);
+    const d=JSON.parse(text);
     if(d&&Array.isArray(d.products)&&d.texts)return normalizeSite(d);
   }catch(e){}
   return null;
@@ -1777,6 +1825,8 @@ function mergeDraftOntoRemote(remote, draft){
     const dp=draftById[rp.id];
     if(!dp)return;
     const merged=Object.assign({}, rp, dp);
+    /* Nu lăsa draft-ul local să rescrie prețuri stricate (ex. 1.29 în loc de 1299) */
+    if(priceLooksBroken(merged.pret, rp.pret))merged.pret=rp.pret;
     const dImgs=(Array.isArray(dp.imgs)?dp.imgs:[]).filter(Boolean);
     const rImgs=(Array.isArray(rp.imgs)?rp.imgs:(rp.img?[rp.img]:[])).filter(Boolean);
     if(!dImgs.length&&!dp.img&&rImgs.length){
@@ -1796,6 +1846,14 @@ function draftWouldWipeRemote(draft, remote){
   if(!draft||!remote)return false;
   const d=(draft.products||[]).length, r=(remote.products||[]).length;
   return r>=20 && d+5<r;
+}
+function priceLooksBroken(local, remote){
+  const lp=Number(local), rp=Number(remote);
+  if(!isFinite(rp)||rp<=0)return false;
+  if(!isFinite(lp)||lp<=0)return true;
+  if(rp>=100&&lp<rp*0.05)return true;
+  if(Math.abs(lp*1000-rp)<=Math.max(2,rp*0.02))return true;
+  return false;
 }
 function ensurePublishPayload(site){
   let payload=site?normalizeSite(clone(site)):normalizeSite(clone(DEFAULTS));
@@ -1819,11 +1877,10 @@ function openAdmin(){
     S=draft;
   }
   syncUnpublishedFlag();
-  /* Nu publica automat un draft incomplet care ar șterge produsele de pe site */
-  if(HAS_UNPUBLISHED&&hasPublishToken()&&!draftWouldWipeRemote(draft,LAST_REMOTE))queuePublish();
-  else if(draftWouldWipeRemote(draft,LAST_REMOTE)){
+  /* La deschiderea Admin: NICIODATĂ auto-publish — doar editare locală până la Salvează */
+  if(draftWouldWipeRemote(draft,LAST_REMOTE)){
     HAS_UNPUBLISHED=false;
-    toast("Draft local incomplet — am păstrat toate produsele de pe site în Admin");
+    toast("Draft local incomplet — am păstrat toate produsele de pe server în Admin");
   }
   $("#admin").classList.add("on");document.body.style.overflow="hidden";
   TAB="produse";
@@ -1832,12 +1889,8 @@ function openAdmin(){
 async function closeAdmin(){
   $("#admin").classList.remove("on");document.body.style.overflow="";
   if(HAS_UNPUBLISHED)toast("Pe linkul public apar doar modificările deja publicate. Dacă tocmai ai salvat, așteaptă „Publicat pe site”.");
-  const remote=await fetchRemoteContent();
+  const remote=await fetchRemoteContentRetry(3);
   if(remote){LAST_REMOTE=remote;S=remote}
-  else{
-    const draft=loadDraft();
-    if(!HAS_UNPUBLISHED&&draft)S=draft;
-  }
   updatePubBanner();renderSite();
 }
 
@@ -2223,10 +2276,10 @@ document.addEventListener("click",e=>{
   else if(a==="synchide"){rac74Decision(id,"hide")}
   else if(a==="syncdel"){if(confirm("Ștergi definitiv produsul din URDA?"))rac74Decision(id,"delete")}
   else if(a==="synckeepvis"){rac74Decision(id,"keep_visible")}
-  else if(a==="savetoken"){setGhToken(($("#ghTok")&&$("#ghTok").value||"").trim());toast("Token salvat");queuePublish();renderAdmin()}
+  else if(a==="savetoken"){setGhToken(($("#ghTok")&&$("#ghTok").value||"").trim());toast("Token salvat");renderAdmin()}
   else if(a==="publish")publishSite()
   else if(a==="dlcontent"){downloadContentJson(pubSnapshot(S));toast("Am descărcat content.json")}
-  else if(a==="loaddraft"){const d=loadDraft();if(!d){toast("Nu există draft local");return}S=d;HAS_UNPUBLISHED=true;pendingSaveMsg="Draft încărcat";queuePublish();renderAdmin();renderSite()}
+  else if(a==="loaddraft"){const d=loadDraft();if(!d){toast("Nu există draft local");return}S=LAST_REMOTE?mergeDraftOntoRemote(LAST_REMOTE,d):d;HAS_UNPUBLISHED=true;pendingSaveMsg="Draft încărcat";toast("Draft încărcat în Admin — apasă Salvează ca să publici");renderAdmin();renderSite()}
   else if(a==="cnew"){S.cats.push({id:uid("c"),nume:"Categorie nouă",ico:"alt",hub:"vehicule"});save(false);renderAdmin()}
   else if(a==="cdel"){if(S.products.some(p=>p.cat===id)){toast("Mută sau șterge întâi produsele din această categorie");return}S.cats=S.cats.filter(c=>c.id!==id);save("Categorie ștearsă");renderAdmin()}
   else if(a==="rnew"){S.rate.push({id:uid("r"),nume:"Finanțator nou",luni:"12",dobanda:null,nota:""});save(false);renderAdmin()}
@@ -2263,8 +2316,7 @@ document.addEventListener("submit",e=>{
         const ok=await ensurePublishReady(u,p);
         if(!ok){$("#lerr").textContent="Autentificare ok, dar publicarea nu s-a putut activa. Reîncearcă.";return}
         setAdmin(true);closeModal();openAdmin();
-        toast("Bine ai venit — publicare activă pe acest dispozitiv");
-        if(HAS_UNPUBLISHED)queuePublish();
+        toast("Bine ai venit — site-ul citește catalogul de pe server");
       })();
     }else $("#lerr").textContent="Utilizator sau parolă greșită."
   }
@@ -2319,22 +2371,25 @@ window.addEventListener("resize",()=>{if(window.innerWidth>=900)setMenu(false)})
 $("#nav").addEventListener("click",()=>$("#nav").classList.remove("on"));
 
 (async function boot(){
-  const remote=await fetchRemoteContent();
-  const draft=loadDraft();
+  /* Arhitectură simplă: site-ul public citește DOAR content.json de pe server */
+  const remote=await fetchRemoteContentRetry(3);
   LAST_REMOTE=remote;
-  /* Vizitatorii publici văd DOAR content.json de pe GitHub */
-  if(!ADMIN){
-    S=remote||normalizeSite(clone(DEFAULTS));
-  }else if(draft){
-    if(remote){
-      S=mergeDraftOntoRemote(remote, draft);
-      syncUnpublishedFlag();
-      if(draftWouldWipeRemote(draft, remote))HAS_UNPUBLISHED=false;
-    }else{
-      S=draft;HAS_UNPUBLISHED=true;
-    }
+  if(remote){
+    S=remote;
   }else{
-    S=remote||normalizeSite(clone(DEFAULTS));
+    S=normalizeSite(clone(DEFAULTS));
+    S.products=[]; /* nu arăta catalogul-demo dacă serverul nu răspunde */
+    toast("Nu am putut încărca catalogul de pe server. Reîncarcă pagina.");
+  }
+  /* Draft-ul local NU controlează vitrina — doar Admin, la deschidere */
+  if(ADMIN){
+    const draft=loadDraft();
+    if(draft&&remote&&draftWouldWipeRemote(draft,remote)){
+      try{localStorage.setItem(KEY,JSON.stringify(mergeDraftOntoRemote(remote,draft)))}catch(e){}
+      HAS_UNPUBLISHED=false;
+    }else{
+      syncUnpublishedFlag();
+    }
   }
   renderSite();setAdmin(ADMIN);bootVisit();consumeSetupHash();
   updatePubBanner();
@@ -2342,8 +2397,7 @@ $("#nav").addEventListener("click",()=>$("#nav").classList.remove("on"));
     const pid=(new URLSearchParams(location.search).get("p")||"").trim();
     if(pid&&S.products.some(x=>x.id===pid&&x.activ!==false))setTimeout(()=>openProd(pid),120);
   }catch(e){}
-  /* Dacă adminul are modificări doar locale, le publică automat ca să apară pe linkul public */
-  if(ADMIN&&HAS_UNPUBLISHED&&hasPublishToken()&&!draftWouldWipeRemote(draft,remote))queuePublish();
+  /* NICIODATĂ auto-publish la refresh — asta ștergea catalogul */
 })();
 </script>
 </body>

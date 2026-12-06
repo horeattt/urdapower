@@ -105,7 +105,15 @@ def check_index_markers() -> None:
         "document.addEventListener(\"click\"",
         "mergeDraftOntoRemote",
         "draftWouldWipeRemote",
+        "fetchRemoteContentRetry",
+        "fetchGithubContentJson",
+        "PUBLICARE BLOCATĂ",
+        "NICIODATĂ auto-publish",
     ]
+    if "if(ADMIN&&HAS_UNPUBLISHED&&hasPublishToken()" in html and "queuePublish()" in html[html.find("(async function boot"): html.find("(async function boot")+800]:
+        fail("boot încă apelează queuePublish (interzis)")
+    else:
+        ok("boot fără auto-publish")
     for marker in required:
         if marker not in html:
             fail(f"index.html lipsește marker: {marker}")

@@ -1,0 +1,64 @@
+name: Guard catalog
+
+# If content.json is pushed with too few products, restore the previous catalog automatically.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content.json"
+
+permissions:
+  contents: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+
+      - name: Block / restore wiped catalog
+        run: |
+          python3 <<'PY'
+          import json, subprocess, os
+          def count(path):
+              try:
+                  return len(json.load(open(path))["products"])
+              except Exception:
+                  return -1
+          cur = count("content.json")
+          print("current products", cur)
+          if cur >= 200:
+              print("catalog ok")
+              raise SystemExit(0)
+          # find a recent good content.json from history
+          shas = subprocess.check_output(["git","log","--format=%H","-n","8","--","content.json"], text=True).split()
+          restored = None
+          for sha in shas[1:]:
+              try:
+                  raw = subprocess.check_output(["git","show",f"{sha}:content.json"])
+                  data = json.loads(raw)
+                  n = len(data.get("products") or [])
+                  print("candidate", sha[:7], n)
+                  if n >= 200:
+                      open("content.json","wb").write(raw if raw.endswith(b"\n") else raw+b"\n")
+                      restored = (sha, n)
+                      break
+              except Exception as e:
+                  print("skip", sha[:7], e)
+          if not restored:
+              print("no good historical catalog found")
+              raise SystemExit(1)
+          print("restoring from", restored[0][:7], "products", restored[1])
+          PY
+          git config user.name "urda-catalog-guard"
+          git config user.email "guard@urdapower.ro"
+          if git diff --quiet -- content.json; then
+            echo "nothing to restore"
+            exit 1
+          fi
+          git add content.json
+          git commit -m "Restore catalog: block wipe below 200 products"
+          git push
