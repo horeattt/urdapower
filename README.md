@@ -2,6 +2,8 @@
 
 Site static pentru [urdapower.ro](https://www.urdapower.ro) (GitHub Pages).
 
+Catalogul Electrocasnice se importă din [RAC74](https://www.rac74.ro/electrocasnice) (toate cele **212** produse: preț, descriere, poze). Site-ul public citește doar `content.json` de pe server; Admin (Sebi) salvează prin GitHub Contents API, fără auto-publish la refresh.
+
 ## Rulare locală
 
 ```bash
@@ -9,9 +11,26 @@ python3 -m http.server 8765 --bind 127.0.0.1
 # deschide http://127.0.0.1:8765
 ```
 
-## Audit înainte de publicare (obligatoriu)
+## Sync RAC74
 
-Nu publica pe live până nu trece auditul:
+```bash
+# import / refresh electrocasnice
+python3 - <<'PY'
+import json, hashlib, time
+from pathlib import Path
+Path("sync/queue.json").write_text(json.dumps({
+  "action": "sync_all",
+  "requestId": hashlib.sha1(str(time.time()).encode()).hexdigest()[:12],
+  "requestedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+}, indent=1) + "\n")
+PY
+python3 sync/rac74_sync.py
+
+# verificare prețuri vs RAC74 live
+python3 sync/rac74_sync.py --verify-prices
+```
+
+## Audit înainte de publicare (obligatoriu)
 
 ```bash
 npm install
@@ -20,16 +39,10 @@ npm run audit
 
 Verifică:
 
-- `content.json` (minim 200 produse, import RAC74, fără prețuri absurde pe electrocasnice mari)
+- `content.json` (≥200 produse, ≥200 RAC74, poze, fără prețuri absurde pe electrocasnice mari)
 - markere critice în `index.html` + sintaxă JS
-- smoke test în Chrome: hub-uri, Filtre, DETALII, Rate, navigare, fără erori JS
+- smoke test: hub-uri, Filtre, DETALII, Rate, navigare, fără erori JS
 
 Dacă auditul eșuează → **nu face push** pe `main`.
 
-La audit OK se salvează automat ultima versiune bună în:
-
-- `content.json` (live / GitHub)
-- `sync/backups/content.good.json` (copie de siguranță în proiect)
-- `sync/backups/content.prev.json` + `content.prev2.json` (istoric sync)
-
-Dacă catalogul scade sub 200 produse, workflow-ul `guard-catalog` îl restaurează din `content.good.json`.
+Copii de siguranță: `sync/backups/content.good.json` (+ `content.prev.json`). Workflow-ul `guard-catalog` restaurează catalogul dacă scade sub 200 produse.
