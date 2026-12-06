@@ -334,13 +334,20 @@ footer a:hover{color:var(--accent)}
 .stat span{color:var(--mut);font-size:14px}
 .ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .ahead h3{font-size:30px;font-weight:900;font-style:italic}
-.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .row .th{width:64px;height:52px;border-radius:8px;background:#f3f6f1;overflow:hidden;display:grid;place-items:center;color:#7a8a80;font-size:11px}
 .row .th img{width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
-.row b{font-size:17px}
-.row small{color:var(--mut);display:block}
+.row b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.row small{color:var(--mut);display:block;overflow-wrap:anywhere}
+.row > div:not(.th):not(.ra){min-width:0}
 .row .ra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;grid-column:1 / -1}
 .row.off{opacity:.55}
+/* Admin action rows (conflicte / sync) — fără coloana de thumbnail */
+.arow{display:flex;flex-direction:column;gap:10px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.arow .abody{min-width:0;flex:1 1 auto}
+.arow .abody b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.arow .abody small{display:block;color:var(--mut);margin-top:4px;line-height:1.4;overflow-wrap:anywhere}
+.arow .ara{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-left:6px;background:var(--warn);color:#241a00;vertical-align:middle}
 .tag.gr{background:var(--gd);color:#eaffd2}
 .tag.gy{background:#2b332e;color:#b7c2b9}
@@ -407,6 +414,8 @@ footer a:hover{color:var(--accent)}
   .fgrid{grid-template-columns:1.2fr 1fr 1fr;gap:28px}
   .row{grid-template-columns:64px minmax(0,1fr) auto}
   .row .ra{grid-column:auto;justify-content:flex-end}
+  .arow{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+  .arow .ara{flex:0 0 auto;justify-content:flex-end}
   .filters .frow .inp{flex:1 1 200px;width:auto}
   .filters select.inp{flex:0 1 220px}
   .filters .tog{flex:0 0 auto;background:none;border:0;padding:0;border-radius:0}
@@ -1997,10 +2006,10 @@ function renderAdmin(){
         <h3 style="margin-top:0">Sectoare</h3>
         ${sectors.map(s=>{
           const st=secStats[s.key]||{};
-          return `<div class="row" style="align-items:flex-start;gap:10px;margin-bottom:10px">
-            <div style="flex:1"><b>${esc(s.label||s.key)}</b><small style="display:block">${esc(s.url||"")}</small>
+          return `<div class="arow">
+            <div class="abody"><b>${esc(s.label||s.key)}</b><small>${esc(s.url||"")}</small>
             <small>${st.remoteCount!=null?`remote ${st.remoteCount} · +${st.created||0} noi · ${st.updated||0} update · ${st.conflicts||0} conflicte · ${st.missing||0} lipsă`:""}</small></div>
-            <button class="btn sm" data-act="syncrefresh" data-id="${esc(s.key)}" data-url="${esc(s.url||"")}">Refresh</button>
+            <div class="ara"><button class="btn sm" data-act="syncrefresh" data-id="${esc(s.key)}" data-url="${esc(s.url||"")}">Refresh</button></div>
           </div>`;
         }).join("")}
         <div class="fld" style="margin-top:12px"><label for="racUrl">Adaugă / importă alt sector (link rac74)</label>
@@ -2010,19 +2019,23 @@ function renderAdmin(){
       </div>
       <div class="panel" style="margin-top:12px">
         <h3 style="margin-top:0">Conflicte (editat pe URDA + schimbat pe rac74)</h3>
-        ${conflicts.length?conflicts.map(c=>`<div class="row" style="align-items:flex-start;gap:8px;margin-bottom:10px">
-          <div style="flex:1"><b>${esc(c.nume||c.id||"")}</b><small style="display:block">${esc(c.message||"")}</small></div>
-          <button class="btn sm ghost" data-act="synckeep" data-id="${esc(c.id||"")}">Păstrează editarea</button>
-          <button class="btn sm" data-act="synctakerac" data-id="${esc(c.id||"")}">Ia din rac74</button>
+        ${conflicts.length?conflicts.map(c=>`<div class="arow">
+          <div class="abody"><b>${esc(c.nume||c.id||"")}</b><small>${esc(c.message||"")}</small></div>
+          <div class="ara">
+            <button class="btn sm ghost" data-act="synckeep" data-id="${esc(c.id||"")}">Păstrează editarea</button>
+            <button class="btn sm" data-act="synctakerac" data-id="${esc(c.id||"")}">Ia din rac74</button>
+          </div>
         </div>`).join(""):`<p class="mut">Niciun conflict.</p>`}
       </div>
       <div class="panel" style="margin-top:12px">
         <h3 style="margin-top:0">Indisponibile momentan (lipsă pe rac74)</h3>
-        ${miss.length?miss.map(c=>`<div class="row" style="align-items:flex-start;gap:8px;margin-bottom:10px">
-          <div style="flex:1"><b>${esc(c.nume||c.id||"")}</b><small style="display:block">${esc(c.rac74Url||"")}</small></div>
-          <button class="btn sm ghost" data-act="synchide" data-id="${esc(c.id||"")}">Ascunde</button>
-          <button class="btn sm danger" data-act="syncdel" data-id="${esc(c.id||"")}">Șterge</button>
-          <button class="btn sm" data-act="synckeepvis" data-id="${esc(c.id||"")}">Lasă pe site</button>
+        ${miss.length?miss.map(c=>`<div class="arow">
+          <div class="abody"><b>${esc(c.nume||c.id||"")}</b><small>${esc(c.rac74Url||"")}</small></div>
+          <div class="ara">
+            <button class="btn sm ghost" data-act="synchide" data-id="${esc(c.id||"")}">Ascunde</button>
+            <button class="btn sm danger" data-act="syncdel" data-id="${esc(c.id||"")}">Șterge</button>
+            <button class="btn sm" data-act="synckeepvis" data-id="${esc(c.id||"")}">Lasă pe site</button>
+          </div>
         </div>`).join(""):`<p class="mut">Niciun produs indisponibil.</p>`}
       </div>
       <div class="panel" style="margin-top:12px">
