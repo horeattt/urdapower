@@ -5,7 +5,8 @@
   "scripts": {
     "audit": "bash scripts/prepublish_audit.sh",
     "audit:static": "python3 scripts/static_audit.py",
-    "audit:browser": "node scripts/browser_audit.mjs"
+    "audit:browser": "node scripts/browser_audit.mjs",
+    "seo": "python3 scripts/build-seo.py"
   },
   "devDependencies": {
     "puppeteer-core": "^23.11.1"

@@ -30,6 +30,27 @@ python3 sync/rac74_sync.py
 python3 sync/rac74_sync.py --verify-prices
 ```
 
+## SEO / indexare (Google, Bing, ChatGPT Search)
+
+Fișiere publice:
+
+- `robots.txt` — permite OAI-SearchBot, GPTBot, ChatGPT-User, Googlebot, Bingbot etc.
+- `sitemap.xml` — homepage, FAQ, categorii, produse (`?p=` / `?cat=`)
+- `catalog-seo.html` — catalog HTML static (fără JS) pentru crawleri
+- `llms.txt` — rezumat pentru asistenți AI
+- cheie IndexNow: `indexnow-key.txt` + `{cheie}.txt` (înregistrare în [Bing Webmaster](https://www.bing.com/webmasters) / IndexNow)
+
+Regenerare după sync catalog:
+
+```bash
+python3 scripts/build-seo.py
+```
+
+Pași manuali (o singură dată):
+
+1. [Google Search Console](https://search.google.com/search-console) → proprietate `https://www.urdapower.ro/` → trimite `sitemap.xml`
+2. [Bing Webmaster Tools](https://www.bing.com/webmasters) → același sitemap + IndexNow cu cheia din `indexnow-key.txt`
+
 ## Audit înainte de publicare (obligatoriu)
 
 ```bash
