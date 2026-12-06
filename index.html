@@ -629,7 +629,7 @@ const IMGS={hero:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgI
 const DEFAULTS={
   v:1,
   texts:{
-    anunt:"Reduceri în luna noiembrie · Rate fără avans · Livrare în județul Arad și împrejurimi",
+    anunt:"Reduceri în luna decembrie · Rate fără avans · Livrare în județul Arad și împrejurimi",
     heroTitlu:"Mobilitate electrică *pentru toți*",
     heroSub:"Scutere electrice, tricicluri, vehicule utilitare și ATV-uri, direct din showroomul nostru din Lipova. Multe modele se conduc fără permis și pot fi cumpărate în rate.",
     slogan:"Mobilitate electrică. Viitor sustenabil.",
@@ -706,7 +706,7 @@ const DEFAULTS={
      desc:"Preț orientativ. Model de prezentare pentru catalogul de electrocasnice, aflat în pregătire.",dotari:"4 zone"}
   ],
   posts:[
-    {id:"n1",titlu:"Dă startul reducerilor în luna noiembrie!",data:"",activ:true,img:"asset:post_reduceri",text:"Vino în showroom să descoperi ofertele.\nLipova, Str. Făgetului nr. 14 · 0771 012 065"},
+    {id:"n1",titlu:"Dă startul reducerilor în luna decembrie!",data:"",activ:true,img:"asset:post_reduceri",text:"Vino în showroom să descoperi ofertele.\nLipova, Str. Făgetului nr. 14 · 0771 012 065"},
     {id:"n2",titlu:"De la Shopping la Boarding, cu BT Direct",data:"",activ:true,img:"asset:post_bt",text:"Îți finanțezi achiziția vehiculului dorit în parteneriat cu BT Direct și poți câștiga:\n• 3 vouchere de vacanță de până la 3.000 euro\n• 30 de vouchere de carburant în valoare de 500 lei\n\nPerioada campaniei: 1 – 30 noiembrie."},
     {id:"n3",titlu:"Pregătim magazinul de electrocasnice",data:"",activ:true,img:"asset:post_electro",text:"Un nou proiect prinde contur la URDA Power Center! Lucrările sunt în plină desfășurare pentru amenajarea viitorului nostru magazin de electrocasnice.\n\nNe pregătim să extindem activitatea și să vă oferim o gamă și mai variată de produse."}
   ],
@@ -1073,6 +1073,9 @@ async function publishToGitHub(contentStr){
   if(!token)return {ok:false,needToken:true};
   let parsed;
   try{parsed=JSON.parse(contentStr)}catch(e){return {ok:false,err:"Conținut JSON invalid."}}
+  if(LAST_REMOTE&&draftWouldWipeRemote(parsed,LAST_REMOTE)){
+    parsed=mergeDraftOntoRemote(LAST_REMOTE,parsed);
+  }
   let payload;
   try{payload=await materializeImages(parsed, token)}
   catch(e){return {ok:false,err:(e&&e.message)||"Nu am putut încărca pozele pe GitHub."}}
@@ -1133,6 +1136,13 @@ async function autoPublish(){
   }
   const draft=loadDraft();
   if(draft)S=draft;
+  if(LAST_REMOTE&&draftWouldWipeRemote(S,LAST_REMOTE)){
+    S=mergeDraftOntoRemote(LAST_REMOTE,S);
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    toast("Draft incomplet — public cu toate produsele de pe site");
+  }else{
+    S=ensurePublishPayload(S);
+  }
   publishing=true;LAST_PUBLISH_ERR="";
   updatePubBanner();
   if(ADMIN)renderAdmin();
@@ -1170,6 +1180,9 @@ async function autoPublish(){
 }
 function save(msg){
   try{
+    if(LAST_REMOTE&&draftWouldWipeRemote(S,LAST_REMOTE)){
+      S=mergeDraftOntoRemote(LAST_REMOTE,S);
+    }
     localStorage.setItem(KEY,JSON.stringify(S));
     HAS_UNPUBLISHED=true;LAST_PUBLISH_ERR="";
     pendingSaveMsg=(msg===false?pendingSaveMsg:(msg||"Salvat"));
@@ -1736,6 +1749,11 @@ function mergeDraftOntoRemote(remote, draft){
   if(!remote)return draft?normalizeSite(clone(draft)):normalizeSite(clone(DEFAULTS));
   if(!draft)return normalizeSite(clone(remote));
   const base=normalizeSite(clone(remote));
+  /* Păstrează textele / promo / rate din draft (ex. anunțul de sus), produsele vin de pe site + editările locale */
+  if(draft.texts&&typeof draft.texts==="object")base.texts=Object.assign({}, base.texts||{}, draft.texts);
+  if(Array.isArray(draft.posts))base.posts=draft.posts;
+  if(Array.isArray(draft.blog))base.blog=draft.blog;
+  if(draft.rate&&typeof draft.rate==="object")base.rate=Object.assign({}, base.rate||{}, draft.rate);
   const draftById={};(draft.products||[]).forEach(p=>{if(p&&p.id)draftById[p.id]=p});
   const remoteById={};(base.products||[]).forEach(p=>{remoteById[p.id]=p});
   (base.products||[]).forEach((rp,idx)=>{
@@ -1761,6 +1779,13 @@ function draftWouldWipeRemote(draft, remote){
   if(!draft||!remote)return false;
   const d=(draft.products||[]).length, r=(remote.products||[]).length;
   return r>=20 && d+5<r;
+}
+function ensurePublishPayload(site){
+  let payload=site?normalizeSite(clone(site)):normalizeSite(clone(DEFAULTS));
+  if(LAST_REMOTE&&draftWouldWipeRemote(payload,LAST_REMOTE)){
+    payload=mergeDraftOntoRemote(LAST_REMOTE, payload);
+  }
+  return payload;
 }
 function openAdmin(){
   if(!hasPublishToken()){
