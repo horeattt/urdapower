@@ -1557,6 +1557,58 @@ function track(type, extra){
   if(d.events.length>1800)d.events=d.events.slice(-1800);
   saveStats(d);
 }
+function flushProductDwell(){
+  if(!VIEW_PID||!VIEW_T0)return;
+  const ms=Date.now()-VIEW_T0;
+  if(ms>=1200){
+    const p=S.products.find(x=>x.id===VIEW_PID);
+    track("dwell",{id:VIEW_PID,name:p?p.nume:VIEW_PID,ms});
+  }
+  VIEW_PID=null;VIEW_T0=null;
+}
+function markProductView(p){
+  flushProductDwell();
+  VIEW_PID=p.id;VIEW_T0=Date.now();
+  track("view",{id:p.id,name:p.nume});
+}
+function statsRangeStart(range){
+  const now=Date.now();
+  if(range==="day"){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
+  if(range==="week")return now-7*86400000;
+  if(range==="month")return now-30*86400000;
+  if(range==="year")return now-365*86400000;
+  return 0;
+}
+function adminProductRow(p){
+  const i=S.products.findIndex(x=>x.id===p.id);
+  return `<div class="row${p.activ===false?" off":""}"><div class="th">${imgSrc(coverOf(p))?`<img src="${esc(imgSrc(coverOf(p)))}" alt="">`:"fără poză"}</div>
+      <div><b>${esc(p.nume)}</b>${p.source==="rac74"?`<span class="tag">RAC74</span>`:""}${p.exemplu?`<span class="tag">exemplu</span>`:""}${disc(p)?`<span class="tag gr">-${disc(p)}%</span>`:""}${p.activ===false?`<span class="tag gy">ascuns</span>`:""}${p.stoc==="indisponibil"?`<span class="tag gy">indisponibil</span>`:""}<small>${esc(catName(p.cat))} · ${(STOC_MAP[p.stoc]||STOC_MAP.in_stoc)[0]} · ${p.pret?lei(p.pret):"preț la cerere"}</small></div>
+      <div class="ra">
+        <button class="btn sm ghost" data-act="pview" data-id="${esc(p.id)}">Vezi</button>
+        <button class="btn sm ghost" data-act="pedit" data-id="${esc(p.id)}">Editează</button>
+        <button class="btn sm ghost" data-act="ptoggle" data-id="${esc(p.id)}">${p.activ===false?"Afișează":"Ascunde"}</button>
+        <button class="btn sm danger" data-act="del" data-k="products" data-id="${esc(p.id)}">Șterge</button>
+        ${i>0?`<button class="btn sm ghost" data-act="pup" data-i="${i}" aria-label="Mută mai sus">↑</button>`:""}
+      </div></div>`;
+}
+function adminProductsByCategoryHtml(list, emptyMsg){
+  const items=list||[];
+  if(!items.length)return `<div class="empty">${esc(emptyMsg||"Niciun produs.")}</div>`;
+  const byCat=new Map();
+  items.forEach(p=>{
+    const cid=p.cat||"";
+    if(!byCat.has(cid))byCat.set(cid,[]);
+    byCat.get(cid).push(p);
+  });
+  const ordered=[];
+  (S.cats||[]).forEach(c=>{if(byCat.has(c.id))ordered.push([c.id,byCat.get(c.id)]);});
+  byCat.forEach((arr,cid)=>{if(!ordered.some(x=>x[0]===cid))ordered.push([cid,arr])});
+  return ordered.map(([cid,arr])=>`<div class="panel" style="margin-top:12px">
+      <div class="ahead" style="margin:0 0 8px"><h3 style="margin:0">${esc(catName(cid)||cid||"Fără categorie")}</h3><small class="mut">${arr.length} produse</small></div>
+      ${arr.map(adminProductRow).join("")}
+    </div>`).join("");
+}
+
 function bootVisit(){
   try{if(sessionStorage.getItem("urda_visit"))return;sessionStorage.setItem("urda_visit","1")}catch(e){return}
   track("visit",{});
@@ -1585,45 +1637,63 @@ function tally(list, pick){
 }
 function uniq(list){return new Set(list.map(e=>e.vid||"")).size}
 function renderStatsPanel(){
-  const ev=statsState().events, now=new Date();
-  const day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
-  const hour0=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()).getTime();
+  const evAll=statsState().events||[];
+  const start=statsRangeStart(STAT_RANGE);
+  const ev=evAll.filter(e=>!start||(e.t||0)>=start);
+  const now=new Date();
   const visits=ev.filter(e=>e.type==="visit");
-  const today=visits.filter(e=>e.t>=day0), thisHour=visits.filter(e=>e.t>=hour0);
+  const views=ev.filter(e=>e.type==="view");
+  const searches=ev.filter(e=>e.type==="search");
+  const dwells=ev.filter(e=>e.type==="dwell");
   const card=(n,l,s)=>`<div class="stat"><b>${n}</b><span>${l}</span>${s?`<em>${s}</em>`:""}</div>`;
+  const rangeBtns=[["day","Astăzi"],["week","7 zile"],["month","30 zile"],["year","12 luni"],["all","Tot"]].map(([k,lb])=>
+    `<button type="button" class="btn sm${STAT_RANGE===k?"":" ghost"}" data-act="statrange" data-id="${k}" style="margin:0 6px 6px 0">${lb}</button>`
+  ).join("");
+  const dwellMap=new Map();
+  dwells.forEach(e=>{
+    const k=e.name||e.id; if(!k)return;
+    dwellMap.set(k,(dwellMap.get(k)||0)+Math.round((e.ms||0)/1000));
+  });
+  const dwellPairs=[...dwellMap.entries()].sort((a,b)=>b[1]-a[1]).map(([n,s])=>[n+" ("+s+"s)", s]);
   const days=[];
-  for(let i=6;i>=0;i--){
+  const daySpan=STAT_RANGE==="day"?0:STAT_RANGE==="week"?6:STAT_RANGE==="month"?29:STAT_RANGE==="year"?89:13;
+  for(let i=daySpan;i>=0;i--){
     const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
     const t0=d.getTime();
-    days.push([d.toLocaleDateString("ro-RO",{weekday:"short",day:"numeric"}), uniq(visits.filter(e=>e.t>=t0&&e.t<t0+86400000))]);
+    const label=daySpan>20?d.toLocaleDateString("ro-RO",{day:"numeric",month:"short"}):d.toLocaleDateString("ro-RO",{weekday:"short",day:"numeric"});
+    days.push([label, uniq(visits.filter(e=>e.t>=t0&&e.t<t0+86400000))]);
   }
   const hours=[];
-  for(let h=0;h<=now.getHours();h++){
-    const t0=day0+h*3600000;
-    const n=visits.filter(e=>e.t>=t0&&e.t<t0+3600000).length;
-    if(n)hours.push([String(h).padStart(2,"0")+":00", n]);
+  if(STAT_RANGE==="day"||STAT_RANGE==="week"){
+    for(let h=0;h<24;h++){
+      const n=visits.filter(e=>{const dt=new Date(e.t);return dt.getHours()===h}).length;
+      if(n)hours.push([String(h).padStart(2,"0")+":00", n]);
+    }
   }
   const dev=tally(visits,e=>e.device);
   const mob=(dev.find(x=>x[0]==="Mobil")||["",0])[1], desk=(dev.find(x=>x[0]==="Desktop")||["",0])[1];
-  return `<p class="note">Cifrele sunt vizitele, căutările și clickurile înregistrate în acest browser. GitHub Pages nu are o bază de date, așa că vizitele altor persoane nu se adună singure aici.</p>
+  return `<p class="note">Statistici din acest browser (GitHub Pages nu are bază de date centrală). Filtrează perioada, apoi vezi top vizualizări, căutări și timpul petrecut pe produs.</p>
+  <div class="panel" style="margin-bottom:12px"><b>Perioadă:</b><div style="margin-top:8px">${rangeBtns}</div></div>
   <div class="stats">
-    ${card(uniq(today),"vizitatori unici azi")}
-    ${card(uniq(thisHour),"vizitatori unici în ora aceasta")}
-    ${card(visits.length,"vizite în total",uniq(visits)+" unici")}
-    ${card(mob,"vizite de pe mobil")}
-    ${card(desk,"vizite de pe desktop")}
-    ${card(inbox().length,"mesaje din formular",inbox().filter(m=>!m.read).length+" necitite")}
+    ${card(uniq(visits),"vizitatori unici")}
+    ${card(visits.length,"vizite",uniq(visits)+" unici")}
+    ${card(views.length,"vizualizări produse")}
+    ${card(searches.length,"căutări")}
+    ${card(dwells.length,"sesiuni pe produs")}
+    ${card(mob,"vizite mobil")}
+    ${card(desk,"vizite desktop")}
     ${card(ev.filter(e=>e.type==="wa").length,"clickuri WhatsApp")}
-    ${card(ev.filter(e=>e.type==="tel").length,"clickuri pe telefon")}
-    ${card(ev.filter(e=>e.type==="search").length,"căutări de produse")}
+    ${card(ev.filter(e=>e.type==="tel").length,"clickuri telefon")}
+    ${card(inbox().length,"mesaje formular")}
   </div>
+  <h3>Cel mai vizualizat</h3>${barsHtml(tally(views,e=>e.name))}
+  <h3>Cel mai căutat</h3>${barsHtml(tally(searches,e=>e.q))}
+  <h3>Unde se stă cel mai mult (timp pe produs)</h3>${barsHtml(dwellPairs)}
+  <h3>Clickuri pe categorii / hub</h3>${barsHtml(tally(ev.filter(e=>e.type==="click"),e=>e.name))}
   <h3>Vizitatori unici pe zi</h3>${barsHtml(days)}
-  <h3>Vizite pe ore, azi</h3>${barsHtml(hours)}
+  ${hours.length?`<h3>Vizite pe ore</h3>${barsHtml(hours)}`:""}
   <h3>De unde vin clienții</h3>${barsHtml(tally(visits,e=>e.source))}
   <h3>Localități</h3>${barsHtml(tally(visits,e=>e.place))}
-  <h3>Cele mai vizualizate produse</h3>${barsHtml(tally(ev.filter(e=>e.type==="view"),e=>e.name))}
-  <h3>Ce produse s-au căutat</h3>${barsHtml(tally(ev.filter(e=>e.type==="search"),e=>e.q))}
-  <h3>Clickuri pe categorii</h3>${barsHtml(tally(ev.filter(e=>e.type==="click"),e=>e.name))}
   <h3>Clickuri pe rețelele sociale</h3>${barsHtml(tally(ev.filter(e=>e.type==="social"),e=>e.name))}`;
 }
 function sendMail(payload){
@@ -1643,11 +1713,13 @@ function sendMail(payload){
 
 /* ---- modal ---- */
 function openModal(html,narrow){const d=$("#dlg");d.className="dlg"+(narrow?" narrow":"");d.innerHTML=html;$("#modal").classList.add("on");document.body.style.overflow="hidden";wireMediaImages(d)}
-function closeModal(){$("#modal").classList.remove("on");if(!$("#admin").classList.contains("on"))document.body.style.overflow=""}
+function closeModal(){flushProductDwell();$("#modal").classList.remove("on");if(!$("#admin").classList.contains("on"))document.body.style.overflow=""}
 
 /* ============ ADMIN ============ */
 let ADMIN=false;try{ADMIN=sessionStorage.getItem("urda_admin")==="1"}catch(e){}let searchT;
 let SYNC_REPORT=null, SYNC_SECTORS=[], syncBusy=false;
+let STAT_RANGE="week";
+let VIEW_T0=null, VIEW_PID=null;
 let TAB="produse";let pendingImg;
 const TABS=[["produse","Produse"],["rac74","Import RAC74"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
 
@@ -1760,10 +1832,15 @@ function renderAdmin(){
   const saveBar=`<div class="asave ${saveCls}"><p>${saveTxt}</p>${saveExtra}</div>`;
   const stats=`<div class="stats"><div class="stat"><b>${S.products.length}</b><span>produse în catalog</span></div><div class="stat"><b>${S.products.filter(p=>p.exemplu).length}</b><span>exemple de completat</span></div><div class="stat"><b>${S.products.filter(p=>disc(p)>0).length}</b><span>produse la reducere</span></div><div class="stat"><b>${S.posts.filter(p=>p.activ!==false).length}</b><span>postări publicate</span></div></div>`;
   if(TAB==="produse"){
-    B.innerHTML=stats+`<div class="ahead"><h3>Produse</h3><button class="btn sm" data-act="pnew">+ Adaugă produs</button></div>`+
-     (S.products.map((p,i)=>`<div class="row${p.activ===false?" off":""}"><div class="th">${imgSrc(coverOf(p))?`<img src="${esc(imgSrc(coverOf(p)))}" alt="">`:"fără poză"}</div>
-      <div><b>${esc(p.nume)}</b>${p.exemplu?`<span class="tag">exemplu</span>`:""}${disc(p)?`<span class="tag gr">-${disc(p)}%</span>`:""}${p.activ===false?`<span class="tag gy">ascuns</span>`:""}<small>${esc(catName(p.cat))} · ${(STOC_MAP[p.stoc]||STOC_MAP.in_stoc)[0]} · ${p.pret?lei(p.pret):"preț la cerere"}</small></div>
-      <div class="ra"><button class="btn sm ghost" data-act="pup" data-i="${i}" aria-label="Mută mai sus" ${i?"":"disabled"}>↑</button><button class="btn sm ghost" data-act="pedit" data-id="${esc(p.id)}">Editează</button><button class="btn sm ghost" data-act="ptoggle" data-id="${esc(p.id)}">${p.activ===false?"Afișează":"Ascunde"}</button><button class="btn sm danger" data-act="del" data-k="products" data-id="${esc(p.id)}">Șterge</button></div></div>`).join("")||`<div class="empty">Nu ai niciun produs. Adaugă primul produs.</div>`);
+    const all=S.products||[];
+    B.innerHTML=stats+`<div class="ahead"><h3>Toate produsele</h3><button class="btn sm" data-act="pnew">+ Adaugă produs</button></div>
+      <p class="note" style="margin-top:0">Grupate pe categorii. Pentru fiecare: <b>Vezi</b>, <b>Editează</b>, <b>Ascunde/Afișează</b>, <b>Șterge</b>.</p>
+      <div class="stats" style="margin-bottom:8px">
+        <div class="stat"><b>${all.length}</b><span>total</span></div>
+        <div class="stat"><b>${all.filter(p=>p.activ!==false).length}</b><span>vizibile</span></div>
+        <div class="stat"><b>${all.filter(p=>p.activ===false).length}</b><span>ascunse</span></div>
+        <div class="stat"><b>${all.filter(p=>p.source==="rac74").length}</b><span>din RAC74</span></div>
+      </div>`+adminProductsByCategoryHtml(all,"Nu ai niciun produs. Adaugă primul produs.");
   }
   else if(TAB==="rac74"){
     const rep=SYNC_REPORT||{};
@@ -1815,7 +1892,9 @@ function renderAdmin(){
         ${dups.length?`<ul>${dups.map(d=>`<li>Duplicat ${esc(d.type||"")}: ${(d.ids||[]).map(esc).join(", ")}</li>`).join("")}</ul>`:`<p class="mut">Niciun duplicat detectat.</p>`}
         ${(rep.verifyIssues||[]).length?`<ul>${(rep.verifyIssues||[]).map(v=>`<li>${esc(v.id||"")}: ${esc(v.err||"")}</li>`).join("")}</ul>`:""}
         ${notes.length?`<details style="margin-top:8px"><summary>Toate notificările (${notes.length})</summary><ul>${notes.map(n=>`<li>${esc(n.text||"")}</li>`).join("")}</ul></details>`:""}
-      </div>`;
+      </div>
+      <div class="ahead" style="margin-top:18px"><h3>Produse importate RAC74</h3><small class="mut">Doar cele cu sursa RAC74 · Vezi / Editează / Ascunde / Șterge</small></div>
+      ${adminProductsByCategoryHtml((S.products||[]).filter(p=>p.source==="rac74"),"Niciun produs importat din RAC74 încă.")}`;
     loadSyncMeta().then(()=>{ if(TAB==="rac74"){ /* keep */ }});
   }
   else if(TAB==="postari"){
@@ -2029,6 +2108,8 @@ document.addEventListener("click",e=>{
   else if(a==="forcepub"){pendingSaveMsg="Publicare";publishSite()}
   else if(a==="logout"){setAdmin(false);closeAdmin();toast("Te-ai deconectat")}
   else if(a==="tab"){TAB=id;renderAdmin()}
+  else if(a==="pview"){openProd(id)}
+  else if(a==="statrange"){STAT_RANGE=id||"week";if(ADMIN)renderAdmin()}
   else if(a==="pnew")prodForm();
   else if(a==="pedit")prodForm(id);
   else if(a==="ptoggle"){const p=S.products.find(x=>x.id===id);p.activ=p.activ===false;save(false);renderAdmin()}
