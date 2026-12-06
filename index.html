@@ -952,7 +952,18 @@ function showHubAll(hub){
 function pubSnapshot(d){
   const x=clone(d);
   if(x.texts){delete x.texts.githubToken;delete x.texts.ghToken}
+  /* Slim pending payloads so content.json stays under GitHub Contents API 1MB */
+  (x.products||[]).forEach(p=>{
+    const pend=p&&p.rac74Pending;
+    if(pend&&typeof pend==="object"&&typeof pend.desc==="string"&&pend.desc.length>600){
+      pend.desc=pend.desc.slice(0,600);
+    }
+  });
   return x;
+}
+function utf8ByteLength(str){
+  try{return new TextEncoder().encode(String(str||"")).length}
+  catch(e){return (String(str||"").length)*2}
 }
 function markUnpublished(){HAS_UNPUBLISHED=true}
 let publishTimer=null, publishing=false, tokenHintShown=false, pendingSaveMsg=null;
@@ -1139,11 +1150,15 @@ async function publishToGitHub(contentStr){
   if((payload.products||[]).length<50){
     return {ok:false,err:"PUBLICARE BLOCATĂ: catalog prea mic ("+(payload.products||[]).length+" produse). Verifică legătura cu serverul."};
   }
-  const publishStr=JSON.stringify(payload,null,1);
+  /* Compact JSON — Contents API acceptă max ~1MB fișier (nu lungimea base64) */
+  const publishStr=JSON.stringify(pubSnapshot(payload));
+  const rawBytes=utf8ByteLength(publishStr);
+  if(rawBytes>980000){
+    return {ok:false,err:"Catalogul e prea mare pentru API GitHub ("+Math.round(rawBytes/1024)+" KB). Publică fără poze noi în base64 — doar fișiere media/ — sau contactează suportul."};
+  }
   let contentB64;
   try{contentB64=utf8ToBase64(publishStr)}
   catch(e){return {ok:false,err:"Conținutul e prea mare pentru publicare. Folosește poze mai mici."}}
-  if(contentB64.length>950000)return {ok:false,err:"Fișierul e prea mare pentru GitHub. Șterge pozele mari din produse și salvează din nou."};
   const put=await putGithubFile("content.json", contentB64, "Actualizare automată site URDA Power Center", token);
   if(!put.ok)return put;
   const mediaPaths=[];
