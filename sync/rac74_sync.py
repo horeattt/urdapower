@@ -120,10 +120,56 @@ def clean_text(html: str) -> str:
 
 
 def parse_price(text: str) -> float | None:
-    m = re.search(r"([0-9]+(?:[.,][0-9]{2})?)", text.replace(" ", ""))
+    """Parse RO/EU prices: 1.299,99 RON → 1299.99; 19,99 → 19.99; 1299.99 → 1299.99."""
+    if not text:
+        return None
+    t = unescape(str(text)).replace("\xa0", " ").strip()
+    t = re.sub(r"(?i)\b(ron|lei)\b", "", t)
+    t = t.replace(" ", "")
+    m = re.search(
+        r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d{1,3}(?:\.\d{3})+|\d+(?:,\d{1,2})|\d+(?:\.\d{1,2})?|\d+)",
+        t,
+    )
     if not m:
         return None
-    return float(m.group(1).replace(",", "."))
+    raw = m.group(1)
+    if "," in raw and "." in raw:
+        # 1.299,99 — dot thousands, comma decimals
+        raw = raw.replace(".", "").replace(",", ".")
+    elif "," in raw:
+        # 19,99 or 1299,00
+        raw = raw.replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", raw):
+        # 1.299 — thousands without decimals
+        raw = raw.replace(".", "")
+    try:
+        val = float(raw)
+    except ValueError:
+        return None
+    if val < 0:
+        return None
+    return val
+
+
+def price_looks_broken(local: float | None, remote: float | None) -> bool:
+    """True when local looks like a bad parse of a normal RAC74 price (e.g. 1.29 vs 1299)."""
+    if local is None or remote is None:
+        return False
+    try:
+        lp = float(local)
+        rp = float(remote)
+    except (TypeError, ValueError):
+        return False
+    if rp <= 0:
+        return False
+    if lp <= 0:
+        return True
+    # classic thousand-separator bug: 1.299,99 → 1.29
+    if rp >= 100 and lp < rp * 0.05:
+        return True
+    if abs(lp * 1000 - rp) <= max(2.0, rp * 0.02):
+        return True
+    return False
 
 
 def slugify(s: str) -> str:
@@ -263,9 +309,28 @@ def scrape_product(url: str) -> dict[str, Any]:
         cod = clean_text(m.group(1))
 
     pret = None
-    m = re.search(r'class="product-price"[^>]*>([^<]+)', html, re.I)
+    # Prefer machine-readable price when present (already decimal dot)
+    m = re.search(r'"price"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?', html)
     if m:
-        pret = parse_price(m.group(1))
+        try:
+            pret = float(m.group(1))
+        except ValueError:
+            pret = None
+    if pret is None:
+        m = re.search(r'data-price="([0-9]+(?:\.[0-9]+)?)"', html, re.I)
+        if m:
+            try:
+                pret = float(m.group(1))
+            except ValueError:
+                pret = None
+    if pret is None:
+        m = re.search(r'class="product-price"[^>]*>([^<]+)', html, re.I)
+        if m:
+            pret = parse_price(m.group(1))
+    if pret is None:
+        m = re.search(r'class="price-normal"[^>]*>([^<]+)', html, re.I)
+        if m:
+            pret = parse_price(m.group(1))
 
     stoc = "in_stoc"
     if re.search(r"product-stock[^>]*(out-of-stock|unavailable)", html, re.I) or re.search(
@@ -448,10 +513,163 @@ def verify_products(products: list[dict[str, Any]], cat_ids: set[str]) -> list[d
                         issues.append({"id": pid, "err": f"fișier lipsă {im}"})
         if p.get("pret") is not None:
             try:
-                float(p["pret"])
+                pret = float(p["pret"])
             except Exception:
                 issues.append({"id": pid, "err": "preț invalid"})
+                pret = None
+            if pret is not None and pret < 5:
+                cat = (p.get("cat") or "")
+                name = (p.get("nume") or "").lower()
+                accessory = cat in {
+                    "becuri-led",
+                    "accesorii-telefoane",
+                    "prelungitoare",
+                    "microfoane",
+                } or any(x in name for x in ("cablu", "bec ", "lampa led tip"))
+                if not accessory:
+                    issues.append(
+                        {
+                            "id": pid,
+                            "err": f"preț suspect de mic ({pret} lei) — verifică vs RAC74",
+                            "pret": pret,
+                        }
+                    )
     return issues
+
+
+def price_is_suspicious_local(p: dict[str, Any]) -> bool:
+    """Local price that must be re-checked against RAC74 (too low / invalid)."""
+    try:
+        pret = float(p.get("pret")) if p.get("pret") is not None else None
+    except (TypeError, ValueError):
+        return True
+    if pret is None or pret <= 0:
+        return True
+    cat = p.get("cat") or ""
+    name = (p.get("nume") or "").lower()
+    accessory = cat in {
+        "becuri-led",
+        "accesorii-telefoane",
+        "prelungitoare",
+        "microfoane",
+    } or any(x in name for x in ("cablu", "bec ", "lampa led tip", "mini mixer", "mini ventilator"))
+    if accessory:
+        return pret < 1
+    major = cat in {
+        "frigidere",
+        "combine-frigorifice",
+        "lazi-frigorifice",
+        "spalatoare",
+        "aragazuri",
+        "cuptoare",
+        "clima",
+        "tv",
+    } or any(
+        x in name
+        for x in (
+            "combina frigorifica",
+            "frigider",
+            "masina de spalat",
+            "uscator",
+            "aragaz",
+            "aer conditionat",
+            "side by side",
+        )
+    )
+    if major and pret < 100:
+        return True
+    if pret < 5:
+        return True
+    return False
+
+
+def verify_fix_prices(
+    site: dict[str, Any],
+    report: dict[str, Any],
+    dry_run: bool = False,
+    only_suspicious: bool = False,
+) -> None:
+    """Re-check imported product prices against live RAC74 and auto-fix mismatches."""
+    products = site.get("products") or []
+    fixes: list[dict[str, Any]] = []
+    errors: list[dict[str, Any]] = []
+    ok_count = 0
+    checked = 0
+    for i, p in enumerate(products, 1):
+        if p.get("source") != "rac74":
+            continue
+        if only_suspicious and not price_is_suspicious_local(p):
+            continue
+        url = (p.get("rac74Url") or "").strip()
+        if not url:
+            errors.append({"id": p.get("id"), "err": "lipsă rac74Url"})
+            continue
+        checked += 1
+        try:
+            remote = scrape_product(url)
+        except Exception as e:  # noqa: BLE001
+            errors.append({"id": p.get("id"), "url": url, "err": str(e)})
+            time.sleep(0.2)
+            continue
+        rp = remote.get("pret")
+        lp = p.get("pret")
+        try:
+            lp_f = float(lp) if lp is not None else None
+        except (TypeError, ValueError):
+            lp_f = None
+        try:
+            rp_f = float(rp) if rp is not None else None
+        except (TypeError, ValueError):
+            rp_f = None
+        if rp_f is None or rp_f <= 0:
+            errors.append({"id": p.get("id"), "url": url, "err": "RAC74 fără preț valid", "local": lp_f})
+            time.sleep(0.2)
+            continue
+        needs = lp_f is None or abs(lp_f - rp_f) >= 0.5 or price_looks_broken(lp_f, rp_f)
+        if needs:
+            entry = {
+                "id": p.get("id"),
+                "nume": p.get("nume"),
+                "old": lp_f,
+                "new": rp_f,
+                "url": url,
+                "brokenParse": price_looks_broken(lp_f, rp_f),
+            }
+            if not dry_run:
+                p["pret"] = rp_f
+                # Keep other Sebi edits; only price is aligned to RAC74 for safety
+                p["rac74LastApplied"] = content_hash_product(p)
+                p.pop("rac74Conflict", None)
+                pending = p.get("rac74Pending")
+                if isinstance(pending, dict) and "pret" in pending:
+                    pending["pret"] = rp_f
+            fixes.append(entry)
+            print(f"  price fix [{checked}] {p.get('id')}: {lp_f} → {rp_f} | {(p.get('nume') or '')[:48]}")
+        else:
+            ok_count += 1
+        time.sleep(0.2)
+    report["priceFixes"] = fixes
+    report["priceCheckOk"] = ok_count
+    report["priceChecked"] = checked
+    report["priceErrors"] = errors
+    for f in fixes:
+        report.setdefault("notifications", []).append(
+            {
+                "level": "warn" if f.get("brokenParse") else "info",
+                "kind": "price_fix",
+                "text": f"Preț corectat vs RAC74: {f.get('nume')} ({f.get('old')} → {f.get('new')} lei)",
+                "productId": f.get("id"),
+            }
+        )
+    for e in errors:
+        report.setdefault("notifications", []).append(
+            {
+                "level": "error",
+                "kind": "price_check",
+                "text": f"Verificare preț eșuată: {e.get('id')} — {e.get('err')}",
+                "productId": e.get("id"),
+            }
+        )
 
 
 def apply_decisions(site: dict[str, Any], queue: dict[str, Any], report: dict[str, Any]) -> None:
@@ -672,7 +890,11 @@ def ensure_stoc_support(site: dict[str, Any]) -> None:
     pass
 
 
-def run(dry_run: bool = False, force_cron: bool = False) -> int:
+def run(
+    dry_run: bool = False,
+    force_cron: bool = False,
+    verify_prices_only: bool = False,
+) -> int:
     SYNC.mkdir(parents=True, exist_ok=True)
     queue = load_json(QUEUE, {})
     sectors = load_json(
@@ -699,9 +921,13 @@ def run(dry_run: bool = False, force_cron: bool = False) -> int:
         "sectors": {},
         "resolvedConflicts": [],
         "resolvedMissing": [],
+        "priceFixes": [],
+        "priceErrors": [],
     }
 
     action = (queue.get("action") or "").strip()
+    if verify_prices_only:
+        action = "verify_prices"
     # Cron gate: when triggered by schedule without queue action, only at 00:00 Bucharest
     if force_cron and not action:
         if bucharest_hour() != 0 and os.environ.get("RAC74_IGNORE_HOUR") != "1":
@@ -711,6 +937,7 @@ def run(dry_run: bool = False, force_cron: bool = False) -> int:
             save_json(REPORT, report)
             print("skip: not midnight Bucharest")
             return 0
+        # Midnight job: full sync then price audit against live RAC74
         action = "sync_all"
 
     if action in ("resolve_conflict", "resolve_missing", "apply_decisions"):
@@ -764,6 +991,27 @@ def run(dry_run: bool = False, force_cron: bool = False) -> int:
                 "lastSyncAt": now_iso(),
                 "remoteCount": len(remotes),
             }
+
+    # Price audit vs live RAC74
+    # - --verify-prices / midnight cron: every imported product
+    # - after normal sync: only still-suspicious leftovers
+    full_price_audit = action == "verify_prices" or (force_cron and action == "sync_all")
+    if full_price_audit or action in ("sync_all", "refresh", "sync_sector", "verify_prices"):
+        print(
+            "verifying ALL imported prices vs live RAC74…"
+            if full_price_audit
+            else "re-checking suspicious prices vs live RAC74…"
+        )
+        if not dry_run and action == "verify_prices":
+            backup_content(site)
+        verify_fix_prices(
+            site,
+            report,
+            dry_run=dry_run,
+            only_suspicious=not full_price_audit,
+        )
+        state["lastPriceCheckAt"] = now_iso()
+        state["lastPriceFixCount"] = len(report.get("priceFixes") or [])
 
     # Always recompute duplicate + verify notifications after changes
     report["duplicates"] = detect_duplicates(site.get("products") or [])
@@ -833,13 +1081,31 @@ def run(dry_run: bool = False, force_cron: bool = False) -> int:
         save_json(REPORT, report)
         print("DRY RUN — content.json not written")
 
-    print(json.dumps({k: report.get(k) for k in ("ok", "sectors", "duplicates", "verifyIssues")}, ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {
+                k: report.get(k)
+                for k in (
+                    "ok",
+                    "sectors",
+                    "duplicates",
+                    "verifyIssues",
+                    "priceFixes",
+                    "priceCheckOk",
+                    "priceErrors",
+                )
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     return 0 if report.get("ok") else 1
 
 
 def main(argv: list[str]) -> int:
     dry = "--dry-run" in argv
     force_cron = "--cron" in argv
+    verify_prices_only = "--verify-prices" in argv
     if "--sector-url" in argv:
         i = argv.index("--sector-url")
         url = argv[i + 1]
@@ -853,7 +1119,7 @@ def main(argv: list[str]) -> int:
                 "requestedAt": now_iso(),
             },
         )
-    return run(dry_run=dry, force_cron=force_cron)
+    return run(dry_run=dry, force_cron=force_cron, verify_prices_only=verify_prices_only)
 
 
 if __name__ == "__main__":

@@ -54,6 +54,7 @@ jobs:
           RAC74_IGNORE_HOUR: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
+            # 00:00 Bucharest: sync catalog, then re-check every imported price vs live RAC74
             python3 sync/rac74_sync.py --cron
           else
             # push queue or dispatch: honor queue.json (empty action => sync electrocasnice if dispatch without url)
@@ -61,7 +62,10 @@ jobs:
           import json
           from pathlib import Path
           q=json.loads(Path("sync/queue.json").read_text(encoding="utf-8"))
-          if not (q.get("action") or "").strip():
+          act=(q.get("action") or "").strip()
+          if act == "verify_prices":
+              pass
+          elif not act:
               q.update({
                 "action":"sync_sector",
                 "url":"https://www.rac74.ro/electrocasnice",
@@ -69,7 +73,11 @@ jobs:
               })
               Path("sync/queue.json").write_text(json.dumps(q,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
           PY
-            python3 sync/rac74_sync.py
+            if grep -q '"action": "verify_prices"' sync/queue.json 2>/dev/null || grep -q '"action":"verify_prices"' sync/queue.json 2>/dev/null; then
+              python3 sync/rac74_sync.py --verify-prices
+            else
+              python3 sync/rac74_sync.py
+            fi
 
       - name: Commit sync results
         run: |

@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mx6onbid"
+  "_ping": "261206065600"
  },
  "cats": [
   {
@@ -127,6 +127,12 @@
   {
    "id": "cmx6mk52dqvu",
    "nume": "Radio",
+   "ico": "electro",
+   "hub": "electro"
+  },
+  {
+   "id": "calorifere",
+   "nume": "Calorifere",
    "ico": "electro",
    "hub": "electro"
   }
@@ -1583,6 +1589,96 @@
     "asset:e3"
    ],
    "stoc": "in_stoc"
+  },
+  {
+   "id": "r744722",
+   "nume": "Calorifer electric cu ulei RTS SH-37B-11, 2500W, 11 elementi, 3 niveluri de incalzire, termostat reglabil, maner si rotite pentru o deplasare facila, indicator luminos functionare, dimensiuni 46 x 24 x 54.5 cm",
+   "cat": "calorifere",
+   "pret": 219.99,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/rac74-r744722-0-a255457e9a.png",
+   "imgs": [
+    "media/rac74-r744722-0-a255457e9a.png",
+    "media/rac74-r744722-1-476530396c.png",
+    "media/rac74-r744722-2-be2cd281e0.png"
+   ],
+   "stoc": "in_stoc",
+   "desc": "Caloriferul electric cu ulei RTS SH-37B este solutia ideala pentru o incalzire confortabila si eficienta a incaperilor. \n Caracteristici principale: 3 trepte de încălzire Permite reglarea ușoară a nivelului de încălzire, în funcție de confortul dorit. Siguranță în utilizare Prevăzut cu protecție la supraîncălzire și sistem anti-rasturnare, care oprește automat funcționarea dacă aparatul este răsturnat. Încălzire confortabilă Oferă o căldură blândă și plăcută, reducând uscarea aerului și contribuind la menținerea unui nivel optim de umiditate în încăpere. Fără ventilator Nu ridică praful, polenul sau părul de animale, fiind potrivit pentru persoanele alergice. Portabil și ergonomic Se mută ușor dintr-o cameră în alta datorită celor 4 roți pivotante robuste. Greutate Netă: 8.6kg Greutate Brută: 9.6kg Dimensiune produs: 46 x 24 x 54.5 cm 220-240VAC 50-60Hz 2500W",
+   "dotari": "",
+   "source": "rac74",
+   "rac74Sector": "electrocasnice",
+   "rac74Url": "https://www.rac74.ro/electrocasnice/calorifere/rts-sh-37b-11",
+   "rac74Id": "4722",
+   "rac74Cod": "RTS SH-37B-11",
+   "rac74LastApplied": "3de1ca7bd1f1c9bc",
+   "rac74Missing": false
+  },
+  {
+   "id": "r744723",
+   "nume": "Calorifer electric cu ulei RTS SH-37B-13, 2500W, 13 elementi, 3 niveluri de incalzire, termostat reglabil, maner si rotite pentru o deplasare facila, indicator luminos functionare, dimensiuni 53.5 x 24x 54.5 cm",
+   "cat": "calorifere",
+   "pret": 239.99,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/rac74-r744723-0-be0739923e.png",
+   "imgs": [
+    "media/rac74-r744723-0-be0739923e.png",
+    "media/rac74-r744723-1-58bb86e707.png",
+    "media/rac74-r744723-2-be2cd281e0.png"
+   ],
+   "stoc": "in_stoc",
+   "desc": "Caloriferul electric cu ulei RTS SH-37B este solutia ideala pentru o incalzire confortabila si eficienta a incaperilor. \n Caracteristici principale: 3 trepte de încălzire Permite reglarea ușoară a nivelului de încălzire, în funcție de confortul dorit. Siguranță în utilizare Prevăzut cu protecție la supraîncălzire și sistem anti-rasturnare, care oprește automat funcționarea dacă aparatul este răsturnat. Încălzire confortabilă Oferă o căldură blândă și plăcută, reducând uscarea aerului și contribuind la menținerea unui nivel optim de umiditate în încăpere. Fără ventilator Nu ridică praful, polenul sau părul de animale, fiind potrivit pentru persoanele alergice. Portabil și ergonomic Se mută ușor dintr-o cameră în alta datorită celor 4 roți pivotante robuste. Greutate Netă: 9.8kg Greutate Brută: 10.7kg Dimensiune produs: 53.5 x 24x 54.5 cm 220-240VAC 50-60Hz 2500W",
+   "dotari": "",
+   "source": "rac74",
+   "rac74Sector": "electrocasnice",
+   "rac74Url": "https://www.rac74.ro/electrocasnice/calorifere/rts-sh-37b-13",
+   "rac74Id": "4723",
+   "rac74Cod": "RTS SH-37B-13",
+   "rac74LastApplied": "a3f960a46e485903",
+   "rac74Missing": false
+  },
+  {
+   "id": "r744724",
+   "nume": "Calorifer electric cu ulei RTS SH-37B-9, 2000W, 9 elementi, 3 niveluri de incalzire, termostat reglabil, maner si rotite pentru o deplasare facila, indicator luminos functionare, dimensiuni 38.5 x 24 x 54.5 cm",
+   "cat": "calorifere",
+   "pret": 189.99,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/rac74-r744724-0-5410129604.png",
+   "imgs": [
+    "media/rac74-r744724-0-5410129604.png",
+    "media/rac74-r744724-1-c90e75718e.png",
+    "media/rac74-r744724-2-be2cd281e0.png"
+   ],
+   "stoc": "in_stoc",
+   "desc": "Caloriferul electric cu ulei RTS SH-37B este solutia ideala pentru o incalzire confortabila si eficienta a incaperilor. \n Caracteristici principale: 3 trepte de încălzire Permite reglarea ușoară a nivelului de încălzire, în funcție de confortul dorit. Siguranță în utilizare Prevăzut cu protecție la supraîncălzire și sistem anti-rasturnare, care oprește automat funcționarea dacă aparatul este răsturnat. Încălzire confortabilă Oferă o căldură blândă și plăcută, reducând uscarea aerului și contribuind la menținerea unui nivel optim de umiditate în încăpere. Fără ventilator Nu ridică praful, polenul sau părul de animale, fiind potrivit pentru persoanele alergice. Portabil și ergonomic Se mută ușor dintr-o cameră în alta datorită celor 4 roți pivotante robuste. Greutate Neta: 7.1kg Greutate Bruta: 8.0kg Dimensiune produs: 38.5 x 24 x 54.5 cm 220-240VAC 50-60Hz 2000W",
+   "dotari": "",
+   "source": "rac74",
+   "rac74Sector": "electrocasnice",
+   "rac74Url": "https://www.rac74.ro/electrocasnice/calorifere/rts-sh-37b-9",
+   "rac74Id": "4724",
+   "rac74Cod": "RTS SH-37B-9",
+   "rac74LastApplied": "7f2f319e77215157",
+   "rac74Missing": false
   }
  ],
  "posts": [
