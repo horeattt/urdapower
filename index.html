@@ -911,8 +911,7 @@ function migrate(d){
   d.products.forEach(p=>{if(p.cat==="electro")p.cat=guessElectro(p.nume)});
   d.cats=d.cats.filter(c=>c.id!=="electro");
   d.cats.forEach(c=>{if(!c.hub)c.hub=HUBS[c.id]||(c.ico==="electro"?"electro":"vehicule")});
-  const ids=new Set(d.products.map(p=>p.id));
-  DEFAULTS.products.filter(p=>String(p.id).startsWith("e")&&!ids.has(p.id)).forEach(p=>d.products.push(clone(p)));
+  /* Nu mai reintroducem produsele-demo e1…e10 când catalogul e deja real */
   (d.products||[]).forEach(p=>{
     if(!Array.isArray(p.imgs)||!p.imgs.length)p.imgs=p.img?[p.img]:[];
     p.imgs=p.imgs.filter(Boolean).slice(0,3);
@@ -952,6 +951,7 @@ function showHubAll(hub){
 function pubSnapshot(d){
   const x=clone(d);
   if(x.texts){delete x.texts.githubToken;delete x.texts.ghToken}
+  delete x._deletedIds;
   /* Slim pending payloads so content.json stays under GitHub Contents API 1MB */
   (x.products||[]).forEach(p=>{
     const pend=p&&p.rac74Pending;
@@ -960,6 +960,18 @@ function pubSnapshot(d){
     }
   });
   return x;
+}
+function noteDeletedId(id){
+  if(!id)return;
+  if(!Array.isArray(S._deletedIds))S._deletedIds=[];
+  if(!S._deletedIds.includes(id))S._deletedIds.push(id);
+}
+function applyDeletedIds(site, draft){
+  const deleted=new Set([].concat((draft&&draft._deletedIds)||[], (site&&site._deletedIds)||[]).filter(Boolean));
+  if(!deleted.size||!site||!Array.isArray(site.products))return site;
+  site.products=site.products.filter(p=>!p||!deleted.has(p.id));
+  site._deletedIds=[...deleted];
+  return site;
 }
 function utf8ByteLength(str){
   try{return new TextEncoder().encode(String(str||"")).length}
@@ -1138,6 +1150,7 @@ async function publishToGitHub(contentStr){
   let payload;
   try{payload=await materializeImages(parsed, token)}
   catch(e){return {ok:false,err:(e&&e.message)||"Nu am putut încărca pozele pe GitHub."}}
+  payload=applyDeletedIds(payload, parsed);
   const leftovers=[];
   const note=(v,where)=>{if(typeof v==="string"&&v.indexOf("data:image")===0)leftovers.push(where)};
   (payload.products||[]).forEach((p,i)=>{note(p.img,"produs "+(p.nume||i));(p.imgs||[]).forEach((im,j)=>note(im,"produs "+(p.nume||i)+" #"+j))});
@@ -1225,8 +1238,10 @@ async function autoPublish(){
     if(!S.texts)S.texts={};
     S.texts._ping=Date.now().toString(36);
     S._mediaVer=S.texts._ping;
+    S._deletedIds=[]; /* publicat — ștergerile sunt pe server */
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     LAST_REMOTE=normalizeSite(clone(S));
+    delete LAST_REMOTE._deletedIds;
     toast((pendingSaveMsg||"Salvat")+" pe GitHub — verific pozele pe site…");
     const warm=await waitMediaLive(res.mediaPaths||[]);
     if(warm.ok)toast((pendingSaveMsg||"Salvat")+" pe site — pozele sunt online");
@@ -1854,9 +1869,11 @@ function mergeDraftOntoRemote(remote, draft){
   if(Array.isArray(draft.blog))base.blog=draft.blog;
   /* rate e ARRAY — Object.assign pe array îl strica și tab-ul Rate din Admin crapă */
   if(Array.isArray(draft.rate)&&draft.rate.length)base.rate=draft.rate.map(o=>Object.assign({},o));
-  const draftById={};(draft.products||[]).forEach(p=>{if(p&&p.id)draftById[p.id]=p});
+  const deleted=new Set([].concat(draft._deletedIds||[], remote._deletedIds||[]).filter(Boolean));
+  const draftById={};(draft.products||[]).forEach(p=>{if(p&&p.id&&!deleted.has(p.id))draftById[p.id]=p});
   const remoteById={};(base.products||[]).forEach(p=>{remoteById[p.id]=p});
   (base.products||[]).forEach((rp,idx)=>{
+    if(deleted.has(rp.id))return;
     const dp=draftById[rp.id];
     if(!dp)return;
     const merged=Object.assign({}, rp, dp);
@@ -1871,8 +1888,13 @@ function mergeDraftOntoRemote(remote, draft){
     base.products[idx]=merged;
   });
   (draft.products||[]).forEach(dp=>{
-    if(dp&&dp.id&&!remoteById[dp.id])base.products.push(dp);
+    if(dp&&dp.id&&!remoteById[dp.id]&&!deleted.has(dp.id))base.products.push(dp);
   });
+  /* Ștergerile din Admin trebuie să rămână șterse (altfel revin la deschiderea panoului) */
+  if(deleted.size){
+    base.products=(base.products||[]).filter(p=>p&&!deleted.has(p.id));
+    base._deletedIds=[...deleted];
+  }
   const catIds=new Set((base.cats||[]).map(c=>c.id));
   (draft.cats||[]).forEach(c=>{if(c&&c.id&&!catIds.has(c.id)){base.cats.push(c);catIds.add(c.id)}});
   return normalizeSite(base);
@@ -2311,7 +2333,16 @@ document.addEventListener("click",e=>{
   else if(a==="btoggle"){const p=(S.blog||[]).find(x=>x.id===id);if(p){p.activ=p.activ===false;save(false);renderAdmin()}}
   else if(a==="mread"){const box=inbox();const m=box.find(x=>x.id===id);if(m)m.read=true;saveInbox(box);renderAdmin()}
   else if(a==="mdel"){saveInbox(inbox().filter(m=>m.id!==id));toast("Mesaj șters");renderAdmin()}
-  else if(a==="del"){if(el.dataset.sure){S[el.dataset.k]=S[el.dataset.k].filter(x=>x.id!==id);save("Șters");renderAdmin()}else{el.dataset.sure=1;el.textContent="Sigur ștergi?";setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent="Șterge"}},3000)}}
+  else if(a==="del"){
+    const key=el.dataset.k;
+    const label=key==="products"?"produsul":(key==="posts"?"postarea":"elementul");
+    if(!confirm("Ștergi definitiv "+label+"? Acțiunea se publică pe site."))return;
+    if(key==="products")noteDeletedId(id);
+    S[key]=(S[key]||[]).filter(x=>x.id!==id);
+    save("Șters");
+    renderAdmin();
+    renderSite();
+  }
   else if(a==="imgclear"){pendingImg="";$("#pv").textContent="fără poză"}
   else if(a==="imgdel"){const list=currentImgs();list.splice(+el.dataset.i,1);pendingImgs=list;renderImgsPick()}
   else if(a==="imgleft"){const i=+el.dataset.i;const list=currentImgs();if(i>0){[list[i-1],list[i]]=[list[i],list[i-1]];pendingImgs=list;renderImgsPick()}}
