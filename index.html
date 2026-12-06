@@ -432,7 +432,7 @@ footer a:hover{color:var(--accent)}
   <div class="wrap">
     <div class="brand">
       <a class="logo" href="#sus" aria-label="URDA Power Center"><b>URDA</b><span><i>POWER</i> CENTER</span></a>
-      <a class="logo-hint" href="#produse" data-act="hub" data-id="vehicule">Mobilitate și electrocasnice</a>
+      <a class="logo-hint" href="#produse" data-act="allprod">Mobilitate și electrocasnice</a>
     </div>
     <button class="burger" data-act="menu" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="main" id="nav">
@@ -2226,6 +2226,7 @@ document.addEventListener("click",e=>{
   if(a==="menu")setMenu(!$("#nav").classList.contains("on"));
   else if(a==="hub"){e.preventDefault();track("click",{name:(HUB_META[id]||{}).titlu||id});openHub(id)}
   else if(a==="huball"){track("click",{name:"Toate "+((HUB_META[id]||{}).titlu||id)});showHubAll(id)}
+  else if(a==="allprod"){e.preventDefault();HUB=null;F={q:"",cat:"toate",permis:false,promo:false,max:null,sort:"rec"};PAGE=1;const fq=$("#fq"),fp=$("#fpermis"),fpr=$("#fpromo"),fs=$("#fsort");if(fq)fq.value="";if(fp)fp.checked=false;if(fpr)fpr.checked=false;if(fs)fs.value="rec";const hp=$("#hubPanel");if(hp){hp.classList.remove("on");hp.hidden=true;hp.innerHTML=""}document.querySelectorAll("#hubs [data-act=hub]").forEach(b=>b.setAttribute("aria-pressed","false"));renderCats();renderGrid();scrollToProductGrid()}
   else if(a==="cat"){const cn=id==="toate"?"Toate":catName(id);track("click",{name:cn});const h=hubForCat(id);if(h)HUB=h;F.cat=id;PAGE=1;const panel=$("#hubPanel");if(panel){panel.classList.remove("on");panel.hidden=true;panel.innerHTML=""}renderCats();renderGrid();if(!el.classList.contains("chip"))scrollToProductGrid()}
   else if(a==="page"){PAGE=+id||1;renderGrid();$("#produse").scrollIntoView()}
   else if(a==="togglef"){const box=$("#filtersBox");const btn=$("#filtToggle");if(!box||!btn)return;const on=!box.classList.contains("open");box.classList.toggle("open",on);btn.setAttribute("aria-expanded",on?"true":"false")}
