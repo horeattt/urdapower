@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "mxbipw8o"
+  "_ping": "mxbj6ll7"
  },
  "cats": [
   {
@@ -126,26 +126,6 @@
   }
  ],
  "products": [
-  {
-   "id": "pmwstzmltkex",
-   "nume": "ATV electric",
-   "cat": "trotinete",
-   "pret": null,
-   "pretVechi": null,
-   "putere": null,
-   "autonomie": null,
-   "viteza": 25,
-   "desc": "",
-   "dotari": "",
-   "faraPermis": true,
-   "activ": true,
-   "exemplu": false,
-   "imgs": [
-    "media/pmwstzmltkex-0-56213cf6d3.jpg"
-   ],
-   "img": "media/pmwstzmltkex-0-56213cf6d3.jpg",
-   "stoc": "in_stoc"
-  },
   {
    "id": "p1",
    "nume": "RDB Inspire",
@@ -570,5 +550,5 @@
    "nota": ""
   }
  ],
- "_mediaVer": "mxbipw8o"
+ "_mediaVer": "mxbj6ll7"
 }
