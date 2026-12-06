@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "startedAt": "2026-12-06T06:56:09Z",
+ "dryRun": false,
+ "conflicts": [],
+ "unavailable": [],
+ "duplicates": [],
+ "verifyIssues": [],
+ "notifications": [],
+ "sectors": {
+  "electrocasnice": {
+   "url": "https://www.rac74.ro/electrocasnice",
+   "remoteCount": 198,
+   "created": 194,
+   "updated": 1,
+   "conflicts": 0,
+   "skipped": 3,
+   "missing": 0
+  }
+ },
+ "resolvedConflicts": [],
+ "resolvedMissing": [],
+ "finishedAt": "2026-12-06T07:14:04Z",
+ "productCount": 261,
+ "queueAction": "sync_sector"
+}

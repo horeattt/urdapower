@@ -1,0 +1,84 @@
+name: RAC74 sync
+
+on:
+  schedule:
+    # Check near Bucharest midnight (EET 00:00=22:00 UTC, EEST 00:00=21:00 UTC)
+    - cron: "5 21,22 * * *"
+  push:
+    paths:
+      - "sync/queue.json"
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Optional rac74 sector URL"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare queue from manual dispatch
+        if: github.event_name == 'workflow_dispatch' && inputs.url != ''
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, time
+          from pathlib import Path
+          url = """${{ inputs.url }}""".strip()
+          key = url.rstrip("/").split("/")[-1] or "sector"
+          q = {
+            "action": "sync_sector",
+            "url": url,
+            "sectorKey": key,
+            "requestId": hashlib.sha1(f"{url}{time.time()}".encode()).hexdigest()[:12],
+            "requestedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "requestedBy": "workflow_dispatch",
+          }
+          Path("sync/queue.json").write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+          print(q)
+          PY
+
+      - name: Run RAC74 sync
+        env:
+          RAC74_IGNORE_HOUR: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 sync/rac74_sync.py --cron
+          else
+            # push queue or dispatch: honor queue.json (empty action => sync electrocasnice if dispatch without url)
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path("sync/queue.json").read_text(encoding="utf-8"))
+          if not (q.get("action") or "").strip():
+              q.update({
+                "action":"sync_sector",
+                "url":"https://www.rac74.ro/electrocasnice",
+                "sectorKey":"electrocasnice",
+              })
+              Path("sync/queue.json").write_text(json.dumps(q,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
+          PY
+            python3 sync/rac74_sync.py
+
+      - name: Commit sync results
+        run: |
+          git config user.name "urda-rac74-sync"
+          git config user.email "sync@urdapower.ro"
+          git add content.json media sync || true
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Sync RAC74 catalog into URDA Power"
+            git push
+          fi

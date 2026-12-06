@@ -772,7 +772,7 @@ const GH_TOKEN_KEY="urda_gh_token";
 const BUILTIN_PUBLISH_TOKEN="";
 /* AES-GCM bundle; se deblochează automat la login admin pe orice dispozitiv */
 const PUB_BUNDLE="AxOmt5PwlQXqZSImulPmJ4tuHBpHpYX27ON4PKirAA42obPoID18BoIOUhCA/2v0YcHw3JsM2ixtFdi4EnKrrihaJhi4hr1nToW/V3hKLilLJh1M";
-const STOC_MAP={in_stoc:["IN STOC","ok"],la_furnizor:["IN STOC LA FURNIZOR","furn"],lipsa:["LIPSA STOC","lipsa"]};
+const STOC_MAP={in_stoc:["IN STOC","ok"],la_furnizor:["IN STOC LA FURNIZOR","furn"],lipsa:["LIPSA STOC","lipsa"],indisponibil:["INDISPONIBIL MOMENTAN","lipsa"]};
 const QUICK_ICONS=[
   '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
   '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
@@ -1647,8 +1647,9 @@ function closeModal(){$("#modal").classList.remove("on");if(!$("#admin").classLi
 
 /* ============ ADMIN ============ */
 let ADMIN=false;try{ADMIN=sessionStorage.getItem("urda_admin")==="1"}catch(e){}let searchT;
+let SYNC_REPORT=null, SYNC_SECTORS=[], syncBusy=false;
 let TAB="produse";let pendingImg;
-const TABS=[["produse","Produse"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
+const TABS=[["produse","Produse"],["rac74","Import RAC74"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
 
 function loginDlg(){
   if(ADMIN){openAdmin();return}
@@ -1658,7 +1659,7 @@ function loginDlg(){
   <div class="err" id="lerr"></div><button class="btn" style="width:100%">Intră în cont</button></form>`,true);
   setTimeout(()=>$("#lu")&&$("#lu").focus(),50);
 }
-function setAdmin(v){ADMIN=v;try{v?sessionStorage.setItem("urda_admin","1"):sessionStorage.removeItem("urda_admin")}catch(e){}$("#adminPill").classList.toggle("on",v);$("#adminLink").lastChild.textContent=v?" Panou administrare":" Administrare";updatePubBanner()}
+function setAdmin(v){ADMIN=v;try{v?sessionStorage.setItem("urda_admin","1"):sessionStorage.removeItem("urda_admin")}catch(e){}$("#adminPill").classList.toggle("on",v);$("#adminLink").lastChild.textContent=v?" Panou administrare":" Administrare";updatePubBanner();if(v)loadSyncMeta();else renderSyncBanner()}
 function openAdmin(){
   if(!hasPublishToken()){
     setAdmin(false);
@@ -1687,8 +1688,62 @@ async function closeAdmin(){
   updatePubBanner();renderSite();
 }
 
+async function loadSyncMeta(){
+  try{
+    const [r,s]=await Promise.all([
+      fetch("sync/report.json?v="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null),
+      fetch("sync/sectors.json?v="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null)
+    ]);
+    if(r)SYNC_REPORT=r;
+    if(Array.isArray(s))SYNC_SECTORS=s;
+  }catch(e){}
+  renderSyncBanner();
+}
+function renderSyncBanner(){
+  let b=$("#syncban");
+  if(!b){
+    b=document.createElement("div");
+    b.id="syncban";b.className="pubban";b.setAttribute("role","status");
+    const pub=$("#pubban");
+    if(pub&&pub.parentNode)pub.parentNode.insertBefore(b,pub.nextSibling);
+    else document.body.insertBefore(b,document.body.firstChild);
+  }
+  if(!ADMIN){b.classList.remove("on");b.innerHTML="";return}
+  const notes=(SYNC_REPORT&&SYNC_REPORT.notifications)||[];
+  const conflicts=(SYNC_REPORT&&SYNC_REPORT.conflicts)||[];
+  const miss=(SYNC_REPORT&&SYNC_REPORT.unavailable)||[];
+  const dups=(SYNC_REPORT&&SYNC_REPORT.duplicates)||[];
+  if(!notes.length&&!conflicts.length&&!miss.length&&!dups.length){b.classList.remove("on");b.innerHTML="";return}
+  b.classList.add("on");
+  const n=conflicts.length+miss.length+dups.length;
+  b.innerHTML=`Import RAC74: ${n?`<b>${n} atenționări</b> — `:""}${conflicts.length?conflicts.length+" conflicte · ":""}${miss.length?miss.length+" indisponibile · ":""}${dups.length?dups.length+" posibile duplicate":""} <button type="button" class="btn sm" data-act="tab" data-id="rac74" style="margin-left:8px">Deschide Import RAC74</button>`;
+}
+async function enqueueRac74(payload){
+  if(syncBusy){toast("Sync deja în curs…");return}
+  const token=getGhToken();
+  if(!token){toast("Publicarea nu e activă pe acest dispozitiv — intră în admin ca de obicei.");return}
+  syncBusy=true;
+  try{
+    const body=Object.assign({
+      requestId:Date.now().toString(36),
+      requestedAt:new Date().toISOString(),
+      requestedBy:"admin"
+    },payload||{});
+    const json=JSON.stringify(body,null,1);
+    const b64=btoa(unescape(encodeURIComponent(json)));
+    const put=await putGithubFile("sync/queue.json", b64, "Cerere sync RAC74 din admin URDA", token);
+    if(!put.ok){toast(put.err||"Nu am putut trimite cererea de sync");return}
+    toast("Cerere trimisă — sync-ul rulează pe GitHub (1–10 min). Reîncarcă tab-ul Import RAC74 după.");
+    setTimeout(()=>loadSyncMeta(),8000);
+  }catch(e){toast("Eroare la cererea de sync")}
+  finally{syncBusy=false}
+}
+function rac74Decision(productId,choice){
+  enqueueRac74({action:"apply_decisions",decisions:[{productId,choice}],then:""});
+}
 function renderAdmin(){
-  const unread=inbox().filter(m=>!m.read).length;$("#atabs").innerHTML=TABS.map(t=>`<button role="tab" data-act="tab" data-id="${t[0]}" aria-selected="${TAB===t[0]}">${t[1]}${t[0]==="mesaje"&&unread?" ("+unread+")":""}</button>`).join("");
+  renderSyncBanner();
+  const unread=inbox().filter(m=>!m.read).length;const syncN=((SYNC_REPORT&&SYNC_REPORT.conflicts)||[]).length+((SYNC_REPORT&&SYNC_REPORT.unavailable)||[]).length+((SYNC_REPORT&&SYNC_REPORT.duplicates)||[]).length;$("#atabs").innerHTML=TABS.map(t=>`<button role="tab" data-act="tab" data-id="${t[0]}" aria-selected="${TAB===t[0]}">${t[1]}${t[0]==="mesaje"&&unread?" ("+unread+")":""}${t[0]==="rac74"&&syncN?" ("+syncN+")":""}</button>`).join("");
   const B=$("#abody");
   let saveCls="ok",saveTxt="Totul e publicat pe www.urdapower.ro — inclusiv pe linkul partajat.";
   let saveExtra="";
@@ -1709,6 +1764,59 @@ function renderAdmin(){
      (S.products.map((p,i)=>`<div class="row${p.activ===false?" off":""}"><div class="th">${imgSrc(coverOf(p))?`<img src="${esc(imgSrc(coverOf(p)))}" alt="">`:"fără poză"}</div>
       <div><b>${esc(p.nume)}</b>${p.exemplu?`<span class="tag">exemplu</span>`:""}${disc(p)?`<span class="tag gr">-${disc(p)}%</span>`:""}${p.activ===false?`<span class="tag gy">ascuns</span>`:""}<small>${esc(catName(p.cat))} · ${(STOC_MAP[p.stoc]||STOC_MAP.in_stoc)[0]} · ${p.pret?lei(p.pret):"preț la cerere"}</small></div>
       <div class="ra"><button class="btn sm ghost" data-act="pup" data-i="${i}" aria-label="Mută mai sus" ${i?"":"disabled"}>↑</button><button class="btn sm ghost" data-act="pedit" data-id="${esc(p.id)}">Editează</button><button class="btn sm ghost" data-act="ptoggle" data-id="${esc(p.id)}">${p.activ===false?"Afișează":"Ascunde"}</button><button class="btn sm danger" data-act="del" data-k="products" data-id="${esc(p.id)}">Șterge</button></div></div>`).join("")||`<div class="empty">Nu ai niciun produs. Adaugă primul produs.</div>`);
+  }
+  else if(TAB==="rac74"){
+    const rep=SYNC_REPORT||{};
+    const sectors=SYNC_SECTORS.length?SYNC_SECTORS:[{key:"electrocasnice",url:"https://www.rac74.ro/electrocasnice",label:"Electrocasnice"}];
+    const conflicts=rep.conflicts||[];
+    const miss=rep.unavailable||[];
+    const dups=rep.duplicates||[];
+    const notes=rep.notifications||[];
+    const secStats=rep.sectors||{};
+    B.innerHTML=`<div class="ahead"><h3>Import RAC74</h3><button class="btn sm ghost" data-act="syncreload">Reîncarcă status</button></div>
+      <div class="panel">
+        <p style="margin-top:0;line-height:1.5">Sincronizează produse de pe <b>rac74.ro</b> în hub-ul Electrocasnice URDA (poză, descriere, cod, preț). Designul site-ului nu se schimbă. Update zilnic la 00:00 (Europa/București) + refresh manual aici.</p>
+        <p class="note">Ultima rulare: ${esc(rep.finishedAt||rep.message||"—")}${rep.dryRun?" (dry-run)":""}</p>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Sectoare</h3>
+        ${sectors.map(s=>{
+          const st=secStats[s.key]||{};
+          return `<div class="row" style="align-items:flex-start;gap:10px;margin-bottom:10px">
+            <div style="flex:1"><b>${esc(s.label||s.key)}</b><small style="display:block">${esc(s.url||"")}</small>
+            <small>${st.remoteCount!=null?`remote ${st.remoteCount} · +${st.created||0} noi · ${st.updated||0} update · ${st.conflicts||0} conflicte · ${st.missing||0} lipsă`:""}</small></div>
+            <button class="btn sm" data-act="syncrefresh" data-id="${esc(s.key)}" data-url="${esc(s.url||"")}">Refresh</button>
+          </div>`;
+        }).join("")}
+        <div class="fld" style="margin-top:12px"><label for="racUrl">Adaugă / importă alt sector (link rac74)</label>
+          <input class="inp" id="racUrl" placeholder="https://www.rac74.ro/…">
+          <div class="cta" style="margin-top:8px"><button class="btn" type="button" data-act="syncimporturl">Importă sector</button></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Conflicte (editat pe URDA + schimbat pe rac74)</h3>
+        ${conflicts.length?conflicts.map(c=>`<div class="row" style="align-items:flex-start;gap:8px;margin-bottom:10px">
+          <div style="flex:1"><b>${esc(c.nume||c.id||"")}</b><small style="display:block">${esc(c.message||"")}</small></div>
+          <button class="btn sm ghost" data-act="synckeep" data-id="${esc(c.id||"")}">Păstrează editarea</button>
+          <button class="btn sm" data-act="synctakerac" data-id="${esc(c.id||"")}">Ia din rac74</button>
+        </div>`).join(""):`<p class="mut">Niciun conflict.</p>`}
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Indisponibile momentan (lipsă pe rac74)</h3>
+        ${miss.length?miss.map(c=>`<div class="row" style="align-items:flex-start;gap:8px;margin-bottom:10px">
+          <div style="flex:1"><b>${esc(c.nume||c.id||"")}</b><small style="display:block">${esc(c.rac74Url||"")}</small></div>
+          <button class="btn sm ghost" data-act="synchide" data-id="${esc(c.id||"")}">Ascunde</button>
+          <button class="btn sm danger" data-act="syncdel" data-id="${esc(c.id||"")}">Șterge</button>
+          <button class="btn sm" data-act="synckeepvis" data-id="${esc(c.id||"")}">Lasă pe site</button>
+        </div>`).join(""):`<p class="mut">Niciun produs indisponibil.</p>`}
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Duplicate / verificări</h3>
+        ${dups.length?`<ul>${dups.map(d=>`<li>Duplicat ${esc(d.type||"")}: ${(d.ids||[]).map(esc).join(", ")}</li>`).join("")}</ul>`:`<p class="mut">Niciun duplicat detectat.</p>`}
+        ${(rep.verifyIssues||[]).length?`<ul>${(rep.verifyIssues||[]).map(v=>`<li>${esc(v.id||"")}: ${esc(v.err||"")}</li>`).join("")}</ul>`:""}
+        ${notes.length?`<details style="margin-top:8px"><summary>Toate notificările (${notes.length})</summary><ul>${notes.map(n=>`<li>${esc(n.text||"")}</li>`).join("")}</ul></details>`:""}
+      </div>`;
+    loadSyncMeta().then(()=>{ if(TAB==="rac74"){ /* keep */ }});
   }
   else if(TAB==="postari"){
     B.innerHTML=`<div class="ahead"><h3>Postări și promoții</h3><button class="btn sm" data-act="nnew">+ Adaugă postare</button></div>`+
@@ -1845,6 +1953,7 @@ function prodForm(id){
      <option value="in_stoc" ${st==="in_stoc"?"selected":""}>IN STOC</option>
      <option value="la_furnizor" ${st==="la_furnizor"?"selected":""}>IN STOC LA FURNIZOR</option>
      <option value="lipsa" ${st==="lipsa"?"selected":""}>LIPSA STOC</option>
+     <option value="indisponibil" ${st==="indisponibil"?"selected":""}>INDISPONIBIL MOMENTAN</option>
    </select></div>
    <div class="fld"><label for="pd">Descriere</label><textarea class="inp" id="pd" name="desc" rows="3">${v(p.desc)}</textarea></div>
    <div class="fld"><label for="pt">Dotări (câte una pe rând)</label><textarea class="inp" id="pt" name="dotari" rows="5">${v(p.dotari)}</textarea></div>
@@ -1943,6 +2052,14 @@ document.addEventListener("click",e=>{
   else if(a==="heroreset"){S.texts.heroImg="";const pv=$("#heroPv");if(pv)pv.innerHTML=`<img src="${esc(IMGS.hero)}" alt="">`;toast("Bannerul implicit a fost restaurat — salvează textele")}
   else if(a==="activatepub")activateAutoPublish()
   else if(a==="cleartoken"){setGhToken("");toast("Publicare automată dezactivată");renderAdmin()}
+  else if(a==="syncreload"){loadSyncMeta().then(()=>{toast("Status sync reîncărcat");if(ADMIN)renderAdmin()})}
+  else if(a==="syncrefresh"){enqueueRac74({action:"sync_sector",sectorKey:id||"electrocasnice",url:el.getAttribute("data-url")||""})}
+  else if(a==="syncimporturl"){const url=($("#racUrl")&&$("#racUrl").value||"").trim();if(!/^https?:\/\/www\.rac74\.ro\//i.test(url)){toast("Lipește un link valid www.rac74.ro/…");return}enqueueRac74({action:"sync_sector",url})}
+  else if(a==="synckeep"){rac74Decision(id,"keep_local")}
+  else if(a==="synctakerac"){rac74Decision(id,"take_rac74")}
+  else if(a==="synchide"){rac74Decision(id,"hide")}
+  else if(a==="syncdel"){if(confirm("Ștergi definitiv produsul din URDA?"))rac74Decision(id,"delete")}
+  else if(a==="synckeepvis"){rac74Decision(id,"keep_visible")}
   else if(a==="savetoken"){setGhToken(($("#ghTok")&&$("#ghTok").value||"").trim());toast("Token salvat");queuePublish();renderAdmin()}
   else if(a==="publish")publishSite()
   else if(a==="dlcontent"){downloadContentJson(pubSnapshot(S));toast("Am descărcat content.json")}
