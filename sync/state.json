@@ -2,10 +2,10 @@
  "sectors": {
   "electrocasnice": {
    "url": "https://www.rac74.ro/electrocasnice",
-   "lastSyncAt": "2026-12-06T07:14:04Z",
-   "remoteCount": 198
+   "lastSyncAt": "2026-12-06T11:16:26Z",
+   "remoteCount": 212
   }
  },
- "lastPriceCheckAt": "2026-12-06T09:47:38Z",
- "lastPriceFixCount": 31
+ "lastPriceCheckAt": "2026-12-06T11:16:44Z",
+ "lastPriceFixCount": 0
 }

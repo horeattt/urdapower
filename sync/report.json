@@ -1,456 +1,536 @@
 {
  "ok": true,
- "startedAt": "2026-12-06T09:41:55Z",
+ "startedAt": "2026-12-06T10:53:53Z",
  "dryRun": false,
- "conflicts": [],
+ "conflicts": [
+  {
+   "id": "r743893",
+   "nume": "Aspirator cu sac RTS HJW-1702, 700W, 3.5L, putere reglabila, Filtru HEPA, Sistem Ciclonic",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/aspirator-cu-sac-rts-hjw-1702-700w-3-5l-filtru-hepa-sistem-ciclonic"
+  },
+  {
+   "id": "r743727",
+   "nume": "Aspirator RTS HJW-919, 700W, sistem cu sac pentru praf",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/aspirator-rts-hjw-919-700w-sistem-cu-sac-pentru-praf"
+  },
+  {
+   "id": "r744473",
+   "nume": "Boxa portabila multifunctionala RTS CH-2629D, 20W, Bluetooth, Telecomanda, Microfon cu fir, True Wireless Stereo, Joc de lumini RGB, Radio FM, Interfata USB, AUX, Micro SD, Acumulator 3.7V, 3600mAh, 2 Difuzoare bass de 6.5 inch, 4.5 Kg, 49 x 25 x 33 cm",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/boxa-portabila-multifunctionala-rts-ch-2629d-20w-bluetooth-microfon"
+  },
+  {
+   "id": "r744472",
+   "nume": "Boxa portabila multifunctionala RTS CH-6617, 40W, Bluetooth, Telecomanda, Microfon cu fir, True Wireless Stereo, Joc de lumini RGB, Radio FM, Interfata USB, AUX, Micro SD, Acumulator 7.4V, 3600mAh, 2 Difuzoare bass de 6.5 inch, 6 Kg, 33 x 30 x 70 cm",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/boxa-portabila-multifunctionala-rts-ch-6617-40w-bluetooth-microfon"
+  },
+  {
+   "id": "r742933",
+   "nume": "Boxa portabila RTS-2807, tip troler cu roti, 60W, Bluetooth, USB, TF, Radio FM, AUX, Telecomanda, Cablu AV, Microfon cu fir",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/boxa-portabila-rts-2807-tip-troler-cu-roti-60w-bluetooth-usb-tf-radio-fm-aux-telecomanda-cablu-av-microfon-cu-fir"
+  },
+  {
+   "id": "r742024",
+   "nume": "Boxa Portabila RTS-5012",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/boxa-portabila-rts-5012.html"
+  },
+  {
+   "id": "r744582",
+   "nume": "Boxa portabila RTS-8202, 80 W, Bluetooth, USB, TF, FM, TWS, microfon wireless inclus, iluminare RGB",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/rts-8202"
+  },
+  {
+   "id": "r743691",
+   "nume": "Cuptor Electric RTS GR60ACL-G, 60L, 2500W, 230°C, Convectie - incalzire interioara uniforma, oprire automata, iluminare interioara, temporizator, termostat, semnal acustic, negru",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/cuptor-electric-rts-gr60acl-g"
+  },
+  {
+   "id": "r743684",
+   "nume": "Cuptor electric RTS TA60B4-B, 60L, 2000W, 230°C, Convectie - incalzire interioara uniforma, oprire automata, iluminare interioara, temporizator, termostat, semnal acustic, accesorii: gratar metalic, tava emailata, tava firimituri, negru",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/cuptor-electric-rts-ta60b4-b-negru"
+  },
+  {
+   "id": "r743683",
+   "nume": "Cuptor electric RTS TA60B4-W, 60L, 2000W, 230°C, Convectie - incalzire interioara uniforma, oprire automata, iluminare interioara, temporizator, termostat, semnal acustic, accesorii: gratar metalic, tava emailata, tava firimituri, alb",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/cuptor-electric-rts-ta60b4-w-alb"
+  },
+  {
+   "id": "r743674",
+   "nume": "Masina de spalat RTS WMF60148CB-W 6Kg, 1000RPM, Motor inverter, Steam, Slim, Clasa A",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/masina-de-spalat-rts-wmf60148cb-w-6kg-1000rpm-motor-inverter-steam-slim-clasa-a"
+  },
+  {
+   "id": "r742020",
+   "nume": "RTS 129 Sistem Audio Profesional cu Amplificator Bluetooth și Iluminare LED",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/rts-129-sistem-audio-profesional-cu-amplificator-bluetooth-si-iluminare-led.html"
+  },
+  {
+   "id": "r742018",
+   "nume": "RTS 8500 Sistem Audio Profesional cu Amplificator Bluetooth Incorporat",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/rts-8500-sistem-audio-profesional-cu-amplificator-bluetooth-incorporat.html"
+  },
+  {
+   "id": "r742473",
+   "nume": "Suport TV de perete fix RTS - B42, Diagonala ecran: 32\" - 80\" (80 - 203cm)",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/suport-tv-de-perete-fix-rts-b42-diagonala-ecran-32-80-80-203cm"
+  },
+  {
+   "id": "r743043",
+   "nume": "Suport TV RTS CP502, Suport, Reglare, Rotire, TV LED, 32-70\", 60kg",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/suport-tv-rts-cp502-suport-reglare-rotire-tv-led-32-70-60kg"
+  },
+  {
+   "id": "r743279",
+   "nume": "Suport universal TV de perete RTS H6 50-120, Diagonala 50\" - 120\" , Inclinare reglabila -15°/+15° grade, Instalare Usoara, Negru",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/suport-universal-tv-de-perete-rts-h6-50-120-diagonala-50-120-inclinare-reglabila-15-15-grade-instalare-usoara-negru"
+  },
+  {
+   "id": "r742721",
+   "nume": "Aeroterma Teesa TSA8025",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/aeroterma-teesa-tsa8025"
+  },
+  {
+   "id": "r744656",
+   "nume": "Aparat de ras electric DSP 60019, IPX4",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/DSP-60019"
+  },
+  {
+   "id": "r742678",
+   "nume": "APARAT DE VIDAT HEINNER HAV-130BKSS",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/aparat-de-vidat-heinner-hav-130bkss"
+  },
+  {
+   "id": "r742844",
+   "nume": "Aragaz 2 ochiuri, negru",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/aragaz-2-ochiuri-negru"
+  },
+  {
+   "id": "r742941",
+   "nume": "Blender Albatros B702A, 700 W, Functie turbo, Rosur",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/blender-albatros-b702a-700-w-functie-turbo-rosur"
+  },
+  {
+   "id": "r742017",
+   "nume": "CAMERA DE SUPRAVEGHERE RDB-23565 CU PANOU SOLAR\tRDB-23565",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/camera-de-supraveghere-rdb-23565-cu-panou-solar-rdb-23565.html"
+  },
+  {
+   "id": "r742709",
+   "nume": "Camera Supraveghere Rdb-23558 M-q14a Rotativa 360grade",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/camera-supraveghere-rdb-23558-m-q14a-rotativa-360grade"
+  },
+  {
+   "id": "r742726",
+   "nume": "Cuptor Cu Microunde Toshiba TMO20MM-22, 20 L, 700W, Alb",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/cuptor-cu-microunde-toshiba-tmo20mm-22-20-l-700w-alb"
+  },
+  {
+   "id": "r744716",
+   "nume": "Fier de calcat Tefal Virtuo FV1713E0, 2000 W, talpa ceramica, 0.20 litri, 90 g/min, abur variabil, abur vertical, sistem anti-calcar, sistem anti-picurare, mod Eco, albastru",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/Tefal-Virtuo-FV1713E0"
+  },
+  {
+   "id": "r743732",
+   "nume": "Friteuza DSP KB2190, 5L, 1400W, 80-200°C, Timer, 8 Programe",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/friteuza-dsp-kb2190-5l-1400w-80-200-c-timer-8-programe"
+  },
+  {
+   "id": "r742655",
+   "nume": "Gratar electric RDB-23662",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/gratar-electric-rdb-23662"
+  },
+  {
+   "id": "r744663",
+   "nume": "Masina de tuns DSP 91717, 7000 RPM",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/DSP-91717"
+  },
+  {
+   "id": "r743916",
+   "nume": "Mini ventilator F9, portabil, silentios, cu suport de birou detasabil, 3 trepte de viteza, design compact, reincarcare USB, ideal pentru calatorii, birou, terasa",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/mini-ventilator-f9-portabil-silentios-cu-suport-de-birou-detasabil-3-trepte-de-viteza-design-compact-reincarcare-usb-ideal-pentru-calatorii-birou-terasa"
+  },
+  {
+   "id": "r743923",
+   "nume": "Mini ventilator F9, portabil, silentios, cu suport de birou detasabil, 3 trepte de viteza, design compact, reincarcare USB, ideal pentru calatorii, birou, terasa, alb",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/mini-ventilator-f9-portabil-silentios-cu-suport-de-birou-detasabil-3-trepte-de-viteza-design-compact-reincarcare-usb-ideal-pentru-calatorii-birou-terasa-alb"
+  },
+  {
+   "id": "r743922",
+   "nume": "Mini ventilator F9, portabil, silentios, cu suport de birou detasabil, 3 trepte de viteza, design compact, reincarcare USB, ideal pentru calatorii, birou, terasa, albastru",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/mini-ventilator-f9-portabil-silentios-cu-suport-de-birou-detasabil-3-trepte-de-viteza-design-compact-reincarcare-usb-ideal-pentru-calatorii-birou-terasa-albastru"
+  },
+  {
+   "id": "r743912",
+   "nume": "Mini ventilator portabil, rotire 360°, conectare USB, 3 niveluri de reglare a vitezei, potrivit pentru acasa, birou, somn",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/mini-ventilator-portabil-rotire-360-conectare-usb-3-niveluri-de-reglare-a-vitezei-potrivit-pentru-acasa-birou-somn"
+  },
+  {
+   "id": "r742930",
+   "nume": "Mixer vertical Philips ProMix HR2543/90, 700 W, 2 trepte de viteza, tehnologie de amestecare ProMix, functie Turbo, tocator, vas gradat 0.5 litri, tel, negru-argintiu",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/mixer-vertical-philips-promix-hr2543-90-700-w-2-trepte-de-viteza-tehnologie-de-amestecare-promix-functie-turbo-tocator-vas-gradat-0-5-litri-tel-negru-argintiu"
+  },
+  {
+   "id": "r742539",
+   "nume": "Prelungitor 3M cu 3 prize, 2 USB, 1 USB-C",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/prelungitor-3m-cu-3-prize-2-usb-1-usb-c"
+  },
+  {
+   "id": "r743334",
+   "nume": "Radio portabil RDB 607B, FM/AM/SW",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/radio-portabil-rdb-607b-fm-am-sw"
+  },
+  {
+   "id": "r742466",
+   "nume": "ROLA PRELUNGITOR ELECTRIC 15M",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/rola-prelungitor-electric-15m"
+  },
+  {
+   "id": "r743915",
+   "nume": "Ventilator Cu Picior 40cm, 45W, DCG VE1625",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/ventilator-cu-picior-40cm-45w-dcg-ve1625"
+  },
+  {
+   "id": "r743914",
+   "nume": "Ventilator Picior Functie Pulverizare Apa TEESA TSA8067",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/ventilator-picior-functie-pulverizare-apa-teesa-tsa8067"
+  },
+  {
+   "id": "r742441",
+   "nume": "Aragaz plita cu 2 ochiuri, panou sticla, alimentare butelie GPL, 70 x 39 x 9 cm, 6.6 Kg",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/aragaz-plita-cu-2-ochiuri-panou-sticla-alimentare-butelie-gpl-70-x-39-x-9-cm-6-6-kg"
+  },
+  {
+   "id": "r742785",
+   "nume": "Microfon wireless profesional, negru, USB-C, RAC-WG-2.4I",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/microfon-wireless-profesional-negru-usb-c-rac-wg-2-4i"
+  },
+  {
+   "id": "r742780",
+   "nume": "Radio portabil cu incarcaracare solara RAC-RX-BT3500, FM/AM/SW, USB, TF MP3, Bluetooth, Lanterna",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/radio-portabil-cu-incarcaracare-solara-rac-rx-bt3500-fm-am-sw-usb-tf-mp3-bluetooth-lanterna"
+  },
+  {
+   "id": "r742781",
+   "nume": "Radio portabil cu incarcaracare solara RAC-RX-BT3500, FM/AM/SW, USB, TF MP3, Bluetooth, Lanterna, Negru",
+   "message": "Schimbat pe rac74, dar ai editat pe URDA. Păstrezi editarea sau iei versiunea rac74?",
+   "rac74Url": "https://www.rac74.ro/radio-portabil-cu-incarcaracare-solara-rac-rx-bt3500-fm-am-sw-usb-tf-mp3-bluetooth-lanterna-negru"
+  }
+ ],
  "unavailable": [],
  "duplicates": [],
  "verifyIssues": [],
  "notifications": [
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Boxă portabilă RTS-8015 cu tabletă integrată (1.49 → 1499.99 lei)",
-   "productId": "r742404"
+   "kind": "conflict",
+   "text": "Conflict: Aspirator cu sac RTS HJW-1702, 700W, 3.5L, putere reglabila, Filtru HEPA, Sistem Ciclonic — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743893"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Boxa RTS-8215 Smart cu Tabletă & Microfon Wireless (1.69 → 1699.0 lei)",
-   "productId": "r742403"
+   "kind": "conflict",
+   "text": "Conflict: Aspirator RTS HJW-919, 700W, sistem cu sac pentru praf — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743727"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Boxa Smart RTS 8012 cu Tableta 15.4\", Android, WiFi, Bluetooth, HDMI, Lumini RGB, Microfon Wireless, Karaoke, USB, Card SD, Radio FM, Compatibila Google si YouTube (1.49 → 1499.0 lei)",
-   "productId": "r744570"
+   "kind": "conflict",
+   "text": "Conflict: Boxa portabila multifunctionala RTS CH-2629D, 20W, Bluetooth, Telecomanda, Microfon cu fir, True Wireless Stereo, Joc de lumini RGB, Radio FM, Interfata USB, AUX, Micro SD, Acumulator 3.7V, 3600mAh, 2 Difuzoare bass de 6.5 inch, 4.5 Kg, 49 x 25 x 33 cm — schimbat pe rac74, editat pe URDA.",
+   "productId": "r744473"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS BCD258S, 250L (186L+64L), Clasa E, Rafturi din sticla, Usi reversibile, H 181.8 cm, Argintiu (1.08 → 1089.99 lei)",
-   "productId": "r743676"
+   "kind": "conflict",
+   "text": "Conflict: Boxa portabila multifunctionala RTS CH-6617, 40W, Bluetooth, Telecomanda, Microfon cu fir, True Wireless Stereo, Joc de lumini RGB, Radio FM, Interfata USB, AUX, Micro SD, Acumulator 7.4V, 3600mAh, 2 Difuzoare bass de 6.5 inch, 6 Kg, 33 x 30 x 70 cm — schimbat pe rac74, editat pe URDA.",
+   "productId": "r744472"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD341CBY1E-W, 262L (191L+71L), Clasa E, Total No Frost, Multi Air Flow, Functie Super Cool si Super Freeze, H 178.9 cm, Alb (1.29 → 1299.0 lei)",
-   "productId": "r743931"
+   "kind": "conflict",
+   "text": "Conflict: Boxa portabila RTS-2807, tip troler cu roti, 60W, Bluetooth, USB, TF, Radio FM, AUX, Telecomanda, Cablu AV, Microfon cu fir — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742933"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD355CB1E-W, 290L (201L+89L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Functie Super Cool si Super Freeze, H 185 cm, Alb (1.54 → 1549.0 lei)",
-   "productId": "r744011"
+   "kind": "conflict",
+   "text": "Conflict: Boxa Portabila RTS-5012 — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742024"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD355CBE-I, 290L (201L+89L), Clasa E, Total No Frost, Smart Control, Functie Super Cool, Super Freeze, Smart si Holiday, H 185 cm, Culoare Inox (1.69 → 1699.0 lei)",
-   "productId": "r743930"
+   "kind": "conflict",
+   "text": "Conflict: Boxa portabila RTS-8202, 80 W, Bluetooth, USB, TF, FM, TWS, microfon wireless inclus, iluminare RGB — schimbat pe rac74, editat pe URDA.",
+   "productId": "r744582"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD358DBE-S, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Argintiu (1.24 → 1249.0 lei)",
-   "productId": "r744017"
+   "kind": "conflict",
+   "text": "Conflict: Cuptor Electric RTS GR60ACL-G, 60L, 2500W, 230°C, Convectie - incalzire interioara uniforma, oprire automata, iluminare interioara, temporizator, termostat, semnal acustic, negru — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743691"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD358DBE-W, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Alb (1.19 → 1199.99 lei)",
-   "productId": "r744016"
+   "kind": "conflict",
+   "text": "Conflict: Cuptor electric RTS TA60B4-B, 60L, 2000W, 230°C, Convectie - incalzire interioara uniforma, oprire automata, iluminare interioara, temporizator, termostat, semnal acustic, accesorii: gratar metalic, tava emailata, tava firimituri, negru — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743684"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD358DBED-S, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Argintiu (1.29 → 1299.0 lei)",
-   "productId": "r743932"
+   "kind": "conflict",
+   "text": "Conflict: Cuptor electric RTS TA60B4-W, 60L, 2000W, 230°C, Convectie - incalzire interioara uniforma, oprire automata, iluminare interioara, temporizator, termostat, semnal acustic, accesorii: gratar metalic, tava emailata, tava firimituri, alb — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743683"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD358DBED-W, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Alb (1.24 → 1249.0 lei)",
-   "productId": "r744015"
+   "kind": "conflict",
+   "text": "Conflict: Masina de spalat RTS WMF60148CB-W 6Kg, 1000RPM, Motor inverter, Steam, Slim, Clasa A — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743674"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD405DBED-S, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Argintiu (1.49 → 1499.99 lei)",
-   "productId": "r744018"
+   "kind": "conflict",
+   "text": "Conflict: RTS 129 Sistem Audio Profesional cu Amplificator Bluetooth și Iluminare LED — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742020"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD405DBED-W, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Alb (1.44 → 1449.0 lei)",
-   "productId": "r744019"
+   "kind": "conflict",
+   "text": "Conflict: RTS 8500 Sistem Audio Profesional cu Amplificator Bluetooth Incorporat — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742018"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD412CBE-I, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Culoare Inox (1.69 → 1699.99 lei)",
-   "productId": "r744020"
+   "kind": "conflict",
+   "text": "Conflict: Suport TV de perete fix RTS - B42, Diagonala ecran: 32\" - 80\" (80 - 203cm) — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742473"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD412CBE-S, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Argintiu (1.69 → 1699.0 lei)",
-   "productId": "r743933"
+   "kind": "conflict",
+   "text": "Conflict: Suport TV RTS CP502, Suport, Reglare, Rotire, TV LED, 32-70\", 60kg — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743043"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica RTS RAC-FSRD412CBE-W, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Alb (1.64 → 1649.0 lei)",
-   "productId": "r744021"
+   "kind": "conflict",
+   "text": "Conflict: Suport universal TV de perete RTS H6 50-120, Diagonala 50\" - 120\" , Inclinare reglabila -15°/+15° grade, Instalare Usoara, Negru — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743279"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX, 493L (320L + 173L), Clasa E, Total No Frost, Zona MOIST, Display Digital, Smart Control, Compresor Cu Invertor, H 192 cm, Culoare Inox (2.99 → 2999.99 lei)",
-   "productId": "r744214"
+   "kind": "conflict",
+   "text": "Conflict: Aeroterma Teesa TSA8025 — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742721"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Frigider cu doua usi RTS RAC-FSRD420WTAPE-S, 329L (252L+77L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Compresor Cu Invertor, H 166.4 cm, Argintiu (1.59 → 1599.99 lei)",
-   "productId": "r744012"
+   "kind": "conflict",
+   "text": "Conflict: Aparat de ras electric DSP 60019, IPX4 — schimbat pe rac74, editat pe URDA.",
+   "productId": "r744656"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Frigider cu doua usi RTS RAC-SRD645WTP-INOX, 497L (382L+115L), Clasa E, Total No Frost, Multi Flow, Fresh Zone, Display Digital, Smart Control, Compresor Cu Invertor, H 175 cm, Culoare Inox (1.89 → 1899.0 lei)",
-   "productId": "r744210"
+   "kind": "conflict",
+   "text": "Conflict: APARAT DE VIDAT HEINNER HAV-130BKSS — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742678"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Frigider Side By Side RTS RAC-FSBS501WP-S, 473 L, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 178.5cm, Argintiu (2.29 → 2299.0 lei)",
-   "productId": "r743921"
+   "kind": "conflict",
+   "text": "Conflict: Aragaz 2 ochiuri, negru — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742844"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Masina de spalat RTS RAC-WMF10470RB-W 10KG, 1400 RPM, Motor Inverter, Steam, Clasa A, Alb (1.39 → 1399.99 lei)",
-   "productId": "r744009"
+   "kind": "conflict",
+   "text": "Conflict: Blender Albatros B702A, 700 W, Functie turbo, Rosur — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742941"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Masina de spalat RTS RAC-WMF80270EB-D 8KG, 1200 RPM, Motor Inverter, Steam, Clasa A, Alb (1.19 → 1199.0 lei)",
-   "productId": "r744212"
+   "kind": "conflict",
+   "text": "Conflict: CAMERA DE SUPRAVEGHERE RDB-23565 CU PANOU SOLAR\tRDB-23565 — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742017"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Masina de spalat RTS RAC-WMF80270EB-S 8KG, 1200 RPM, Motor Inverter, Steam, Clasa A (1.29 → 1299.0 lei)",
-   "productId": "r744215"
+   "kind": "conflict",
+   "text": "Conflict: Camera Supraveghere Rdb-23558 M-q14a Rotativa 360grade — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742709"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Masina de spalat RTS WMF70270AB-D 7Kg, 1200RPM, Motor Inverter, Steam, Clasa A (1.09 → 1099.0 lei)",
-   "productId": "r743889"
+   "kind": "conflict",
+   "text": "Conflict: Cuptor Cu Microunde Toshiba TMO20MM-22, 20 L, 700W, Alb — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742726"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Masina de spalat RTS WMF70270AB-S 7Kg, 1200RPM, Motor Inverter, Steam, Slim, Clasa A (1.19 → 1199.99 lei)",
-   "productId": "r744010"
+   "kind": "conflict",
+   "text": "Conflict: Fier de calcat Tefal Virtuo FV1713E0, 2000 W, talpa ceramica, 0.20 litri, 90 g/min, abur variabil, abur vertical, sistem anti-calcar, sistem anti-picurare, mod Eco, albastru — schimbat pe rac74, editat pe URDA.",
+   "productId": "r744716"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Masina de spalat RTS WMF90470NB-W 9Kg, 1400RPM, Motor Inverter, Clasa A (1.29 → 1299.99 lei)",
-   "productId": "r743675"
+   "kind": "conflict",
+   "text": "Conflict: Friteuza DSP KB2190, 5L, 1400W, 80-200°C, Timer, 8 Programe — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743732"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Masina de spalat rufe RTS RAC-WMF10456RD-W, 10 kg, Clasa A, 1400 RPM, Inverter Direct Drive, Steam, Alb (1.59 → 1599.99 lei)",
-   "productId": "r744008"
+   "kind": "conflict",
+   "text": "Conflict: Gratar electric RDB-23662 — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742655"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: RTS 2213 Sistem Audio Profesional Activa și Pasiva cu Amplificator Bluetooth Incorporat (1.19 → 1198.99 lei)",
-   "productId": "r742019"
+   "kind": "conflict",
+   "text": "Conflict: Masina de tuns DSP 91717, 7000 RPM — schimbat pe rac74, editat pe URDA.",
+   "productId": "r744663"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Sistem audio RTS 212-1, 2 subwoofere 12inch, Bluetooth, LED display, set complet (1.19 → 1199.99 lei)",
-   "productId": "r742646"
+   "kind": "conflict",
+   "text": "Conflict: Mini ventilator F9, portabil, silentios, cu suport de birou detasabil, 3 trepte de viteza, design compact, reincarcare USB, ideal pentru calatorii, birou, terasa — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743916"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: Uscator de rufe RTS RAC-DHB8070BKE, Pompa de caldura, 8 kg, Clasa E, Alb (1.54 → 1549.0 lei)",
-   "productId": "r744013"
+   "kind": "conflict",
+   "text": "Conflict: Mini ventilator F9, portabil, silentios, cu suport de birou detasabil, 3 trepte de viteza, design compact, reincarcare USB, ideal pentru calatorii, birou, terasa, alb — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743923"
   },
   {
    "level": "warn",
-   "kind": "price_fix",
-   "text": "Preț corectat vs RAC74: APARAT DE AER CONDITIONAT MULTI SPLIT HEINNER HACMS-HS249912WH++ (4.74 → 4749.0 lei)",
-   "productId": "r743927"
+   "kind": "conflict",
+   "text": "Conflict: Mini ventilator F9, portabil, silentios, cu suport de birou detasabil, 3 trepte de viteza, design compact, reincarcare USB, ideal pentru calatorii, birou, terasa, albastru — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743922"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Mini ventilator portabil, rotire 360°, conectare USB, 3 niveluri de reglare a vitezei, potrivit pentru acasa, birou, somn — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743912"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Mixer vertical Philips ProMix HR2543/90, 700 W, 2 trepte de viteza, tehnologie de amestecare ProMix, functie Turbo, tocator, vas gradat 0.5 litri, tel, negru-argintiu — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742930"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Prelungitor 3M cu 3 prize, 2 USB, 1 USB-C — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742539"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Radio portabil RDB 607B, FM/AM/SW — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743334"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: ROLA PRELUNGITOR ELECTRIC 15M — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742466"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Ventilator Cu Picior 40cm, 45W, DCG VE1625 — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743915"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Ventilator Picior Functie Pulverizare Apa TEESA TSA8067 — schimbat pe rac74, editat pe URDA.",
+   "productId": "r743914"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Aragaz plita cu 2 ochiuri, panou sticla, alimentare butelie GPL, 70 x 39 x 9 cm, 6.6 Kg — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742441"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Microfon wireless profesional, negru, USB-C, RAC-WG-2.4I — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742785"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Radio portabil cu incarcaracare solara RAC-RX-BT3500, FM/AM/SW, USB, TF MP3, Bluetooth, Lanterna — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742780"
+  },
+  {
+   "level": "warn",
+   "kind": "conflict",
+   "text": "Conflict: Radio portabil cu incarcaracare solara RAC-RX-BT3500, FM/AM/SW, USB, TF MP3, Bluetooth, Lanterna, Negru — schimbat pe rac74, editat pe URDA.",
+   "productId": "r742781"
   }
  ],
- "sectors": {},
+ "sectors": {
+  "electrocasnice": {
+   "url": "https://www.rac74.ro/electrocasnice",
+   "remoteCount": 212,
+   "created": 14,
+   "updated": 156,
+   "conflicts": 42,
+   "skipped": 0,
+   "missing": 0
+  }
+ },
  "resolvedConflicts": [],
  "resolvedMissing": [],
- "priceFixes": [
-  {
-   "id": "r742404",
-   "nume": "Boxă portabilă RTS-8015 cu tabletă integrată",
-   "old": 1.49,
-   "new": 1499.99,
-   "url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/boxa-portabila-rts-8015-cu-tableta-integrata",
-   "brokenParse": true
-  },
-  {
-   "id": "r742403",
-   "nume": "Boxa RTS-8215 Smart cu Tabletă & Microfon Wireless",
-   "old": 1.69,
-   "new": 1699.0,
-   "url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/boxa-rts-8215-smart-cu-tableta-si-microfon-wireless.html",
-   "brokenParse": true
-  },
-  {
-   "id": "r744570",
-   "nume": "Boxa Smart RTS 8012 cu Tableta 15.4\", Android, WiFi, Bluetooth, HDMI, Lumini RGB, Microfon Wireless, Karaoke, USB, Card SD, Radio FM, Compatibila Google si YouTube",
-   "old": 1.49,
-   "new": 1499.0,
-   "url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/rts-8012",
-   "brokenParse": true
-  },
-  {
-   "id": "r743676",
-   "nume": "Combina frigorifica RTS BCD258S, 250L (186L+64L), Clasa E, Rafturi din sticla, Usi reversibile, H 181.8 cm, Argintiu",
-   "old": 1.08,
-   "new": 1089.99,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-bcd258s-250l-186l-64l-clasa-e-rafturi-din-sticla-usi-reversibile-h-181-8-cm-argintiu",
-   "brokenParse": true
-  },
-  {
-   "id": "r743931",
-   "nume": "Combina frigorifica RTS RAC-FSRD341CBY1E-W, 262L (191L+71L), Clasa E, Total No Frost, Multi Air Flow, Functie Super Cool si Super Freeze, H 178.9 cm, Alb",
-   "old": 1.29,
-   "new": 1299.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd341cby1e-w-262l-191l-71l-clasa-e-total-no-frost-multi-air-flow-functie-super-cool-si-super-freeze-h-178-9-cm-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r744011",
-   "nume": "Combina frigorifica RTS RAC-FSRD355CB1E-W, 290L (201L+89L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Functie Super Cool si Super Freeze, H 185 cm, Alb",
-   "old": 1.54,
-   "new": 1549.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd355cb1e-w-290l-201l-89l-clasa-e-total-no-frost-rafturi-din-sticla-usi-reversibile-functie-super-cool-si-super-freeze-h-185-cm-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r743930",
-   "nume": "Combina frigorifica RTS RAC-FSRD355CBE-I, 290L (201L+89L), Clasa E, Total No Frost, Smart Control, Functie Super Cool, Super Freeze, Smart si Holiday, H 185 cm, Culoare Inox",
-   "old": 1.69,
-   "new": 1699.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd355cbe-i-290l-201l-89l-clasa-e-total-no-frost-smart-control-functie-super-cool-super-freeze-smart-si-holiday-h-185-cm-culoare-inox",
-   "brokenParse": true
-  },
-  {
-   "id": "r744017",
-   "nume": "Combina frigorifica RTS RAC-FSRD358DBE-S, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Argintiu",
-   "old": 1.24,
-   "new": 1249.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd358dbe-s-268l-197l-71l-clasa-e-rafturi-din-sticla-usi-reversibile-h-178-cm-argintiu",
-   "brokenParse": true
-  },
-  {
-   "id": "r744016",
-   "nume": "Combina frigorifica RTS RAC-FSRD358DBE-W, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Alb",
-   "old": 1.19,
-   "new": 1199.99,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd358dbe-w-268l-197l-71l-clasa-e-rafturi-din-sticla-usi-reversibile-h-178-cm-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r743932",
-   "nume": "Combina frigorifica RTS RAC-FSRD358DBED-S, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Argintiu",
-   "old": 1.29,
-   "new": 1299.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd358dbed-s-268l-197l-71l-clasa-e-dozator-apa-rafturi-din-sticla-usi-reversibile-h-178-cm-argintiu",
-   "brokenParse": true
-  },
-  {
-   "id": "r744015",
-   "nume": "Combina frigorifica RTS RAC-FSRD358DBED-W, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Alb",
-   "old": 1.24,
-   "new": 1249.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd358dbed-w-268l-197l-71l-clasa-e-dozator-apa-rafturi-din-sticla-usi-reversibile-h-178-cm-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r744018",
-   "nume": "Combina frigorifica RTS RAC-FSRD405DBED-S, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Argintiu",
-   "old": 1.49,
-   "new": 1499.99,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd405dbed-s-296l-194l-102l-clasa-e-dozator-apa-rafturi-din-sticla-usi-reversibile-h-185-cm-argintiu",
-   "brokenParse": true
-  },
-  {
-   "id": "r744019",
-   "nume": "Combina frigorifica RTS RAC-FSRD405DBED-W, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Alb",
-   "old": 1.44,
-   "new": 1449.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd405dbed-w-296l-194l-102l-clasa-e-dozator-apa-rafturi-din-sticla-usi-reversibile-h-185-cm-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r744020",
-   "nume": "Combina frigorifica RTS RAC-FSRD412CBE-I, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Culoare Inox",
-   "old": 1.69,
-   "new": 1699.99,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd412cbe-i-320l-211l-109l-clasa-e-total-no-frost-smart-control-multi-flow-functie-quick-cooling-super-freeze-smart-si-holiday-h-185-cm-culoare-inox",
-   "brokenParse": true
-  },
-  {
-   "id": "r743933",
-   "nume": "Combina frigorifica RTS RAC-FSRD412CBE-S, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Argintiu",
-   "old": 1.69,
-   "new": 1699.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd412cbe-s-320l-211l-109l-clasa-e-total-no-frost-smart-control-multi-flow-functie-quick-cooling-super-freeze-smart-si-holiday-h-185-cm-argintiu",
-   "brokenParse": true
-  },
-  {
-   "id": "r744021",
-   "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Alb",
-   "old": 1.64,
-   "new": 1649.0,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd412cbe-w-320l-211l-109l-clasa-e-total-no-frost-smart-control-multi-flow-functie-quick-cooling-super-freeze-smart-si-holiday-h-185-cm-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r744214",
-   "nume": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX, 493L (320L + 173L), Clasa E, Total No Frost, Zona MOIST, Display Digital, Smart Control, Compresor Cu Invertor, H 192 cm, Culoare Inox",
-   "old": 2.99,
-   "new": 2999.99,
-   "url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/COMBINA-FRIGORIFICA-SIDE-BY-SIDE-RTS-RAC-SRM507WP-INOX-320L-173L",
-   "brokenParse": true
-  },
-  {
-   "id": "r744012",
-   "nume": "Frigider cu doua usi RTS RAC-FSRD420WTAPE-S, 329L (252L+77L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Compresor Cu Invertor, H 166.4 cm, Argintiu",
-   "old": 1.59,
-   "new": 1599.99,
-   "url": "https://www.rac74.ro/electrocasnice/frigidere/frigider-cu-doua-usi-rts-rac-fsrd420wtape-s-329l-252l-77l-clasa-e-total-no-frost-rafturi-din-sticla-usi-reversibile-h-166-4-cm-argintiu",
-   "brokenParse": true
-  },
-  {
-   "id": "r744210",
-   "nume": "Frigider cu doua usi RTS RAC-SRD645WTP-INOX, 497L (382L+115L), Clasa E, Total No Frost, Multi Flow, Fresh Zone, Display Digital, Smart Control, Compresor Cu Invertor, H 175 cm, Culoare Inox",
-   "old": 1.89,
-   "new": 1899.0,
-   "url": "https://www.rac74.ro/electrocasnice/frigidere/FRIGIDER-RTS-RAC-FSRD645WTP-INOX-382L-115L-TOTAL-NO-FROST-CLASA-E",
-   "brokenParse": true
-  },
-  {
-   "id": "r743921",
-   "nume": "Frigider Side By Side RTS RAC-FSBS501WP-S, 473 L, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 178.5cm, Argintiu",
-   "old": 2.29,
-   "new": 2299.0,
-   "url": "https://www.rac74.ro/electrocasnice/frigidere/frigider-side-by-side-rts-rac-fsbs501wp-s-473-l-total-no-frost-smart-control-multi-flow-functie-quick-cooling-super-freeze-smart-si-holiday-h-178-5cm-argintiu",
-   "brokenParse": true
-  },
-  {
-   "id": "r744009",
-   "nume": "Masina de spalat RTS RAC-WMF10470RB-W 10KG, 1400 RPM, Motor Inverter, Steam, Clasa A, Alb",
-   "old": 1.39,
-   "new": 1399.99,
-   "url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-rac-wmf10470rb-w-10kg-motor-inverter-steam-clasa-a-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r744212",
-   "nume": "Masina de spalat RTS RAC-WMF80270EB-D 8KG, 1200 RPM, Motor Inverter, Steam, Clasa A, Alb",
-   "old": 1.19,
-   "new": 1199.0,
-   "url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/MASINA-DE-SPALAT-RTS-RAC-WMF80270EB-D-8KG-MOTOR-INVERTER-CLASA-A",
-   "brokenParse": true
-  },
-  {
-   "id": "r744215",
-   "nume": "Masina de spalat RTS RAC-WMF80270EB-S 8KG, 1200 RPM, Motor Inverter, Steam, Clasa A",
-   "old": 1.29,
-   "new": 1299.0,
-   "url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-rac-wmf80270eb-s-8kg-1200-rpm-motor-inverter-steam-clasa-a-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r743889",
-   "nume": "Masina de spalat RTS WMF70270AB-D 7Kg, 1200RPM, Motor Inverter, Steam, Clasa A",
-   "old": 1.09,
-   "new": 1099.0,
-   "url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-wmf70270ab-d-7kg-1200rpm-motor-inverter-steam-clasa-a",
-   "brokenParse": true
-  },
-  {
-   "id": "r744010",
-   "nume": "Masina de spalat RTS WMF70270AB-S 7Kg, 1200RPM, Motor Inverter, Steam, Slim, Clasa A",
-   "old": 1.19,
-   "new": 1199.99,
-   "url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-wmf70270ab-s-7kg-1200rpm-motor-inverter-steam-slim-clasa-a",
-   "brokenParse": true
-  },
-  {
-   "id": "r743675",
-   "nume": "Masina de spalat RTS WMF90470NB-W 9Kg, 1400RPM, Motor Inverter, Clasa A",
-   "old": 1.29,
-   "new": 1299.99,
-   "url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-wmf90470nb-w-9kg-1400rpm-motor-inverter-clasa-a",
-   "brokenParse": true
-  },
-  {
-   "id": "r744008",
-   "nume": "Masina de spalat rufe RTS RAC-WMF10456RD-W, 10 kg, Clasa A, 1400 RPM, Inverter Direct Drive, Steam, Alb",
-   "old": 1.59,
-   "new": 1599.99,
-   "url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rufe-rts-rac-wmf10456rd-w-10-kg-clasa-a-1400-rpm-inverter-direct-drive-steam-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r742019",
-   "nume": "RTS 2213 Sistem Audio Profesional Activa și Pasiva cu Amplificator Bluetooth Incorporat",
-   "old": 1.19,
-   "new": 1198.99,
-   "url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/rts-2213-sistem-audio-profesional-activa-si-pasiva-cu-amplificator-bluetooth-incorporat.html",
-   "brokenParse": true
-  },
-  {
-   "id": "r742646",
-   "nume": "Sistem audio RTS 212-1, 2 subwoofere 12inch, Bluetooth, LED display, set complet",
-   "old": 1.19,
-   "new": 1199.99,
-   "url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/sistem-audio-rts-212-1-2-subwoofere-12inch-bluetooth-led-display-set-complet",
-   "brokenParse": true
-  },
-  {
-   "id": "r744013",
-   "nume": "Uscator de rufe RTS RAC-DHB8070BKE, Pompa de caldura, 8 kg, Clasa E, Alb",
-   "old": 1.54,
-   "new": 1549.0,
-   "url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/uscator-de-rufe-rts-rac-dhb8070bke-pompa-de-caldura-8-kg-clasa-e-alb",
-   "brokenParse": true
-  },
-  {
-   "id": "r743927",
-   "nume": "APARAT DE AER CONDITIONAT MULTI SPLIT HEINNER HACMS-HS249912WH++",
-   "old": 4.74,
-   "new": 4749.0,
-   "url": "https://www.rac74.ro/electrocasnice/aeroterme/aparat-de-aer-conditionat-multi-split-heinner-hacms-hs249912wh",
-   "brokenParse": true
-  }
- ],
+ "priceFixes": [],
  "priceErrors": [],
- "priceCheckOk": 166,
- "priceChecked": 197,
- "finishedAt": "2026-12-06T09:47:38Z",
- "productCount": 264,
- "queueAction": "verify_prices"
+ "priceCheckOk": 10,
+ "priceChecked": 10,
+ "finishedAt": "2026-12-06T11:16:44Z",
+ "productCount": 278,
+ "queueAction": "sync_all"
 }

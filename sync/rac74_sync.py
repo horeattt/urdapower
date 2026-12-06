@@ -51,7 +51,30 @@ KNOWN_CAT_MAP = {
     "calorifere": "calorifere",
     "ventilatoare": "ventilatoare",
     "aeroterme": "aeroterme",
+    "electrocasnice": "electrocasnice",
+    "congelatoare": "lazi-frigorifice",
+    "lazi": "lazi-frigorifice",
 }
+
+# Fallback category from product title when SEO path has no category segment
+NAME_CAT_HINTS: list[tuple[str, str]] = [
+    (r"congelator|lada\s+frigor|lad[aă]\s+frigor", "lazi-frigorifice"),
+    (r"combina\s+frigor|frigider|side\s*by\s*side", "frigidere"),
+    (r"ma[sș]ina\s+de\s+sp[aă]lat|usc[aă]tor\s+de\s+rufe", "spalatoare"),
+    (r"aspirator", "aspiratoare"),
+    (r"cuptor\s+cu\s+microunde|microunde", "microunde"),
+    (r"cuptor\s+electric", "cuptoare"),
+    (r"aragaz", "aragazuri"),
+    (r"\bplit[aă]\b", "plite"),
+    (r"espressor|cafea|râ[sș]nit", "cafea"),
+    (r"aer\s+condi[tț]ionat|aparat\s+de\s+aer", "clima"),
+    (r"calorifer|convector", "calorifere"),
+    (r"aeroterm", "aeroterme"),
+    (r"ventilator", "ventilatoare"),
+    (r"\btv\b|televizor", "tv"),
+    (r"\bradio\b", "cmx6mk52dqvu"),
+    (r"\bbox[ae]\b|sistem\s+audio", "cmx6ldbyvtnj"),
+]
 
 
 def now_iso() -> str:
@@ -211,52 +234,101 @@ def content_hash_product(p: dict[str, Any]) -> str:
     )
 
 
-def list_product_urls(sector_url: str) -> list[str]:
+def _product_id_url(product_id: str) -> str:
+    return f"https://www.rac74.ro/index.php?route=product/product&product_id={product_id}"
+
+
+def list_sector_entries(sector_url: str) -> list[dict[str, str]]:
+    """List every product card in a RAC74 sector (id + best URL).
+
+    OpenCart listings can omit a category segment in SEO hrefs (404) or place
+    some products outside the sector path. We always keep product_id so scrape
+    can fall back to the route=product URL.
+    """
     base = sector_url.split("?")[0].rstrip("/")
-    found: list[str] = []
-    seen: set[str] = set()
+    by_id: dict[str, dict[str, str]] = {}
     page = 1
+    total_hint: int | None = None
     while page <= 40:
-        url = base if page == 1 else f"{base}?page={page}"
+        if page == 1:
+            url = f"{base}?limit=100"
+        else:
+            url = f"{base}?limit=100&page={page}"
         try:
             html, _ = fetch(url)
         except Exception:
             break
         if isinstance(html, bytes):
             break
-        links = re.findall(r'href="(https://www\.rac74\.ro[^"#?]+)"', html)
-        links += ["https://www.rac74.ro" + m for m in re.findall(r'href="(/[^"#?]+)"', html)]
-        page_links = []
-        base_path = urllib.parse.urlparse(base).path.rstrip("/")
-        for L in links:
-            L = L.split("?")[0].rstrip("/")
-            path = urllib.parse.urlparse(L).path.rstrip("/")
-            if not path.startswith(base_path + "/"):
+        m_total = re.search(r"din\s*(\d+)\s*\(", html, re.I)
+        if m_total:
+            total_hint = int(m_total.group(1))
+        # One card per product-layout / cart.add
+        parts = re.split(r'(?=class="[^"]*product-layout)', html)
+        page_ids = 0
+        for part in parts:
+            m = re.search(r"cart\.add\('(\d+)'", part)
+            if not m:
                 continue
-            rest = path[len(base_path) :].strip("/")
-            # need at least category/slug under sector
-            if rest.count("/") >= 1:
-                page_links.append("https://www.rac74.ro" + path if L.startswith("/") else L)
-        new = 0
-        for L in page_links:
-            if not L.startswith("http"):
-                L = "https://www.rac74.ro" + L
-            if L not in seen:
-                seen.add(L)
-                found.append(L)
-                new += 1
+            pid = m.group(1)
+            page_ids += 1
+            hrefs = re.findall(r'href="(https://www\.rac74\.ro/[^"#?]+)', part)
+            hrefs += [
+                "https://www.rac74.ro" + h
+                for h in re.findall(r'href="(/[^"#?]+)', part)
+                if not h.startswith("/image/")
+            ]
+            href = ""
+            cat_hint = ""
+            base_path = urllib.parse.urlparse(base).path.rstrip("/")
+            for h in hrefs:
+                h = h.split("?")[0].rstrip("/")
+                path = urllib.parse.urlparse(h).path
+                if "/image/" in path or path in ("", "/"):
+                    continue
+                # Prefer SEO product links; skip pure category/sector indexes
+                if path.rstrip("/") == base_path:
+                    continue
+                href = h
+                # electrocasnice/<category>/<slug> → category hint for scrape
+                if path.startswith(base_path + "/"):
+                    rest = path[len(base_path) :].strip("/").split("/")
+                    if len(rest) >= 2:
+                        cat_hint = rest[0]
+                break
+            if not href:
+                href = _product_id_url(pid)
+            entry = {"productId": pid, "url": href}
+            if cat_hint:
+                entry["catHint"] = cat_hint
+            by_id[pid] = entry
         pages = [int(x) for x in re.findall(r"[?&]page=(\d+)", html)]
         max_page = max(pages) if pages else page
-        if new == 0 and page >= max_page:
+        if page_ids == 0:
+            break
+        if total_hint and len(by_id) >= total_hint:
             break
         if page >= max_page:
             break
         page += 1
         time.sleep(0.35)
+    found = list(by_id.values())
     limit = int(os.environ.get("RAC74_LIMIT") or "0")
     if limit > 0:
         found = found[:limit]
     return found
+
+
+def list_product_urls(sector_url: str) -> list[str]:
+    """Backward-compatible URL list (unique, product_id fallback included)."""
+    urls: list[str] = []
+    seen: set[str] = set()
+    for entry in list_sector_entries(sector_url):
+        u = entry["url"]
+        if u not in seen:
+            seen.add(u)
+            urls.append(u)
+    return urls
 
 def prefer_images(urls: list[str]) -> list[str]:
     scored: list[tuple[int, str]] = []
@@ -290,10 +362,51 @@ def prefer_images(urls: list[str]) -> list[str]:
     return [u for _, u in ordered[:3]]
 
 
-def scrape_product(url: str) -> dict[str, Any]:
-    html, final = fetch(url)
-    if isinstance(html, bytes):
-        raise RuntimeError("unexpected binary")
+def infer_cat_from_name(name: str) -> str | None:
+    n = (name or "").lower()
+    for pat, slug in NAME_CAT_HINTS:
+        if re.search(pat, n, re.I):
+            return slug
+    return None
+
+
+def scrape_product(
+    url: str,
+    product_id: str | None = None,
+    cat_hint: str | None = None,
+) -> dict[str, Any]:
+    """Scrape one RAC74 product page. Falls back to product_id route on 404 SEO links."""
+    html = ""
+    final = url
+    last_err: Exception | None = None
+    candidates: list[str] = []
+    if url:
+        candidates.append(url)
+    pid_hint = (product_id or "").strip()
+    if not pid_hint:
+        m_hint = re.search(r"product_id=(\d+)", url or "")
+        if m_hint:
+            pid_hint = m_hint.group(1)
+    if pid_hint:
+        route = _product_id_url(pid_hint)
+        if route not in candidates:
+            candidates.append(route)
+    for candidate in candidates:
+        try:
+            html, final = fetch(candidate)
+            if isinstance(html, bytes):
+                raise RuntimeError("unexpected binary")
+            # Reject soft-404 / empty shells
+            if not re.search(r'name="product_id"|og:title|product-price|data-price', html, re.I):
+                raise RuntimeError("not a product page")
+            break
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            html = ""
+            continue
+    if not html:
+        raise RuntimeError(f"fetch failed {url}: {last_err}")
+
     title = ""
     m = re.search(r'property="og:title" content="([^"]+)"', html, re.I)
     if m:
@@ -340,7 +453,7 @@ def scrape_product(url: str) -> dict[str, Any]:
     elif re.search(r"product-stock[^>]*in-stock|>\s*In stoc\s*<", html, re.I):
         stoc = "in_stoc"
 
-    pid = ""
+    pid = pid_hint
     m = re.search(r'name="product_id"\s+value="(\d+)"', html, re.I) or re.search(
         r"product_id=(\d+)", html
     )
@@ -360,21 +473,98 @@ def scrape_product(url: str) -> dict[str, Any]:
         if m:
             desc = unescape(m.group(1)).strip()
 
-    imgs = re.findall(
+    imgs: list[str] = []
+    og_imgs = re.findall(
+        r'property="og:image" content="(https://www\.rac74\.ro/image/[^"]+)"', html, re.I
+    )
+    zoom = re.findall(r'data-zoom-image="(https://www\.rac74\.ro/image/[^"]+)"', html, re.I)
+    large = re.findall(r'data-largeimg="(https://www\.rac74\.ro/image/[^"]+)"', html, re.I)
+    all_imgs = re.findall(
         r'(https://www\.rac74\.ro/image/(?:cache/)?catalog/[^"\s>]+\.(?:jpg|jpeg|png|webp))',
         html,
         re.I,
     )
-    imgs = prefer_images(list(dict.fromkeys(imgs)))
+    ordered: list[str] = []
+    for u in og_imgs + zoom + large + all_imgs:
+        if u not in ordered:
+            ordered.append(u)
 
-    path = urllib.parse.urlparse(final).path.strip("/")
-    parts = path.split("/")
-    # sector / category / slug
-    cat_slug = parts[1] if len(parts) >= 3 else (parts[0] if parts else "electro")
-    cat_name = cat_slug.replace("-", " ").strip().title()
+    def _img_stem(u: str) -> str:
+        name = urllib.parse.unquote(u.split("/")[-1])
+        name = re.sub(r"-\d+x\d+w?\.", ".", name, flags=re.I)
+        return re.sub(r"\.(jpg|jpeg|png|webp)$", "", name, flags=re.I).strip().lower()
+
+    def _img_dir(u: str) -> str:
+        path = urllib.parse.unquote(urllib.parse.urlparse(u).path)
+        m = re.search(r"/image/(?:cache/)?catalog/(.+)/[^/]+$", path, re.I)
+        return (m.group(1).rstrip("/") if m else "").lower()
+
+    # Keep only images from the same product family as og:image (folder or filename stem).
+    # Broad year folders like A2026 alone are too wide — require stem match then.
+    seed = (og_imgs or zoom or large or [None])[0]
+    if seed:
+        seed_stem = _img_stem(seed)
+        seed_dir = _img_dir(seed)
+        same: list[str] = []
+        for u in ordered:
+            if seed_stem and seed_stem in _img_stem(u):
+                same.append(u)
+                continue
+            udir = _img_dir(u)
+            # subdirectory product folders (not just A2025/A2026)
+            if seed_dir and "/" in seed_dir and udir == seed_dir:
+                same.append(u)
+        if same:
+            ordered = same
+        else:
+            ordered = [seed]
+    imgs = prefer_images(ordered)
+
+    # Canonical SEO URL when available (avoids storing index.php?route=…)
+    canon = ""
+    m = re.search(r'rel="canonical" href="([^"]+)"', html, re.I)
+    if m:
+        canon = m.group(1).split("?")[0].rstrip("/")
+    if not canon:
+        m = re.search(r'property="og:url" content="([^"]+)"', html, re.I)
+        if m:
+            canon = m.group(1).split("?")[0].rstrip("/")
+    if canon and "route=product" not in canon:
+        final_url = canon
+    else:
+        final_url = final.split("?")[0].rstrip("/")
+        if "index.php" in final_url and pid:
+            # keep a stable absolute route URL rather than empty path
+            final_url = _product_id_url(pid)
+
+    path = urllib.parse.urlparse(final_url if "route=" not in (final_url or "") else final).path.strip("/")
+    parts = [p for p in path.split("/") if p and p != "index.php"]
+    cat_slug = (cat_hint or "").strip()
+    cat_name = ""
+    if not cat_slug and len(parts) >= 3 and parts[0] == "electrocasnice":
+        cat_slug = parts[1]
+    if not cat_slug:
+        inferred = infer_cat_from_name(title)
+        if inferred:
+            cat_slug = inferred
+    if not cat_slug:
+        cat_slug = "electrocasnice"
+    # Never use a product slug as category
+    if cat_slug not in KNOWN_CAT_MAP and (
+        len(cat_slug) > 40
+        or re.search(r"\d{3,}", cat_slug)
+        or cat_slug == slugify(title)[:48]
+        or (parts and cat_slug == parts[-1])
+    ):
+        inferred = infer_cat_from_name(title)
+        cat_slug = inferred or "electrocasnice"
+    if not cat_name:
+        cat_name = cat_slug.replace("-", " ").strip().title()
+        if cat_slug == "electrocasnice":
+            cat_name = "Electrocasnice"
 
     return {
-        "rac74Url": final.split("?")[0].rstrip("/"),
+        "rac74Url": final_url,
         "rac74Id": pid,
         "rac74Cod": cod,
         "nume": title,
@@ -392,29 +582,65 @@ def ensure_category(site: dict[str, Any], slug: str, name: str) -> str:
     mapped = KNOWN_CAT_MAP.get(slug)
     cats = site.setdefault("cats", [])
     if mapped and any(c.get("id") == mapped for c in cats):
+        for c in cats:
+            if c.get("id") == mapped:
+                c["hub"] = "electro"
+                c.setdefault("ico", "electro")
         return mapped
     # existing by id slug
     sid = slugify(slug)[:40]
     for c in cats:
         if c.get("id") == sid or c.get("id") == mapped:
+            c["hub"] = "electro"
+            c.setdefault("ico", "electro")
             return c["id"]
     # create
     new_id = mapped or sid
     if any(c.get("id") == new_id for c in cats):
         return new_id
-    cats.append({"id": new_id, "nume": name or slug.replace("-", " ").title(), "ico": "electro", "hub": "electro"})
+    cats.append(
+        {
+            "id": new_id,
+            "nume": name or slug.replace("-", " ").title(),
+            "ico": "electro",
+            "hub": "electro",
+        }
+    )
     return new_id
+
+
+def _upgrade_image_url(url: str) -> list[str]:
+    """Try larger RAC74 cache variants before the original URL."""
+    variants = [url]
+    # …-250x250.jpg → …-2200x2200.jpg / …-1100x1100.jpg
+    bigger = re.sub(r"-\d+x\d+w?\.(jpg|jpeg|png|webp)$", r"-2200x2200.\1", url, flags=re.I)
+    mid = re.sub(r"-\d+x\d+w?\.(jpg|jpeg|png|webp)$", r"-1100x1100.\1", url, flags=re.I)
+    for v in (bigger, mid):
+        if v != url and v not in variants:
+            variants.insert(0, v)
+    # non-cache catalog original
+    nocache = url.replace("/image/cache/catalog/", "/image/catalog/")
+    nocache = re.sub(r"-\d+x\d+w?\.(jpg|jpeg|png|webp)$", r".\1", nocache, flags=re.I)
+    if nocache != url and nocache not in variants:
+        variants.insert(0, nocache)
+    return variants
 
 
 def download_images(remote_urls: list[str], stem: str) -> list[str]:
     MEDIA.mkdir(parents=True, exist_ok=True)
     out: list[str] = []
     for i, url in enumerate(remote_urls[:3]):
-        try:
-            data = fetch_bytes(url)
-        except Exception:
-            continue
-        if len(data) < 100:
+        data = b""
+        for candidate in _upgrade_image_url(url):
+            try:
+                data = fetch_bytes(candidate)
+            except Exception:
+                data = b""
+                continue
+            if len(data) >= 800:  # skip tiny placeholders
+                break
+            data = b""
+        if len(data) < 800:
             continue
         ext = "jpg"
         path_ext = Path(urllib.parse.urlparse(url).path).suffix.lower().lstrip(".")
@@ -431,7 +657,7 @@ def download_images(remote_urls: list[str], stem: str) -> list[str]:
         name = f"media/rac74-{stem}-{i}-{h}.{ext}"
         (ROOT / name).write_bytes(data)
         out.append(name)
-        time.sleep(0.15)
+        time.sleep(0.12)
     return out
 
 
@@ -446,17 +672,23 @@ def backup_content(site: dict[str, Any]) -> None:
 
 
 def find_by_rac74(products: list[dict[str, Any]], remote: dict[str, Any]) -> dict[str, Any] | None:
-    url = remote["rac74Url"]
+    """Match existing row: product_id first, then URL, then SKU only if ids don't conflict."""
+    url = (remote.get("rac74Url") or "").rstrip("/")
     cod = (remote.get("rac74Cod") or "").strip().lower()
     rid = (remote.get("rac74Id") or "").strip()
+    by_url: dict[str, Any] | None = None
+    by_cod: dict[str, Any] | None = None
     for p in products:
-        if (p.get("rac74Url") or "").rstrip("/") == url:
-            return p
         if rid and str(p.get("rac74Id") or "") == rid:
             return p
+        if url and (p.get("rac74Url") or "").rstrip("/") == url:
+            by_url = p
         if cod and (p.get("rac74Cod") or "").strip().lower() == cod:
-            return p
-    return None
+            existing_rid = str(p.get("rac74Id") or "").strip()
+            # Same SKU text can appear on different RAC74 products — don't collide when ids differ
+            if not rid or not existing_rid or existing_rid == rid:
+                by_cod = p
+    return by_url or by_cod
 
 
 def make_id(remote: dict[str, Any]) -> str:
@@ -724,7 +956,8 @@ def merge_sector(
 ) -> None:
     products = site.setdefault("products", [])
     sector_key = sector.get("key") or "sector"
-    remote_urls = {r["rac74Url"] for r in remotes}
+    remote_urls = {(r.get("rac74Url") or "").rstrip("/") for r in remotes if r.get("rac74Url")}
+    remote_ids = {str(r.get("rac74Id") or "") for r in remotes if r.get("rac74Id")}
     created = updated = conflicts = skipped = 0
 
     for remote in remotes:
@@ -773,6 +1006,9 @@ def merge_sector(
                 existing["rac74Pending"] = pending
                 existing["source"] = "rac74"
                 existing["rac74Sector"] = sector_key
+                # Prețul de pe RAC74 e sursa de adevăr la comandă — îl aliniem mereu
+                if remote.get("pret") is not None:
+                    existing["pret"] = remote["pret"]
                 conflicts += 1
                 report.setdefault("conflicts", []).append(
                     {
@@ -858,13 +1094,15 @@ def merge_sector(
             )
             created += 1
 
-    # missing on rac74 → indisponibil momentan
+    # missing on rac74 → indisponibil momentan (match URL or product id)
     missing_list = []
     for p in products:
         if p.get("source") != "rac74" or p.get("rac74Sector") != sector_key:
             continue
         url = (p.get("rac74Url") or "").rstrip("/")
-        if url and url not in remote_urls:
+        rid = str(p.get("rac74Id") or "")
+        still_there = (url and url in remote_urls) or (rid and rid in remote_ids)
+        if not still_there:
             p["stoc"] = "indisponibil"
             p["rac74Missing"] = True
             missing_list.append({"id": p.get("id"), "nume": p.get("nume"), "rac74Url": url})
@@ -974,16 +1212,30 @@ def run(
         for sector in targets:
             url = sector["url"]
             print("listing", url)
-            urls = list_product_urls(url)
-            print(" found", len(urls), "urls")
+            entries = list_sector_entries(url)
+            print(" found", len(entries), "products")
             remotes = []
-            for i, u in enumerate(urls, 1):
+            for i, entry in enumerate(entries, 1):
+                u = entry.get("url") or ""
+                pid = entry.get("productId") or ""
+                cat_hint = entry.get("catHint") or ""
                 try:
-                    remotes.append(scrape_product(u))
-                    print(f"  [{i}/{len(urls)}] ok", remotes[-1].get("rac74Cod") or remotes[-1].get("nume", "")[:40])
+                    remotes.append(
+                        scrape_product(u, product_id=pid or None, cat_hint=cat_hint or None)
+                    )
+                    got = remotes[-1]
+                    print(
+                        f"  [{i}/{len(entries)}] ok",
+                        got.get("pret"),
+                        "lei |",
+                        (got.get("rac74Cod") or got.get("nume") or "")[:40],
+                        f"| imgs={len(got.get('imgsRemote') or [])}",
+                    )
                 except Exception as e:  # noqa: BLE001
-                    print(f"  [{i}/{len(urls)}] FAIL", u, e)
-                    report.setdefault("scrapeErrors", []).append({"url": u, "err": str(e)})
+                    print(f"  [{i}/{len(entries)}] FAIL", u or pid, e)
+                    report.setdefault("scrapeErrors", []).append(
+                        {"url": u, "productId": pid, "err": str(e)}
+                    )
                 time.sleep(0.25)
             merge_sector(site, sector, remotes, report, dry_run=dry_run)
             state.setdefault("sectors", {})[sector["key"]] = {

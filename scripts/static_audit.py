@@ -42,10 +42,25 @@ def check_content() -> None:
     else:
         ok(f"content.json are {len(products)} produse")
     rac = sum(1 for p in products if p.get("source") == "rac74")
-    if rac < 100:
-        fail(f"prea puține produse RAC74: {rac}")
+    if rac < 200:
+        fail(f"prea puține produse RAC74: {rac} (așteptat ≥200 din electrocasnice)")
     else:
         ok(f"{rac} produse importate RAC74")
+    ids = [p.get("id") for p in products]
+    if len(ids) != len(set(ids)):
+        fail("content.json are id-uri de produs duplicate")
+    else:
+        ok("fără id-uri duplicate")
+    missing_img = [
+        p.get("id")
+        for p in products
+        if p.get("source") == "rac74"
+        and not ((p.get("imgs") or []) or p.get("img"))
+    ]
+    if missing_img:
+        fail(f"produse RAC74 fără poză: {missing_img[:8]}")
+    else:
+        ok("toate produsele RAC74 au poză")
     if not cats:
         fail("lipsă categorii")
     else:
