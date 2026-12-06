@@ -1,0 +1,13 @@
+{
+  "name": "urdapower-site",
+  "private": true,
+  "description": "Static URDA Power Center site — tooling only (pre-publish audit)",
+  "scripts": {
+    "audit": "bash scripts/prepublish_audit.sh",
+    "audit:static": "python3 scripts/static_audit.py",
+    "audit:browser": "node scripts/browser_audit.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

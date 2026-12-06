@@ -913,8 +913,9 @@ function catsForHub(hub){return S.cats.filter(c=>(c.hub||"vehicule")===hub)}
 function hubForCat(id){const c=S.cats.find(x=>x.id===id);return c&&c.hub?c.hub:null}
 let HUB=null;
 function scrollToProductGrid(){
-  const g=document.getElementById("grid")||document.getElementById("produse");
-  if(g)g.scrollIntoView({behavior:"smooth",block:"start"});
+  /* Ancorăm pe secțiunea Produse ca butonul Filtre să rămână vizibil deasupra cardurilor */
+  const el=document.getElementById("produse")||document.getElementById("grid");
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function openHub(hub,scroll){
   HUB=hub;F.cat="toate";PAGE=1;
