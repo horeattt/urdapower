@@ -25,7 +25,7 @@
   "quick2": "Plata în rate, inclusiv fără avans",
   "quick3": "Livrare în județul Arad și împrejurimi",
   "quick4": "Service, piese și garanție extinsă",
-  "_ping": "261206094738"
+  "_ping": "mxbndhih"
  },
  "cats": [
   {
@@ -2259,7 +2259,7 @@
    "id": "r742404",
    "nume": "Boxă portabilă RTS-8015 cu tabletă integrată",
    "cat": "cmx6ldbyvtnj",
-   "pret": 1499.99,
+   "pret": 1.49,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2280,7 +2280,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/boxa-portabila-rts-8015-cu-tableta-integrata",
    "rac74Id": "2404",
    "rac74Cod": "RTS-8015",
-   "rac74LastApplied": "c8a4a69eb5e08c37",
+   "rac74LastApplied": "3833278ea1cd78fe",
    "rac74Missing": false
   },
   {
@@ -2377,7 +2377,7 @@
    "id": "r742403",
    "nume": "Boxa RTS-8215 Smart cu Tabletă & Microfon Wireless",
    "cat": "cmx6ldbyvtnj",
-   "pret": 1699.0,
+   "pret": 1.69,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2398,14 +2398,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/boxa-rts-8215-smart-cu-tableta-si-microfon-wireless.html",
    "rac74Id": "2403",
    "rac74Cod": "RTS-8215",
-   "rac74LastApplied": "8c3ef451bc6b84e5",
+   "rac74LastApplied": "ea2ee61021e9aea8",
    "rac74Missing": false
   },
   {
    "id": "r744570",
    "nume": "Boxa Smart RTS 8012 cu Tableta 15.4\", Android, WiFi, Bluetooth, HDMI, Lumini RGB, Microfon Wireless, Karaoke, USB, Card SD, Radio FM, Compatibila Google si YouTube",
    "cat": "cmx6ldbyvtnj",
-   "pret": 1499.0,
+   "pret": 1.49,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2428,14 +2428,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/rts-8012",
    "rac74Id": "4570",
    "rac74Cod": "BOXA RTS 8012",
-   "rac74LastApplied": "97237e05e2027f2e",
+   "rac74LastApplied": "44a6f76706cd1b8e",
    "rac74Missing": false
   },
   {
    "id": "r743676",
    "nume": "Combina frigorifica RTS BCD258S, 250L (186L+64L), Clasa E, Rafturi din sticla, Usi reversibile, H 181.8 cm, Argintiu",
    "cat": "combine-frigorifice",
-   "pret": 1089.99,
+   "pret": 1.08,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2458,7 +2458,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-bcd258s-250l-186l-64l-clasa-e-rafturi-din-sticla-usi-reversibile-h-181-8-cm-argintiu",
    "rac74Id": "3676",
    "rac74Cod": "COMBINA FRIGORIFICA RTS BCD258S 186L",
-   "rac74LastApplied": "b9b17694a0645be3",
+   "rac74LastApplied": "e30980bac94d7261",
    "rac74Missing": false
   },
   {
@@ -2495,7 +2495,7 @@
    "id": "r743931",
    "nume": "Combina frigorifica RTS RAC-FSRD341CBY1E-W, 262L (191L+71L), Clasa E, Total No Frost, Multi Air Flow, Functie Super Cool si Super Freeze, H 178.9 cm, Alb",
    "cat": "combine-frigorifice",
-   "pret": 1299.0,
+   "pret": 1.29,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2518,14 +2518,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd341cby1e-w-262l-191l-71l-clasa-e-total-no-frost-multi-air-flow-functie-super-cool-si-super-freeze-h-178-9-cm-alb",
    "rac74Id": "3931",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD341CBY1E-W",
-   "rac74LastApplied": "b480fe86cdbd7ecc",
+   "rac74LastApplied": "90160588485c86b2",
    "rac74Missing": false
   },
   {
    "id": "r744011",
    "nume": "Combina frigorifica RTS RAC-FSRD355CB1E-W, 290L (201L+89L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Functie Super Cool si Super Freeze, H 185 cm, Alb",
    "cat": "combine-frigorifice",
-   "pret": 1549.0,
+   "pret": 1.54,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2548,14 +2548,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd355cb1e-w-290l-201l-89l-clasa-e-total-no-frost-rafturi-din-sticla-usi-reversibile-functie-super-cool-si-super-freeze-h-185-cm-alb",
    "rac74Id": "4011",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD355CB1E-W",
-   "rac74LastApplied": "8686aa60df035e1f",
+   "rac74LastApplied": "1679a0107db6ad34",
    "rac74Missing": false
   },
   {
    "id": "r743930",
    "nume": "Combina frigorifica RTS RAC-FSRD355CBE-I, 290L (201L+89L), Clasa E, Total No Frost, Smart Control, Functie Super Cool, Super Freeze, Smart si Holiday, H 185 cm, Culoare Inox",
    "cat": "combine-frigorifice",
-   "pret": 1699.0,
+   "pret": 1.69,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2578,14 +2578,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd355cbe-i-290l-201l-89l-clasa-e-total-no-frost-smart-control-functie-super-cool-super-freeze-smart-si-holiday-h-185-cm-culoare-inox",
    "rac74Id": "3930",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD355CBE-INOX 201L+89L",
-   "rac74LastApplied": "85ca70d5894a1cb9",
+   "rac74LastApplied": "5a8139560cf4ea28",
    "rac74Missing": false
   },
   {
    "id": "r744017",
    "nume": "Combina frigorifica RTS RAC-FSRD358DBE-S, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Argintiu",
    "cat": "combine-frigorifice",
-   "pret": 1249.0,
+   "pret": 1.24,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2608,14 +2608,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd358dbe-s-268l-197l-71l-clasa-e-rafturi-din-sticla-usi-reversibile-h-178-cm-argintiu",
    "rac74Id": "4017",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD358DBE-S 197L+71L CLASA E",
-   "rac74LastApplied": "7b1df71f43a7ecb1",
+   "rac74LastApplied": "fdf02b60137f3cba",
    "rac74Missing": false
   },
   {
    "id": "r744016",
    "nume": "Combina frigorifica RTS RAC-FSRD358DBE-W, 268L (197L+71L), Clasa E, Rafturi din sticla, Usi reversibile, H 178 cm, Alb",
    "cat": "combine-frigorifice",
-   "pret": 1199.99,
+   "pret": 1.19,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2638,14 +2638,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd358dbe-w-268l-197l-71l-clasa-e-rafturi-din-sticla-usi-reversibile-h-178-cm-alb",
    "rac74Id": "4016",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD358DBE-W CLASA E 197L+71L",
-   "rac74LastApplied": "3e5f26cccf10df24",
+   "rac74LastApplied": "c458a2fdb1d2a411",
    "rac74Missing": false
   },
   {
    "id": "r743932",
    "nume": "Combina frigorifica RTS RAC-FSRD358DBED-S, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Argintiu",
    "cat": "combine-frigorifice",
-   "pret": 1299.0,
+   "pret": 1.29,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2668,14 +2668,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd358dbed-s-268l-197l-71l-clasa-e-dozator-apa-rafturi-din-sticla-usi-reversibile-h-178-cm-argintiu",
    "rac74Id": "3932",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD358DBED-S +DOZATOR 197L+71L",
-   "rac74LastApplied": "ca490f1c36410607",
+   "rac74LastApplied": "e0e352d05b485dae",
    "rac74Missing": false
   },
   {
    "id": "r744015",
    "nume": "Combina frigorifica RTS RAC-FSRD358DBED-W, 268L (197L+71L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 178 cm, Alb",
    "cat": "combine-frigorifice",
-   "pret": 1249.0,
+   "pret": 1.24,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2698,14 +2698,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd358dbed-w-268l-197l-71l-clasa-e-dozator-apa-rafturi-din-sticla-usi-reversibile-h-178-cm-alb",
    "rac74Id": "4015",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD358DBED-W +DOZATOR 197L+71L",
-   "rac74LastApplied": "86278d9b1c559eb7",
+   "rac74LastApplied": "d18499963d82f250",
    "rac74Missing": false
   },
   {
    "id": "r744018",
    "nume": "Combina frigorifica RTS RAC-FSRD405DBED-S, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Argintiu",
    "cat": "combine-frigorifice",
-   "pret": 1499.99,
+   "pret": 1.49,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2728,14 +2728,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd405dbed-s-296l-194l-102l-clasa-e-dozator-apa-rafturi-din-sticla-usi-reversibile-h-185-cm-argintiu",
    "rac74Id": "4018",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD405DBED-S+DOZATOR 194L+102L",
-   "rac74LastApplied": "191dc39501ab4609",
+   "rac74LastApplied": "9ed630567fe0e2d9",
    "rac74Missing": false
   },
   {
    "id": "r744019",
    "nume": "Combina frigorifica RTS RAC-FSRD405DBED-W, 296L (194L+102L), Clasa E, Dozator apa, Rafturi din sticla, Usi reversibile, H 185 cm, Alb",
    "cat": "combine-frigorifice",
-   "pret": 1449.0,
+   "pret": 1.44,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2758,14 +2758,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd405dbed-w-296l-194l-102l-clasa-e-dozator-apa-rafturi-din-sticla-usi-reversibile-h-185-cm-alb",
    "rac74Id": "4019",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD405DBED-W+DOZATOR 194L+102L",
-   "rac74LastApplied": "aea7eaed5be8fbb7",
+   "rac74LastApplied": "5c3c2069c61f4ba0",
    "rac74Missing": false
   },
   {
    "id": "r744020",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-I, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Culoare Inox",
    "cat": "combine-frigorifice",
-   "pret": 1699.99,
+   "pret": 1.69,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2788,14 +2788,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd412cbe-i-320l-211l-109l-clasa-e-total-no-frost-smart-control-multi-flow-functie-quick-cooling-super-freeze-smart-si-holiday-h-185-cm-culoare-inox",
    "rac74Id": "4020",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD412CBE-INOX 211L+109L",
-   "rac74LastApplied": "13416b23c5b4d15a",
+   "rac74LastApplied": "2eb1b3199bb71401",
    "rac74Missing": false
   },
   {
    "id": "r743933",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-S, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Argintiu",
    "cat": "combine-frigorifice",
-   "pret": 1699.0,
+   "pret": 1.69,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2818,14 +2818,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd412cbe-s-320l-211l-109l-clasa-e-total-no-frost-smart-control-multi-flow-functie-quick-cooling-super-freeze-smart-si-holiday-h-185-cm-argintiu",
    "rac74Id": "3933",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD412CBE-S 211L+109L",
-   "rac74LastApplied": "3a139c87edcbcdb5",
+   "rac74LastApplied": "0fa648c865b076be",
    "rac74Missing": false
   },
   {
    "id": "r744021",
    "nume": "Combina frigorifica RTS RAC-FSRD412CBE-W, 320L (211L+109L), Clasa E, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 185 cm, Alb",
    "cat": "combine-frigorifice",
-   "pret": 1649.0,
+   "pret": 1.64,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2848,14 +2848,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/combina-frigorifica-rts-rac-fsrd412cbe-w-320l-211l-109l-clasa-e-total-no-frost-smart-control-multi-flow-functie-quick-cooling-super-freeze-smart-si-holiday-h-185-cm-alb",
    "rac74Id": "4021",
    "rac74Cod": "COMBINA FRIGORIFICA RTS RAC-FSRD412CBE-W 211L+109L",
-   "rac74LastApplied": "31b9e13311692a89",
+   "rac74LastApplied": "5afb553c6263d3e3",
    "rac74Missing": false
   },
   {
    "id": "r744214",
    "nume": "Combina frigorifica Side by Side RTS RAC-FSRM507WP-INOX, 493L (320L + 173L), Clasa E, Total No Frost, Zona MOIST, Display Digital, Smart Control, Compresor Cu Invertor, H 192 cm, Culoare Inox",
    "cat": "combine-frigorifice",
-   "pret": 2999.99,
+   "pret": 2.99,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -2878,7 +2878,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/combine-frigorifice/COMBINA-FRIGORIFICA-SIDE-BY-SIDE-RTS-RAC-SRM507WP-INOX-320L-173L",
    "rac74Id": "4214",
    "rac74Cod": "COMBINA FRIGORIFICA SIDE BY SIDE RTS RAC-FSRM507WP-INOX",
-   "rac74LastApplied": "e859cfe56ff443ef",
+   "rac74LastApplied": "519f9f442e78571c",
    "rac74Missing": false
   },
   {
@@ -3511,7 +3511,7 @@
    "id": "r744012",
    "nume": "Frigider cu doua usi RTS RAC-FSRD420WTAPE-S, 329L (252L+77L), Clasa E, Total No Frost, Rafturi din sticla, Usi reversibile, Compresor Cu Invertor, H 166.4 cm, Argintiu",
    "cat": "frigidere",
-   "pret": 1599.99,
+   "pret": 1.59,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3534,14 +3534,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/frigidere/frigider-cu-doua-usi-rts-rac-fsrd420wtape-s-329l-252l-77l-clasa-e-total-no-frost-rafturi-din-sticla-usi-reversibile-h-166-4-cm-argintiu",
    "rac74Id": "4012",
    "rac74Cod": "FRIGIDER RTS RAC-FSRD420WTAPE-S TOTAL NO FROST 252L+77L",
-   "rac74LastApplied": "99c3c4ec2e21a54a",
+   "rac74LastApplied": "489cd0e7e4a89d7f",
    "rac74Missing": false
   },
   {
    "id": "r744210",
    "nume": "Frigider cu doua usi RTS RAC-SRD645WTP-INOX, 497L (382L+115L), Clasa E, Total No Frost, Multi Flow, Fresh Zone, Display Digital, Smart Control, Compresor Cu Invertor, H 175 cm, Culoare Inox",
    "cat": "frigidere",
-   "pret": 1899.0,
+   "pret": 1.89,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3564,7 +3564,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/frigidere/FRIGIDER-RTS-RAC-FSRD645WTP-INOX-382L-115L-TOTAL-NO-FROST-CLASA-E",
    "rac74Id": "4210",
    "rac74Cod": "FRIGIDER RTS RAC-SRD645WTP-INOX 382L/115L TOTAL NO FROST CLASA E",
-   "rac74LastApplied": "c8673b6249630949",
+   "rac74LastApplied": "7066143cbf800b0e",
    "rac74Missing": false
   },
   {
@@ -3601,7 +3601,7 @@
    "id": "r743921",
    "nume": "Frigider Side By Side RTS RAC-FSBS501WP-S, 473 L, Total No Frost, Smart Control, Multi Flow, Functie Quick Cooling, Super Freeze, Smart si Holiday, Compresor Cu Invertor, H 178.5cm, Argintiu",
    "cat": "frigidere",
-   "pret": 2299.0,
+   "pret": 2.29,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3624,7 +3624,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/frigidere/frigider-side-by-side-rts-rac-fsbs501wp-s-473-l-total-no-frost-smart-control-multi-flow-functie-quick-cooling-super-freeze-smart-si-holiday-h-178-5cm-argintiu",
    "rac74Id": "3921",
    "rac74Cod": "FRIGIDER SIDE BY SIDE RTS RAC-FSBS501WP-S TOTAL NO FROST CLASA E",
-   "rac74LastApplied": "aefb3b98ac8a1d32",
+   "rac74LastApplied": "bc041461fa67f7b8",
    "rac74Missing": false
   },
   {
@@ -3751,7 +3751,7 @@
    "id": "r744009",
    "nume": "Masina de spalat RTS RAC-WMF10470RB-W 10KG, 1400 RPM, Motor Inverter, Steam, Clasa A, Alb",
    "cat": "spalatoare",
-   "pret": 1399.99,
+   "pret": 1.39,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3774,14 +3774,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-rac-wmf10470rb-w-10kg-motor-inverter-steam-clasa-a-alb",
    "rac74Id": "4009",
    "rac74Cod": "RTS RAC-WMF10470RB-W 10KG MOTOR INVERTER",
-   "rac74LastApplied": "06f18cff636d2b76",
+   "rac74LastApplied": "4c0a664244737e18",
    "rac74Missing": false
   },
   {
    "id": "r744212",
    "nume": "Masina de spalat RTS RAC-WMF80270EB-D 8KG, 1200 RPM, Motor Inverter, Steam, Clasa A, Alb",
    "cat": "spalatoare",
-   "pret": 1199.0,
+   "pret": 1.19,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3804,14 +3804,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/MASINA-DE-SPALAT-RTS-RAC-WMF80270EB-D-8KG-MOTOR-INVERTER-CLASA-A",
    "rac74Id": "4212",
    "rac74Cod": "RAC-WMF80270EB-D",
-   "rac74LastApplied": "aa97d1dcdb3ee918",
+   "rac74LastApplied": "24676b0ab0a63736",
    "rac74Missing": false
   },
   {
    "id": "r744215",
    "nume": "Masina de spalat RTS RAC-WMF80270EB-S 8KG, 1200 RPM, Motor Inverter, Steam, Clasa A",
    "cat": "spalatoare",
-   "pret": 1299.0,
+   "pret": 1.29,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3834,7 +3834,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-rac-wmf80270eb-s-8kg-1200-rpm-motor-inverter-steam-clasa-a-alb",
    "rac74Id": "4215",
    "rac74Cod": "RAC-WMF80270EB-S",
-   "rac74LastApplied": "a0ed15e964a12dbc",
+   "rac74LastApplied": "9132b57f674f6705",
    "rac74Missing": false
   },
   {
@@ -3871,7 +3871,7 @@
    "id": "r743889",
    "nume": "Masina de spalat RTS WMF70270AB-D 7Kg, 1200RPM, Motor Inverter, Steam, Clasa A",
    "cat": "spalatoare",
-   "pret": 1099.0,
+   "pret": 1.09,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3894,14 +3894,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-wmf70270ab-d-7kg-1200rpm-motor-inverter-steam-clasa-a",
    "rac74Id": "3889",
    "rac74Cod": "MASINA DE SPALAT RTS RAC-WMF70270AB-D 7KG",
-   "rac74LastApplied": "489d435a8a641bfe",
+   "rac74LastApplied": "3100af1d5192d080",
    "rac74Missing": false
   },
   {
    "id": "r744010",
    "nume": "Masina de spalat RTS WMF70270AB-S 7Kg, 1200RPM, Motor Inverter, Steam, Slim, Clasa A",
    "cat": "spalatoare",
-   "pret": 1199.99,
+   "pret": 1.19,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3924,14 +3924,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-wmf70270ab-s-7kg-1200rpm-motor-inverter-steam-slim-clasa-a",
    "rac74Id": "4010",
    "rac74Cod": "MASINA DE SPALAT RTS RAC-WMF70270AB-S 7KG MOTOR INVERTER",
-   "rac74LastApplied": "ef8b9e7dee816e82",
+   "rac74LastApplied": "74adbe3cf3c172dc",
    "rac74Missing": false
   },
   {
    "id": "r743675",
    "nume": "Masina de spalat RTS WMF90470NB-W 9Kg, 1400RPM, Motor Inverter, Clasa A",
    "cat": "spalatoare",
-   "pret": 1299.99,
+   "pret": 1.29,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3954,14 +3954,14 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rts-wmf90470nb-w-9kg-1400rpm-motor-inverter-clasa-a",
    "rac74Id": "3675",
    "rac74Cod": "RAC-WMF90470NB-W",
-   "rac74LastApplied": "cb3e6863383b6594",
+   "rac74LastApplied": "5e5ac008e2af1fcd",
    "rac74Missing": false
   },
   {
    "id": "r744008",
    "nume": "Masina de spalat rufe RTS RAC-WMF10456RD-W, 10 kg, Clasa A, 1400 RPM, Inverter Direct Drive, Steam, Alb",
    "cat": "spalatoare",
-   "pret": 1599.99,
+   "pret": 1.59,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -3984,7 +3984,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/masina-de-spalat-rufe-rts-rac-wmf10456rd-w-10-kg-clasa-a-1400-rpm-inverter-direct-drive-steam-alb",
    "rac74Id": "4008",
    "rac74Cod": "MASINA DE SPALAT RTS RAC-WMF10456RD-W 10KG CLASA A",
-   "rac74LastApplied": "413594ee80ce1fc8",
+   "rac74LastApplied": "0567fa0fa79f7dc7",
    "rac74Missing": false
   },
   {
@@ -4021,7 +4021,7 @@
    "id": "r742019",
    "nume": "RTS 2213 Sistem Audio Profesional Activa și Pasiva cu Amplificator Bluetooth Incorporat",
    "cat": "cmx6ldbyvtnj",
-   "pret": 1198.99,
+   "pret": 1.19,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -4044,7 +4044,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/rts-2213-sistem-audio-profesional-activa-si-pasiva-cu-amplificator-bluetooth-incorporat.html",
    "rac74Id": "2019",
    "rac74Cod": "RTS-2213",
-   "rac74LastApplied": "f5a8d8ec32cb0214",
+   "rac74LastApplied": "130f882e7437feca",
    "rac74Missing": false
   },
   {
@@ -4081,7 +4081,7 @@
    "id": "r742646",
    "nume": "Sistem audio RTS 212-1, 2 subwoofere 12inch, Bluetooth, LED display, set complet",
    "cat": "cmx6ldbyvtnj",
-   "pret": 1199.99,
+   "pret": 1.19,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -4104,7 +4104,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/boxe-si-sisteme-audio/sistem-audio-rts-212-1-2-subwoofere-12inch-bluetooth-led-display-set-complet",
    "rac74Id": "2646",
    "rac74Cod": "Sistem audio RTS212-1, Bluetooth, LED display,complet",
-   "rac74LastApplied": "aa490a506af7063d",
+   "rac74LastApplied": "2574d76ca2b71f84",
    "rac74Missing": false
   },
   {
@@ -4381,7 +4381,7 @@
    "id": "r744013",
    "nume": "Uscator de rufe RTS RAC-DHB8070BKE, Pompa de caldura, 8 kg, Clasa E, Alb",
    "cat": "spalatoare",
-   "pret": 1549.0,
+   "pret": 1.54,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -4404,7 +4404,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/masina-de-spalat-rufe-vase-uscatoare/uscator-de-rufe-rts-rac-dhb8070bke-pompa-de-caldura-8-kg-clasa-e-alb",
    "rac74Id": "4013",
    "rac74Cod": "USCATOR RUFE RTS RAC-DHB8070BKE 8KG",
-   "rac74LastApplied": "e3ad359dde16d458",
+   "rac74LastApplied": "0e70110a86983552",
    "rac74Missing": false
   },
   {
@@ -4471,7 +4471,7 @@
    "id": "r743927",
    "nume": "APARAT DE AER CONDITIONAT MULTI SPLIT HEINNER HACMS-HS249912WH++",
    "cat": "clima",
-   "pret": 4749.0,
+   "pret": 4.74,
    "pretVechi": null,
    "spec": "",
    "putere": null,
@@ -4494,7 +4494,7 @@
    "rac74Url": "https://www.rac74.ro/electrocasnice/aeroterme/aparat-de-aer-conditionat-multi-split-heinner-hacms-hs249912wh",
    "rac74Id": "3927",
    "rac74Cod": "HACMS-HS249912WH++",
-   "rac74LastApplied": "c413515318424083",
+   "rac74LastApplied": "617ac7f5c30af197",
    "rac74Missing": false
   },
   {
@@ -7736,5 +7736,5 @@
    "nota": "Finanțare prin TBI Bank"
   }
  ],
- "_mediaVer": "mxbnd1my"
+ "_mediaVer": "mxbndhih"
 }
