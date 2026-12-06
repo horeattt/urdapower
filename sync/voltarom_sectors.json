@@ -1,0 +1,66 @@
+[
+ {
+  "key": "scutere",
+  "url": "https://www.voltarom.ro/catalog/scutere-electrice-317",
+  "label": "Scutere electrice",
+  "catId": "scutere",
+  "hub": "vehicule",
+  "ico": "scuter"
+ },
+ {
+  "key": "tricicluri",
+  "url": "https://www.voltarom.ro/catalog/triciclete-electrice-adulti-544",
+  "label": "Tricicluri",
+  "catId": "tricicluri",
+  "hub": "vehicule",
+  "ico": "tri"
+ },
+ {
+  "key": "utilitare-remorca",
+  "url": "https://www.voltarom.ro/catalog/triciclete-electrice-cu-remorca-291",
+  "label": "Utilitare (remorcă)",
+  "catId": "utilitare",
+  "hub": "vehicule",
+  "ico": "util"
+ },
+ {
+  "key": "utilitare-cabina",
+  "url": "https://www.voltarom.ro/catalog/triciclete-electrice-cu-cabina-560",
+  "label": "Utilitare (cabină)",
+  "catId": "utilitare",
+  "hub": "vehicule",
+  "ico": "cab"
+ },
+ {
+  "key": "urbane",
+  "url": "https://www.voltarom.ro/catalog/masini-electrice-urbane-547",
+  "label": "Mașini electrice urbane",
+  "catId": "utilitare",
+  "hub": "vehicule",
+  "ico": "util"
+ },
+ {
+  "key": "atv",
+  "url": "https://www.voltarom.ro/catalog/atv-539",
+  "label": "ATV-uri",
+  "catId": "atv",
+  "hub": "vehicule",
+  "ico": "atv"
+ },
+ {
+  "key": "trotinete",
+  "url": "https://www.voltarom.ro/catalog/trotinete-electrice-298",
+  "label": "Trotinete",
+  "catId": "trotinete",
+  "hub": "vehicule",
+  "ico": "scuter"
+ },
+ {
+  "key": "biciclete",
+  "url": "https://www.voltarom.ro/catalog/biciclete-electrice-299",
+  "label": "Biciclete electrice",
+  "catId": "biciclete",
+  "hub": "vehicule",
+  "ico": "scuter"
+ }
+]

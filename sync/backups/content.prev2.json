@@ -5321,36 +5321,6 @@
    "rac74Missing": false
   },
   {
-   "id": "r744658",
-   "nume": "Masina de tuns DSP 70031",
-   "cat": "aparate-de-ras-si-tuns",
-   "pret": 79.99,
-   "pretVechi": null,
-   "spec": "",
-   "putere": null,
-   "autonomie": null,
-   "viteza": null,
-   "faraPermis": false,
-   "activ": true,
-   "exemplu": false,
-   "img": "media/rac74-r744658-0-cf1684ca51.jpg",
-   "imgs": [
-    "media/rac74-r744658-0-cf1684ca51.jpg",
-    "media/rac74-r744658-1-340d1b3bc3.jpg",
-    "media/rac74-r744658-2-9f9ae8d784.jpg"
-   ],
-   "stoc": "in_stoc",
-   "desc": "Aparatul de ras DSP 90051 este conceput pentru a oferi performante constante si puternice, datorita motorului profesional 280, cu o viteza de rotatie de pana la 6300 RPM. Este ideal pentru tunderea parului scurt si conturarea precisa a marginilor, fiind potrivit atat pentru utilizarea acasa, cat si in frizerii.\n Dispune de un design rezistent si o lama ascutita din otel inoxidabil, care asigura o taiere uniforma si fina. Sistemul cu doua baterii ofera o functionare stabila pe durata utilizarii.\n Caracteristici principale:\n - Model: 90051\n - Tip: Aparat profesional de ras si tuns\n - Motor: Motor puternic 280\n - Viteza: 6300 RPM\n - Lama: Otel inoxidabil\n - Timp de incarcare: Aproximativ 8 ore (cu adaptor)\n - Autonomie: Pana la 60 de minute\n - Capacitate baterie: 2 x 600 mAh\n - Piepteni inclusi: 3 mm, 6 mm, 9 mm, 12 mm\n - Design: Constructie practica si ergonomica, confortabila in mana",
-   "dotari": "",
-   "source": "rac74",
-   "rac74Sector": "electrocasnice",
-   "rac74Url": "https://www.rac74.ro/DSP-90051",
-   "rac74Id": "4659",
-   "rac74Cod": "APARAT DE TUNS NAS RAC-70031",
-   "rac74LastApplied": "c4056f0550a470ab",
-   "rac74Missing": false
-  },
-  {
    "id": "r742843",
    "nume": "Aragaz 2 ochiuri, alb",
    "cat": "aragazuri",
@@ -8914,9 +8884,7 @@
    "exemplu": false,
    "img": "media/rac74-r744658-0-3a80daa91a.jpg",
    "imgs": [
-    "media/rac74-r744658-0-3a80daa91a.jpg",
-    "media/rac74-r744658-1-340d1b3bc3.jpg",
-    "media/rac74-r744658-2-9f9ae8d784.jpg"
+    "media/rac74-r744658-0-3a80daa91a.jpg"
    ],
    "stoc": "in_stoc",
    "desc": "Aparat pentru tuns parul din nas si urechi DSP 70031\n Putere: 3W\n Baterie: 1xAA",
@@ -8927,6 +8895,34 @@
    "rac74Id": "4658",
    "rac74Cod": "APARAT DE TUNS NAS RAC-70031",
    "rac74LastApplied": "b70de8986a0f6678",
+   "rac74Missing": false
+  },
+  {
+   "id": "r744659",
+   "nume": "Masina de tuns DSP 70031",
+   "cat": "aparate-de-ras-si-tuns",
+   "pret": 79.99,
+   "pretVechi": null,
+   "spec": "",
+   "putere": null,
+   "autonomie": null,
+   "viteza": null,
+   "faraPermis": false,
+   "activ": true,
+   "exemplu": false,
+   "img": "media/rac74-r744659-0-cf1684ca51.jpg",
+   "imgs": [
+    "media/rac74-r744659-0-cf1684ca51.jpg"
+   ],
+   "stoc": "in_stoc",
+   "desc": "Aparatul de ras DSP 90051 este conceput pentru a oferi performante constante si puternice, datorita motorului profesional 280, cu o viteza de rotatie de pana la 6300 RPM. Este ideal pentru tunderea parului scurt si conturarea precisa a marginilor, fiind potrivit atat pentru utilizarea acasa, cat si in frizerii.\n Dispune de un design rezistent si o lama ascutita din otel inoxidabil, care asigura o taiere uniforma si fina. Sistemul cu doua baterii ofera o functionare stabila pe durata utilizarii.\n Caracteristici principale:\n - Model: 90051\n - Tip: Aparat profesional de ras si tuns\n - Motor: Motor puternic 280\n - Viteza: 6300 RPM\n - Lama: Otel inoxidabil\n - Timp de incarcare: Aproximativ 8 ore (cu adaptor)\n - Autonomie: Pana la 60 de minute\n - Capacitate baterie: 2 x 600 mAh\n - Piepteni inclusi: 3 mm, 6 mm, 9 mm, 12 mm\n - Design: Constructie practica si ergonomica, confortabila in mana",
+   "dotari": "",
+   "source": "rac74",
+   "rac74Sector": "electrocasnice",
+   "rac74Url": "https://www.rac74.ro/DSP-90051",
+   "rac74Id": "4659",
+   "rac74Cod": "APARAT DE TUNS NAS RAC-70031",
+   "rac74LastApplied": "c4056f0550a470ab",
    "rac74Missing": false
   }
  ],

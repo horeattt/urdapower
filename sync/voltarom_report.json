@@ -1,0 +1,91 @@
+{
+ "ok": true,
+ "source": "voltarom",
+ "startedAt": "2026-12-06T13:48:16Z",
+ "dryRun": false,
+ "conflicts": [],
+ "unavailable": [],
+ "notifications": [],
+ "sectors": {
+  "scutere": {
+   "url": "https://www.voltarom.ro/catalog/scutere-electrice-317",
+   "remoteCount": 24,
+   "created": 24,
+   "updated": 0,
+   "conflicts": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "tricicluri": {
+   "url": "https://www.voltarom.ro/catalog/triciclete-electrice-adulti-544",
+   "remoteCount": 20,
+   "created": 20,
+   "updated": 0,
+   "conflicts": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "utilitare-remorca": {
+   "url": "https://www.voltarom.ro/catalog/triciclete-electrice-cu-remorca-291",
+   "remoteCount": 19,
+   "created": 19,
+   "updated": 0,
+   "conflicts": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "utilitare-cabina": {
+   "url": "https://www.voltarom.ro/catalog/triciclete-electrice-cu-cabina-560",
+   "remoteCount": 10,
+   "created": 10,
+   "updated": 0,
+   "conflicts": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "urbane": {
+   "url": "https://www.voltarom.ro/catalog/masini-electrice-urbane-547",
+   "remoteCount": 6,
+   "created": 6,
+   "updated": 0,
+   "conflicts": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "atv": {
+   "url": "https://www.voltarom.ro/catalog/atv-539",
+   "remoteCount": 3,
+   "created": 3,
+   "updated": 0,
+   "conflicts": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "trotinete": {
+   "url": "https://www.voltarom.ro/catalog/trotinete-electrice-298",
+   "remoteCount": 19,
+   "created": 19,
+   "updated": 0,
+   "conflicts": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "biciclete": {
+   "url": "https://www.voltarom.ro/catalog/biciclete-electrice-299",
+   "remoteCount": 24,
+   "created": 24,
+   "updated": 0,
+   "conflicts": 0,
+   "skipped": 0,
+   "missing": 0
+  }
+ },
+ "resolvedConflicts": [],
+ "resolvedMissing": [],
+ "priceFixes": [],
+ "priceErrors": [],
+ "finishedAt": "2026-12-06T13:54:23Z",
+ "productCount": 390,
+ "voltaromCount": 125,
+ "queueAction": "sync_all"
+}

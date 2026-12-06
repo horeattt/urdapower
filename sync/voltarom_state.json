@@ -1,0 +1,44 @@
+{
+ "sectors": {
+  "scutere": {
+   "url": "https://www.voltarom.ro/catalog/scutere-electrice-317",
+   "lastSyncAt": "2026-12-06T13:49:27Z",
+   "remoteCount": 24
+  },
+  "tricicluri": {
+   "url": "https://www.voltarom.ro/catalog/triciclete-electrice-adulti-544",
+   "lastSyncAt": "2026-12-06T13:50:25Z",
+   "remoteCount": 20
+  },
+  "utilitare-remorca": {
+   "url": "https://www.voltarom.ro/catalog/triciclete-electrice-cu-remorca-291",
+   "lastSyncAt": "2026-12-06T13:51:24Z",
+   "remoteCount": 19
+  },
+  "utilitare-cabina": {
+   "url": "https://www.voltarom.ro/catalog/triciclete-electrice-cu-cabina-560",
+   "lastSyncAt": "2026-12-06T13:51:53Z",
+   "remoteCount": 10
+  },
+  "urbane": {
+   "url": "https://www.voltarom.ro/catalog/masini-electrice-urbane-547",
+   "lastSyncAt": "2026-12-06T13:52:11Z",
+   "remoteCount": 6
+  },
+  "atv": {
+   "url": "https://www.voltarom.ro/catalog/atv-539",
+   "lastSyncAt": "2026-12-06T13:52:20Z",
+   "remoteCount": 3
+  },
+  "trotinete": {
+   "url": "https://www.voltarom.ro/catalog/trotinete-electrice-298",
+   "lastSyncAt": "2026-12-06T13:53:16Z",
+   "remoteCount": 19
+  },
+  "biciclete": {
+   "url": "https://www.voltarom.ro/catalog/biciclete-electrice-299",
+   "lastSyncAt": "2026-12-06T13:54:23Z",
+   "remoteCount": 24
+  }
+ }
+}

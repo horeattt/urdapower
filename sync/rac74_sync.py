@@ -25,6 +25,22 @@ ROOT = Path(__file__).resolve().parents[1]
 SYNC = ROOT / "sync"
 CONTENT = ROOT / "content.json"
 MEDIA = ROOT / "media"
+DESC_MAX = 2200
+
+
+def clip_desc(text: str, limit: int = DESC_MAX) -> str:
+    t = (text or "").strip()
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    for sep in ("\n\n", "\n", ". ", ", "):
+        i = cut.rfind(sep)
+        if i > limit * 0.6:
+            cut = cut[: i + len(sep)].rstrip()
+            break
+    return cut.rstrip(" .,;:") + "…"
+
+
 QUEUE = SYNC / "queue.json"
 SECTORS = SYNC / "sectors.json"
 STATE = SYNC / "state.json"
@@ -569,7 +585,7 @@ def scrape_product(
         "rac74Cod": cod,
         "nume": title,
         "pret": pret,
-        "desc": desc,
+        "desc": clip_desc(desc),
         "dotari": "",
         "stoc": stoc,
         "imgsRemote": imgs,
@@ -980,7 +996,17 @@ def merge_sector(
             current = content_hash_product(existing)
             seb_edited = bool(last) and current != last
             rac_changed = (not last) or incoming_hash != last
-            if seb_edited and rac_changed:
+
+            def _norm(s: Any) -> str:
+                return re.sub(r"\s+", " ", str(s or "").strip().lower())
+
+            # Conflict doar dacă Sebi a schimbat numele sau descrierea față de RAC74.
+            # Drift pe hash (poze, truncate desc, preț auto) → update automat, fără banner.
+            meaningful = _norm(existing.get("nume")) != _norm(remote.get("nume")) or _norm(
+                (existing.get("desc") or "")[:800]
+            ) != _norm((remote.get("desc") or "")[:800])
+
+            if seb_edited and rac_changed and meaningful:
                 # conflict: notify, don't overwrite
                 pending_imgs = existing.get("imgs") or []
                 if not dry_run:

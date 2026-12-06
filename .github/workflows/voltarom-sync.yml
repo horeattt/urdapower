@@ -1,0 +1,85 @@
+name: Voltarom vehicles sync
+
+on:
+  schedule:
+    # Near Bucharest midnight (EET 00:00=22:00 UTC, EEST 00:00=21:00 UTC)
+    - cron: "10 21,22 * * *"
+  push:
+    paths:
+      - "sync/voltarom_queue.json"
+  workflow_dispatch:
+    inputs:
+      sectorKey:
+        description: "Optional sector key (scutere, tricicluri, atv, …) — empty = all"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare queue from manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, time
+          from pathlib import Path
+          key = """${{ inputs.sectorKey }}""".strip()
+          q = {
+            "action": "sync_sector" if key else "sync_all",
+            "sectorKey": key,
+            "requestId": hashlib.sha1(f"vt{key}{time.time()}".encode()).hexdigest()[:12],
+            "requestedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "requestedBy": "workflow_dispatch",
+          }
+          Path("sync/voltarom_queue.json").write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+          print(q)
+          PY
+
+      - name: Run Voltarom sync
+        env:
+          VOLTAROM_IGNORE_HOUR: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 sync/voltarom_sync.py --cron
+          else
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path("sync/voltarom_queue.json").read_text(encoding="utf-8"))
+          act=(q.get("action") or "").strip()
+          if act == "verify_prices":
+              pass
+          elif not act:
+              q.update({"action":"sync_all"})
+              Path("sync/voltarom_queue.json").write_text(json.dumps(q,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
+          PY
+            if grep -q '"action": "verify_prices"' sync/voltarom_queue.json 2>/dev/null || grep -q '"action":"verify_prices"' sync/voltarom_queue.json 2>/dev/null; then
+              python3 sync/voltarom_sync.py --verify-prices
+            else
+              python3 sync/voltarom_sync.py
+            fi
+          fi
+
+      - name: Commit sync results
+        run: |
+          git config user.name "urda-voltarom-sync"
+          git config user.email "sync@urdapower.ro"
+          git add content.json media sync || true
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Sync Voltarom vehicles into URDA Power"
+            git push
+          fi

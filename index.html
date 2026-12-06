@@ -687,6 +687,7 @@ const DEFAULTS={
     {id:"scutere",nume:"Scutere electrice",ico:"scuter",hub:"vehicule"},
     {id:"tricicluri",nume:"Tricicluri",ico:"tri",hub:"vehicule"},
     {id:"trotinete",nume:"Trotinete",ico:"scuter",hub:"vehicule"},
+    {id:"biciclete",nume:"Biciclete electrice",ico:"scuter",hub:"vehicule"},
     {id:"utilitare",nume:"Utilitare",ico:"util",hub:"vehicule"},
     {id:"atv",nume:"ATV-uri",ico:"atv",hub:"vehicule"},
     {id:"frigidere",nume:"Frigidere",ico:"electro",hub:"electro"},
@@ -876,7 +877,7 @@ function migrate(d){
   if(!Array.isArray(d.products))d.products=[];
   const cargo=d.cats.find(c=>c.id==="cargo"),cab=d.cats.find(c=>c.id==="cabina");
   if(cargo&&cab){cargo.id="utilitare";cargo.nume="Utilitare";cargo.ico="util";d.cats=d.cats.filter(c=>c.id!=="cabina");d.products.forEach(p=>{if(p.cat==="cargo"||p.cat==="cabina")p.cat="utilitare"})}
-  const HUBS={scutere:"vehicule",tricicluri:"vehicule",trotinete:"vehicule",utilitare:"vehicule",atv:"vehicule",frigidere:"electro",spalatoare:"electro",aragazuri:"electro",cuptoare:"electro",aspiratoare:"electro",tv:"electro",cafea:"electro",microunde:"electro",clima:"electro",plite:"electro"};
+  const HUBS={scutere:"vehicule",tricicluri:"vehicule",trotinete:"vehicule",utilitare:"vehicule",atv:"vehicule",biciclete:"vehicule",frigidere:"electro",spalatoare:"electro",aragazuri:"electro",cuptoare:"electro",aspiratoare:"electro",tv:"electro",cafea:"electro",microunde:"electro",clima:"electro",plite:"electro"};
   const ELECTRO_SUBS=[
     {id:"frigidere",nume:"Frigidere",ico:"electro"},
     {id:"spalatoare",nume:"Mașini de spălat",ico:"electro"},
@@ -892,6 +893,10 @@ function migrate(d){
   if(!d.cats.some(c=>c.id==="trotinete")){
     const i=d.cats.findIndex(c=>c.id==="tricicluri");
     d.cats.splice(i>=0?i+1:d.cats.length,0,{id:"trotinete",nume:"Trotinete",ico:"scuter",hub:"vehicule"});
+  }
+  if(!d.cats.some(c=>c.id==="biciclete")){
+    const i=d.cats.findIndex(c=>c.id==="trotinete");
+    d.cats.splice(i>=0?i+1:d.cats.length,0,{id:"biciclete",nume:"Biciclete electrice",ico:"scuter",hub:"vehicule"});
   }
   ELECTRO_SUBS.forEach(s=>{if(!d.cats.some(c=>c.id===s.id))d.cats.push(Object.assign({hub:"electro"},s))});
   const guessElectro=n=>{
@@ -1709,7 +1714,7 @@ function statsRangeStart(range){
 function adminProductRow(p){
   const i=S.products.findIndex(x=>x.id===p.id);
   return `<div class="row${p.activ===false?" off":""}"><div class="th">${imgSrc(coverOf(p))?`<img src="${esc(imgSrc(coverOf(p)))}" alt="">`:"fără poză"}</div>
-      <div><b>${esc(p.nume)}</b>${p.source==="rac74"?`<span class="tag">RAC74</span>`:""}${p.exemplu?`<span class="tag">exemplu</span>`:""}${disc(p)?`<span class="tag gr">-${disc(p)}%</span>`:""}${p.activ===false?`<span class="tag gy">ascuns</span>`:""}${p.stoc==="indisponibil"?`<span class="tag gy">indisponibil</span>`:""}<small>${esc(catName(p.cat))} · ${(STOC_MAP[p.stoc]||STOC_MAP.in_stoc)[0]} · ${p.pret?lei(p.pret):"preț la cerere"}</small></div>
+      <div><b>${esc(p.nume)}</b>${p.source==="rac74"?`<span class="tag">RAC74</span>`:""}${p.source==="voltarom"?`<span class="tag">Voltarom</span>`:""}${p.exemplu?`<span class="tag">exemplu</span>`:""}${disc(p)?`<span class="tag gr">-${disc(p)}%</span>`:""}${p.activ===false?`<span class="tag gy">ascuns</span>`:""}${p.stoc==="indisponibil"?`<span class="tag gy">indisponibil</span>`:""}<small>${esc(catName(p.cat))} · ${(STOC_MAP[p.stoc]||STOC_MAP.in_stoc)[0]} · ${p.pret?lei(p.pret):"preț la cerere"}</small></div>
       <div class="ra">
         <button class="btn sm ghost" data-act="pview" data-id="${esc(p.id)}">Vezi</button>
         <button class="btn sm ghost" data-act="pedit" data-id="${esc(p.id)}">Editează</button>
@@ -1845,10 +1850,11 @@ function closeModal(){flushProductDwell();$("#modal").classList.remove("on");if(
 /* ============ ADMIN ============ */
 let ADMIN=false;try{ADMIN=sessionStorage.getItem("urda_admin")==="1"}catch(e){}let searchT;
 let SYNC_REPORT=null, SYNC_SECTORS=[], syncBusy=false;
+let VT_REPORT=null, VT_SECTORS=[], vtBusy=false;
 let STAT_RANGE="week";
 let VIEW_T0=null, VIEW_PID=null;
 let TAB="produse";let pendingImg;
-const TABS=[["produse","Produse"],["rac74","Import RAC74"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
+const TABS=[["produse","Produse"],["rac74","Import RAC74"],["vehicule","Vehicule electrice"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
 
 function loginDlg(){
   if(ADMIN){openAdmin();return}
@@ -1953,12 +1959,16 @@ async function closeAdmin(){
 
 async function loadSyncMeta(){
   try{
-    const [r,s]=await Promise.all([
+    const [r,s,vr,vs]=await Promise.all([
       fetch("sync/report.json?v="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null),
-      fetch("sync/sectors.json?v="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null)
+      fetch("sync/sectors.json?v="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null),
+      fetch("sync/voltarom_report.json?v="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null),
+      fetch("sync/voltarom_sectors.json?v="+Date.now(),{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null)
     ]);
     if(r)SYNC_REPORT=r;
     if(Array.isArray(s))SYNC_SECTORS=s;
+    if(vr)VT_REPORT=vr;
+    if(Array.isArray(vs))VT_SECTORS=vs;
   }catch(e){}
   renderSyncBanner();
 }
@@ -1976,10 +1986,16 @@ function renderSyncBanner(){
   const conflicts=(SYNC_REPORT&&SYNC_REPORT.conflicts)||[];
   const miss=(SYNC_REPORT&&SYNC_REPORT.unavailable)||[];
   const dups=(SYNC_REPORT&&SYNC_REPORT.duplicates)||[];
-  if(!notes.length&&!conflicts.length&&!miss.length&&!dups.length){b.classList.remove("on");b.innerHTML="";return}
+  const vtConflicts=(VT_REPORT&&VT_REPORT.conflicts)||[];
+  const vtMiss=(VT_REPORT&&VT_REPORT.unavailable)||[];
+  const racN=conflicts.length+miss.length+dups.length;
+  const vtN=vtConflicts.length+vtMiss.length;
+  if(!notes.length&&!racN&&!vtN){b.classList.remove("on");b.innerHTML="";return}
   b.classList.add("on");
-  const n=conflicts.length+miss.length+dups.length;
-  b.innerHTML=`Import RAC74: ${n?`<b>${n} atenționări</b> — `:""}${conflicts.length?conflicts.length+" conflicte · ":""}${miss.length?miss.length+" indisponibile · ":""}${dups.length?dups.length+" posibile duplicate":""} <button type="button" class="btn sm" data-act="tab" data-id="rac74" style="margin-left:8px">Deschide Import RAC74</button>`;
+  const parts=[];
+  if(racN)parts.push(`Import RAC74: <b>${racN} atenționări</b> <button type="button" class="btn sm" data-act="tab" data-id="rac74" style="margin-left:6px">Deschide</button>`);
+  if(vtN)parts.push(`Vehicule Voltarom: <b>${vtN} atenționări</b> <button type="button" class="btn sm" data-act="tab" data-id="vehicule" style="margin-left:6px">Deschide</button>`);
+  b.innerHTML=parts.join(" · ")||"Sync OK";
 }
 async function enqueueRac74(payload){
   if(syncBusy){toast("Sync deja în curs…");return}
@@ -2004,9 +2020,32 @@ async function enqueueRac74(payload){
 function rac74Decision(productId,choice){
   enqueueRac74({action:"apply_decisions",decisions:[{productId,choice}],then:""});
 }
+async function enqueueVoltarom(payload){
+  if(vtBusy){toast("Sync Voltarom deja în curs…");return}
+  const token=getGhToken();
+  if(!token){toast("Publicarea nu e activă pe acest dispozitiv — intră în admin ca de obicei.");return}
+  vtBusy=true;
+  try{
+    const body=Object.assign({
+      requestId:Date.now().toString(36),
+      requestedAt:new Date().toISOString(),
+      requestedBy:"admin"
+    },payload||{});
+    const json=JSON.stringify(body,null,1);
+    const b64=btoa(unescape(encodeURIComponent(json)));
+    const put=await putGithubFile("sync/voltarom_queue.json", b64, "Cerere sync Voltarom din admin URDA", token);
+    if(!put.ok){toast(put.err||"Nu am putut trimite cererea de sync Voltarom");return}
+    toast("Cerere trimisă — sync Voltarom pe GitHub (1–10 min). Reîncarcă tab-ul Vehicule electrice după.");
+    setTimeout(()=>loadSyncMeta(),8000);
+  }catch(e){toast("Eroare la cererea de sync Voltarom")}
+  finally{vtBusy=false}
+}
+function voltaromDecision(productId,choice){
+  enqueueVoltarom({action:"apply_decisions",decisions:[{productId,choice}],then:""});
+}
 function renderAdmin(){
   renderSyncBanner();
-  const unread=inbox().filter(m=>!m.read).length;const syncN=((SYNC_REPORT&&SYNC_REPORT.conflicts)||[]).length+((SYNC_REPORT&&SYNC_REPORT.unavailable)||[]).length+((SYNC_REPORT&&SYNC_REPORT.duplicates)||[]).length;$("#atabs").innerHTML=TABS.map(t=>`<button role="tab" data-act="tab" data-id="${t[0]}" aria-selected="${TAB===t[0]}">${t[1]}${t[0]==="mesaje"&&unread?" ("+unread+")":""}${t[0]==="rac74"&&syncN?" ("+syncN+")":""}</button>`).join("");
+  const unread=inbox().filter(m=>!m.read).length;const syncN=((SYNC_REPORT&&SYNC_REPORT.conflicts)||[]).length+((SYNC_REPORT&&SYNC_REPORT.unavailable)||[]).length+((SYNC_REPORT&&SYNC_REPORT.duplicates)||[]).length;const vtN=((VT_REPORT&&VT_REPORT.conflicts)||[]).length+((VT_REPORT&&VT_REPORT.unavailable)||[]).length;$("#atabs").innerHTML=TABS.map(t=>`<button role="tab" data-act="tab" data-id="${t[0]}" aria-selected="${TAB===t[0]}">${t[1]}${t[0]==="mesaje"&&unread?" ("+unread+")":""}${t[0]==="rac74"&&syncN?" ("+syncN+")":""}${t[0]==="vehicule"&&vtN?" ("+vtN+")":""}</button>`).join("");
   const B=$("#abody");
   let saveCls="ok",saveTxt="Totul e publicat pe www.urdapower.ro — inclusiv pe linkul partajat.";
   let saveExtra="";
@@ -2031,6 +2070,7 @@ function renderAdmin(){
         <div class="stat"><b>${all.filter(p=>p.activ!==false).length}</b><span>vizibile</span></div>
         <div class="stat"><b>${all.filter(p=>p.activ===false).length}</b><span>ascunse</span></div>
         <div class="stat"><b>${all.filter(p=>p.source==="rac74").length}</b><span>din RAC74</span></div>
+        <div class="stat"><b>${all.filter(p=>p.source==="voltarom").length}</b><span>din Voltarom</span></div>
       </div>`+adminProductsByCategoryHtml(all,"Nu ai niciun produs. Adaugă primul produs.");
   }
   else if(TAB==="rac74"){
@@ -2102,7 +2142,79 @@ function renderAdmin(){
       </div>
       <div class="ahead" style="margin-top:18px"><h3>Produse importate RAC74</h3><small class="mut">Doar cele cu sursa RAC74 · Vezi / Editează / Ascunde / Șterge</small></div>
       ${adminProductsByCategoryHtml((S.products||[]).filter(p=>p.source==="rac74"),"Niciun produs importat din RAC74 încă.")}`;
-    loadSyncMeta().then(()=>{ if(TAB==="rac74"){ /* keep */ }});
+  }
+  else if(TAB==="vehicule"){
+    const rep=VT_REPORT||{};
+    const sectors=VT_SECTORS.length?VT_SECTORS:[
+      {key:"scutere",url:"https://www.voltarom.ro/catalog/scutere-electrice-317",label:"Scutere electrice"},
+      {key:"tricicluri",url:"https://www.voltarom.ro/catalog/triciclete-electrice-adulti-544",label:"Tricicluri"}
+    ];
+    const conflicts=rep.conflicts||[];
+    const miss=rep.unavailable||[];
+    const dups=rep.duplicates||[];
+    const notes=rep.notifications||[];
+    const secStats=rep.sectors||{};
+    B.innerHTML=`<div class="ahead"><h3>Vehicule electrice</h3><button class="btn sm ghost" data-act="vtreload">Reîncarcă status</button></div>
+      <div class="panel">
+        <p style="margin-top:0;line-height:1.5">Sincronizează produse de pe <b>voltarom.ro</b> în hub-ul Vehicule URDA (poză, descriere, cod, preț) — pe clase: scutere, tricicluri, utilitare, ATV, trotinete, biciclete. Designul site-ului nu se schimbă. Update zilnic la 00:00 (Europa/București) + refresh manual aici.</p>
+        <p class="note">Ultima rulare: ${esc(rep.finishedAt||rep.message||"—")}${rep.dryRun?" (dry-run)":""}</p>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Sectoare</h3>
+        ${sectors.map(s=>{
+          const st=secStats[s.key]||{};
+          return `<div class="arow plain">
+            <div class="abody"><b>${esc(s.label||s.key)}</b><small>${esc(s.url||"")}</small>
+            <small>${st.remoteCount!=null?`remote ${st.remoteCount} · +${st.created||0} noi · ${st.updated||0} update · ${st.conflicts||0} conflicte · ${st.missing||0} lipsă`:""}</small></div>
+            <div class="ara"><button class="btn sm" data-act="vtrefresh" data-id="${esc(s.key)}" data-url="${esc(s.url||"")}">Refresh</button></div>
+          </div>`;
+        }).join("")}
+        <div class="fld" style="margin-top:12px"><label for="vtUrl">Adaugă / importă alt sector (link voltarom)</label>
+          <input class="inp" id="vtUrl" placeholder="https://www.voltarom.ro/catalog/…">
+          <div class="cta" style="margin-top:8px"><button class="btn" type="button" data-act="vtimporturl">Importă sector</button></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Conflicte (editat pe URDA + schimbat pe Voltarom)</h3>
+        ${conflicts.length?conflicts.map(c=>{
+          const p=(S.products||[]).find(x=>x.id===c.id);
+          const src=p?imgSrc(coverOf(p)):"";
+          const pendingImg=p&&p.voltaromPending?imgSrc((p.voltaromPending.img)||((p.voltaromPending.imgs||[])[0]||"")):"";
+          const thumb=src||pendingImg;
+          return `<div class="arow">
+          <div class="ath">${thumb?`<img src="${esc(thumb)}" alt="">`:"fără poză"}</div>
+          <div class="abody"><b>${esc(c.nume||(p&&p.nume)||c.id||"")}</b><small>${esc(c.message||"")}</small>${p&&p.pret!=null?`<small>${lei(p.pret)}${p.voltaromPending&&p.voltaromPending.pret!=null&&Number(p.voltaromPending.pret)!==Number(p.pret)?` → Voltarom ${lei(p.voltaromPending.pret)}`:""}</small>`:""}</div>
+          <div class="ara">
+            <button class="btn sm ghost" data-act="vtkeep" data-id="${esc(c.id||"")}">Păstrează editarea</button>
+            <button class="btn sm" data-act="vttake" data-id="${esc(c.id||"")}">Ia din Voltarom</button>
+          </div>
+        </div>`;
+        }).join(""):`<p class="mut">Niciun conflict.</p>`}
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Indisponibile momentan (lipsă pe Voltarom)</h3>
+        ${miss.length?miss.map(c=>{
+          const p=(S.products||[]).find(x=>x.id===c.id);
+          const src=p?imgSrc(coverOf(p)):"";
+          return `<div class="arow">
+          <div class="ath">${src?`<img src="${esc(src)}" alt="">`:"fără poză"}</div>
+          <div class="abody"><b>${esc(c.nume||(p&&p.nume)||c.id||"")}</b><small>${esc(c.voltaromUrl||"")}</small></div>
+          <div class="ara">
+            <button class="btn sm ghost" data-act="vthide" data-id="${esc(c.id||"")}">Ascunde</button>
+            <button class="btn sm danger" data-act="vtdel" data-id="${esc(c.id||"")}">Șterge</button>
+            <button class="btn sm" data-act="vtkeepvis" data-id="${esc(c.id||"")}">Lasă pe site</button>
+          </div>
+        </div>`;
+        }).join(""):`<p class="mut">Niciun produs indisponibil.</p>`}
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Duplicate / verificări</h3>
+        ${dups.length?`<ul>${dups.map(d=>`<li>Duplicat ${esc(d.type||"")}: ${(d.ids||[]).map(esc).join(", ")}</li>`).join("")}</ul>`:`<p class="mut">Niciun duplicat detectat.</p>`}
+        ${(rep.verifyIssues||[]).length?`<ul>${(rep.verifyIssues||[]).map(v=>`<li>${esc(v.id||"")}: ${esc(v.err||"")}</li>`).join("")}</ul>`:""}
+        ${notes.length?`<details style="margin-top:8px"><summary>Toate notificările (${notes.length})</summary><ul>${notes.map(n=>`<li>${esc(n.text||"")}</li>`).join("")}</ul></details>`:""}
+      </div>
+      <div class="ahead" style="margin-top:18px"><h3>Produse importate Voltarom</h3><small class="mut">Doar cele cu sursa Voltarom · Vezi / Editează / Ascunde / Șterge</small></div>
+      ${adminProductsByCategoryHtml((S.products||[]).filter(p=>p.source==="voltarom"),"Niciun produs importat din Voltarom încă.")}`;
   }
   else if(TAB==="postari"){
     B.innerHTML=`<div class="ahead"><h3>Postări și promoții</h3><button class="btn sm" data-act="nnew">+ Adaugă postare</button></div>`+
@@ -2318,7 +2430,7 @@ document.addEventListener("click",e=>{
   else if(a==="closeadmin")closeAdmin();
   else if(a==="forcepub"){pendingSaveMsg="Publicare";publishSite()}
   else if(a==="logout"){setAdmin(false);closeAdmin();toast("Te-ai deconectat")}
-  else if(a==="tab"){TAB=id;renderAdmin()}
+  else if(a==="tab"){TAB=id;renderAdmin();if(id==="rac74"||id==="vehicule")loadSyncMeta().then(()=>{if(TAB===id)renderAdmin()})}
   else if(a==="pview"){openProd(id)}
   else if(a==="statrange"){STAT_RANGE=id||"week";if(ADMIN)renderAdmin()}
   else if(a==="pnew")prodForm();
@@ -2361,6 +2473,14 @@ document.addEventListener("click",e=>{
   else if(a==="synchide"){rac74Decision(id,"hide")}
   else if(a==="syncdel"){if(confirm("Ștergi definitiv produsul din URDA?"))rac74Decision(id,"delete")}
   else if(a==="synckeepvis"){rac74Decision(id,"keep_visible")}
+  else if(a==="vtreload"){loadSyncMeta().then(()=>{toast("Status Voltarom reîncărcat");if(ADMIN)renderAdmin()})}
+  else if(a==="vtrefresh"){enqueueVoltarom({action:"sync_sector",sectorKey:id||"scutere",url:el.getAttribute("data-url")||""})}
+  else if(a==="vtimporturl"){const url=($("#vtUrl")&&$("#vtUrl").value||"").trim();if(!/^https?:\/\/www\.voltarom\.ro\//i.test(url)){toast("Lipește un link valid www.voltarom.ro/…");return}enqueueVoltarom({action:"sync_sector",url})}
+  else if(a==="vtkeep"){voltaromDecision(id,"keep_local")}
+  else if(a==="vttake"){voltaromDecision(id,"take_voltarom")}
+  else if(a==="vthide"){voltaromDecision(id,"hide")}
+  else if(a==="vtdel"){if(confirm("Ștergi definitiv produsul din URDA?"))voltaromDecision(id,"delete")}
+  else if(a==="vtkeepvis"){voltaromDecision(id,"keep_visible")}
   else if(a==="savetoken"){setGhToken(($("#ghTok")&&$("#ghTok").value||"").trim());toast("Token salvat");renderAdmin()}
   else if(a==="publish")publishSite()
   else if(a==="dlcontent"){downloadContentJson(pubSnapshot(S));toast("Am descărcat content.json")}
