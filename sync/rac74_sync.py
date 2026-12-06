@@ -1065,6 +1065,24 @@ def run(
         if isinstance(site["texts"], dict):
             site["texts"]["_ping"] = datetime.now(timezone.utc).strftime("%y%m%d%H%M%S")
         save_json(CONTENT, site)
+        # Keep a verified good snapshot for restore (local project + git)
+        try:
+            nprod = len(site.get("products") or [])
+            if nprod >= 200:
+                good = BACKUP_DIR / "content.good.json"
+                BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+                good.write_text(json.dumps(site, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                (BACKUP_DIR / "content.good.meta.json").write_text(
+                    json.dumps(
+                        {"savedAt": now_iso(), "productCount": nprod, "source": "rac74_sync"},
+                        ensure_ascii=False,
+                        indent=1,
+                    )
+                    + "\n",
+                    encoding="utf-8",
+                )
+        except Exception as e:  # noqa: BLE001
+            print("good snapshot skip", e)
         save_json(SECTORS, sectors)
         save_json(STATE, state)
         save_json(REPORT, report)

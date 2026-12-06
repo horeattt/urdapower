@@ -33,25 +33,35 @@ jobs:
           if cur >= 200:
               print("catalog ok")
               raise SystemExit(0)
-          # find a recent good content.json from history
-          shas = subprocess.check_output(["git","log","--format=%H","-n","8","--","content.json"], text=True).split()
+          from pathlib import Path
           restored = None
-          for sha in shas[1:]:
-              try:
-                  raw = subprocess.check_output(["git","show",f"{sha}:content.json"])
-                  data = json.loads(raw)
-                  n = len(data.get("products") or [])
-                  print("candidate", sha[:7], n)
-                  if n >= 200:
-                      open("content.json","wb").write(raw if raw.endswith(b"\n") else raw+b"\n")
-                      restored = (sha, n)
-                      break
-              except Exception as e:
-                  print("skip", sha[:7], e)
+          good = Path("sync/backups/content.good.json")
+          if good.exists():
+              data = json.loads(good.read_text(encoding="utf-8"))
+              n = len(data.get("products") or [])
+              print("good snapshot products", n)
+              if n >= 200:
+                  Path("content.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                  restored = ("content.good.json", n)
+          if not restored:
+              # find a recent good content.json from history
+              shas = subprocess.check_output(["git","log","--format=%H","-n","8","--","content.json"], text=True).split()
+              for sha in shas[1:]:
+                  try:
+                      raw = subprocess.check_output(["git","show",f"{sha}:content.json"])
+                      data = json.loads(raw)
+                      n = len(data.get("products") or [])
+                      print("candidate", sha[:7], n)
+                      if n >= 200:
+                          open("content.json","wb").write(raw if raw.endswith(b"\n") else raw+b"\n")
+                          restored = (sha, n)
+                          break
+                  except Exception as e:
+                      print("skip", sha[:7], e)
           if not restored:
               print("no good historical catalog found")
               raise SystemExit(1)
-          print("restoring from", restored[0][:7], "products", restored[1])
+          print("restoring from", restored[0], "products", restored[1])
           PY
           git config user.name "urda-catalog-guard"
           git config user.email "guard@urdapower.ro"

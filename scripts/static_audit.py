@@ -109,6 +109,7 @@ def check_index_markers() -> None:
         "fetchGithubContentJson",
         "PUBLICARE BLOCATĂ",
         "NICIODATĂ auto-publish",
+        "rate e ARRAY",
     ]
     if "if(ADMIN&&HAS_UNPUBLISHED&&hasPublishToken()" in html and "queuePublish()" in html[html.find("(async function boot"): html.find("(async function boot")+800]:
         fail("boot încă apelează queuePublish (interzis)")

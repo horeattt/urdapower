@@ -22,6 +22,14 @@ Verifică:
 
 - `content.json` (minim 200 produse, import RAC74, fără prețuri absurde pe electrocasnice mari)
 - markere critice în `index.html` + sintaxă JS
-- smoke test în Chrome: hub-uri, Filtre, DETALII, navigare, fără erori JS
+- smoke test în Chrome: hub-uri, Filtre, DETALII, Rate, navigare, fără erori JS
 
 Dacă auditul eșuează → **nu face push** pe `main`.
+
+La audit OK se salvează automat ultima versiune bună în:
+
+- `content.json` (live / GitHub)
+- `sync/backups/content.good.json` (copie de siguranță în proiect)
+- `sync/backups/content.prev.json` + `content.prev2.json` (istoric sync)
+
+Dacă catalogul scade sub 200 produse, workflow-ul `guard-catalog` îl restaurează din `content.good.json`.

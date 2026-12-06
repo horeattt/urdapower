@@ -22,6 +22,8 @@ fi
 
 node scripts/browser_audit.mjs
 
+python3 scripts/save_good_version.py
+
 echo "========================================"
 echo " ALL AUDITS PASSED — safe to publish"
 echo "========================================"

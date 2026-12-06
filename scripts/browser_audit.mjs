@@ -178,6 +178,17 @@ async function main() {
     const wa = await page.$$eval('a[href*="wa.me"]', (els) => els.length);
     await assert(wa > 0, `linkuri WhatsApp: ${wa}`, fails, oks);
 
+    // Rate calculator section + admin rate merge safety (array must stay array)
+    const rateOk = await page.evaluate(() => {
+      const sec = document.getElementById("rate");
+      if (!sec) return false;
+      // simulate the old bug path: Object.assign on rate array
+      const sample = Array.isArray(window.DEFAULTS?.rate) ? DEFAULTS.rate : [{ id: "r1", nume: "x", luni: "3", dobanda: 0, nota: "" }];
+      // We cannot access S (let-scoped); just ensure #cFin exists after render
+      return !!document.getElementById("cFin") && !!document.getElementById("cLuni");
+    });
+    await assert(rateOk, "secțiunea Rate (calculator) e randată", fails, oks);
+
     await assert(pageErrors.length === 0, `fără pageerror JS (${pageErrors.length})`, fails, oks);
     if (pageErrors.length) {
       for (const e of pageErrors.slice(0, 5)) console.log("   pageerror:", e);

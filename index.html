@@ -841,7 +841,7 @@ function normalizeSite(d){
   d.cats=d.cats&&d.cats.length?d.cats:clone(DEFAULTS.cats);
   d.posts=Array.isArray(d.posts)?d.posts:[];
   d.blog=Array.isArray(d.blog)?d.blog:clone(DEFAULTS.blog||[]);
-  d.rate=d.rate&&d.rate.length?d.rate:clone(DEFAULTS.rate);
+  d.rate=Array.isArray(d.rate)&&d.rate.length?d.rate:clone(DEFAULTS.rate);
   if(d.texts){delete d.texts.githubToken;delete d.texts.ghToken}
   migrate(d);
   return d;
@@ -1564,11 +1564,12 @@ function showCmp(){
 
 /* ---- calculator rate ---- */
 const lunile=o=>String(o.luni||"").split(",").map(x=>parseInt(x,10)).filter(n=>n>0);
-function bestZero(){let b=null;S.rate.forEach(o=>{if(o.dobanda===0)lunile(o).forEach(n=>{if(!b||n>b.n)b={n,nume:o.nume}})});return b}
+function bestZero(){let b=null;(Array.isArray(S.rate)?S.rate:[]).forEach(o=>{if(o.dobanda===0)lunile(o).forEach(n=>{if(!b||n>b.n)b={n,nume:o.nume}})});return b}
 function renderCalc(){
   const ps=visibleProducts().filter(p=>p.pret);const sel=$("#cProd");const prev=sel.value;
   sel.innerHTML=ps.map(p=>`<option value="${esc(p.id)}">${esc(p.nume)} — ${lei(p.pret)}</option>`).join("")+`<option value="">Altă sumă…</option>`;
   if(ps.some(p=>p.id===prev))sel.value=prev;
+  if(!Array.isArray(S.rate))S.rate=clone(DEFAULTS.rate);
   const fin=$("#cFin");const pf=fin.value;fin.innerHTML=S.rate.map(o=>`<option value="${esc(o.id)}">${esc(o.nume)}</option>`).join("");if(S.rate.some(o=>o.id===pf))fin.value=pf;
   $("#banks").innerHTML=S.rate.map(o=>`<div class="bank"><b>${esc(o.nume)}</b><span>${esc(o.nota||"")}</span></div>`).join("");
   syncPrice();syncLuni();calc();
@@ -1820,7 +1821,8 @@ function mergeDraftOntoRemote(remote, draft){
   if(draft.texts&&typeof draft.texts==="object")base.texts=Object.assign({}, base.texts||{}, draft.texts);
   if(Array.isArray(draft.posts))base.posts=draft.posts;
   if(Array.isArray(draft.blog))base.blog=draft.blog;
-  if(draft.rate&&typeof draft.rate==="object")base.rate=Object.assign({}, base.rate||{}, draft.rate);
+  /* rate e ARRAY — Object.assign pe array îl strica și tab-ul Rate din Admin crapă */
+  if(Array.isArray(draft.rate)&&draft.rate.length)base.rate=draft.rate.map(o=>Object.assign({},o));
   const draftById={};(draft.products||[]).forEach(p=>{if(p&&p.id)draftById[p.id]=p});
   const remoteById={};(base.products||[]).forEach(p=>{remoteById[p.id]=p});
   (base.products||[]).forEach((rp,idx)=>{
@@ -1842,7 +1844,7 @@ function mergeDraftOntoRemote(remote, draft){
   });
   const catIds=new Set((base.cats||[]).map(c=>c.id));
   (draft.cats||[]).forEach(c=>{if(c&&c.id&&!catIds.has(c.id)){base.cats.push(c);catIds.add(c.id)}});
-  return base;
+  return normalizeSite(base);
 }
 function draftWouldWipeRemote(draft, remote){
   if(!draft||!remote)return false;
@@ -2070,9 +2072,11 @@ function renderAdmin(){
       <p class="note">O categorie poate fi ștearsă doar dacă nu mai are produse.</p></form>`;
   }
   else if(TAB==="rate"){
+    if(!Array.isArray(S.rate))S.rate=clone(DEFAULTS.rate);
+    const rates=S.rate;
     B.innerHTML=`<div class="ahead"><h3>Opțiuni de plată în rate</h3></div><form id="rateF" class="panel">
       <p class="hint" style="margin-top:0">Numărul de rate: valori separate prin virgulă (ex. 12,24,36). Dobânda anuală: 0 pentru rate fără dobândă; lasă gol dacă dobânda o comunică banca, iar calculatorul va afișa doar rata fără dobândă, cu mențiune.</p>
-      ${S.rate.map((o,i)=>`<div class="f2" style="border-top:1px solid var(--line);padding-top:12px"><div class="fld"><label>Finanțator</label><input class="inp" name="nume${i}" value="${esc(o.nume)}"></div><div class="fld"><label>Mențiune afișată</label><input class="inp" name="nota${i}" value="${esc(o.nota)}"></div><div class="fld"><label>Număr de rate</label><input class="inp" name="luni${i}" value="${esc(o.luni)}"></div><div class="fld"><label>Dobândă anuală (%)</label><div class="frow"><input class="inp" name="dob${i}" value="${o.dobanda===null||o.dobanda===undefined?"":esc(o.dobanda)}" inputmode="decimal"><button type="button" class="btn sm danger" data-act="rdel" data-i="${i}">Șterge</button></div></div></div>`).join("")}
+      ${rates.map((o,i)=>`<div class="f2" style="border-top:1px solid var(--line);padding-top:12px"><div class="fld"><label>Finanțator</label><input class="inp" name="nume${i}" value="${esc(o.nume)}"></div><div class="fld"><label>Mențiune afișată</label><input class="inp" name="nota${i}" value="${esc(o.nota)}"></div><div class="fld"><label>Număr de rate</label><input class="inp" name="luni${i}" value="${esc(o.luni)}"></div><div class="fld"><label>Dobândă anuală (%)</label><div class="frow"><input class="inp" name="dob${i}" value="${o.dobanda===null||o.dobanda===undefined?"":esc(o.dobanda)}" inputmode="decimal"><button type="button" class="btn sm danger" data-act="rdel" data-i="${i}">Șterge</button></div></div></div>`).join("")}
       <div class="cta" style="margin-top:8px"><button class="btn">Salvează ratele</button><button type="button" class="btn ghost" data-act="rnew">+ Finanțator nou</button></div></form>`;
   }
   else if(TAB==="blog"){
@@ -2284,8 +2288,8 @@ document.addEventListener("click",e=>{
   else if(a==="loaddraft"){const d=loadDraft();if(!d){toast("Nu există draft local");return}S=LAST_REMOTE?mergeDraftOntoRemote(LAST_REMOTE,d):d;HAS_UNPUBLISHED=true;pendingSaveMsg="Draft încărcat";toast("Draft încărcat în Admin — apasă Salvează ca să publici");renderAdmin();renderSite()}
   else if(a==="cnew"){S.cats.push({id:uid("c"),nume:"Categorie nouă",ico:"alt",hub:"vehicule"});save(false);renderAdmin()}
   else if(a==="cdel"){if(S.products.some(p=>p.cat===id)){toast("Mută sau șterge întâi produsele din această categorie");return}S.cats=S.cats.filter(c=>c.id!==id);save("Categorie ștearsă");renderAdmin()}
-  else if(a==="rnew"){S.rate.push({id:uid("r"),nume:"Finanțator nou",luni:"12",dobanda:null,nota:""});save(false);renderAdmin()}
-  else if(a==="rdel"){S.rate.splice(+el.dataset.i,1);save("Șters");renderAdmin()}
+  else if(a==="rnew"){if(!Array.isArray(S.rate))S.rate=clone(DEFAULTS.rate);S.rate.push({id:uid("r"),nume:"Finanțator nou",luni:"12",dobanda:null,nota:""});save(false);renderAdmin()}
+  else if(a==="rdel"){if(!Array.isArray(S.rate))S.rate=clone(DEFAULTS.rate);S.rate.splice(+el.dataset.i,1);save("Șters");renderAdmin()}
   else if(a==="export"){const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const u=URL.createObjectURL(b);const l=document.createElement("a");l.href=u;l.download="urda-site-date.json";l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
   else if(a==="reset"){if(el.dataset.sure){S=normalizeSite(clone(DEFAULTS));save("Conținutul inițial a fost restaurat");renderAdmin()}else{el.dataset.sure=1;el.textContent="Sigur? Se pierd modificările";setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent="Revino la conținutul inițial"}},3500)}}
 });
@@ -2366,7 +2370,7 @@ document.addEventListener("submit",e=>{
     save("Texte salvate");renderSite();
   }
   else if(f.id==="catF"){S.cats.forEach((c,i)=>{c.nume=(d["n"+i]||c.nume).trim();c.ico=d["i"+i]||c.ico;c.hub=d["h"+i]||c.hub||"vehicule"});save("Categorii salvate");renderAdmin()}
-  else if(f.id==="rateF"){S.rate.forEach((o,i)=>{o.nume=d["nume"+i].trim();o.nota=d["nota"+i].trim();o.luni=d["luni"+i].replace(/[^\d,]/g,"");o.dobanda=numOrNull(d["dob"+i])});save("Rate salvate");renderAdmin()}
+  else if(f.id==="rateF"){if(!Array.isArray(S.rate))S.rate=clone(DEFAULTS.rate);S.rate.forEach((o,i)=>{o.nume=(d["nume"+i]||"").trim();o.nota=(d["nota"+i]||"").trim();o.luni=String(d["luni"+i]||"").replace(/[^\d,]/g,"");o.dobanda=numOrNull(d["dob"+i])});save("Rate salvate");renderAdmin()}
 });
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("#modal").classList.contains("on"))closeModal();else setMenu(false)});
 window.addEventListener("resize",()=>{if(window.innerWidth>=900)setMenu(false)});
