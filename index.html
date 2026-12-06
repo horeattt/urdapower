@@ -1449,7 +1449,7 @@ function openProd(id){
     const rp=(LAST_REMOTE.products||[]).find(x=>x.id===id);
     if(rp&&prodImgs(rp).length){p=Object.assign({},p,{imgs:prodImgs(rp).slice(),img:prodImgs(rp)[0]||""})}
   }
-  track("view",{id:p.id,name:p.nume});
+  markProductView(p);
   try{history.replaceState(null,"",prodShareUrl(p))}catch(e){}
   const dot=(p.dotari||"").split("\n").map(s=>s.trim()).filter(Boolean);
   const rows=[["Categorie",catName(p.cat)],["Putere motor",p.putere?num(p.putere)+" W":""],["Autonomie",p.autonomie?"până la "+p.autonomie+" km":""],["Viteză maximă",p.viteza?p.viteza+" km/h":""],["Permis de conducere",p.faraPermis?"Nu este necesar":""]].filter(r=>r[1]);
