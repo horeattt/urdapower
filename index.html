@@ -342,12 +342,16 @@ footer a:hover{color:var(--accent)}
 .row > div:not(.th):not(.ra){min-width:0}
 .row .ra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;grid-column:1 / -1}
 .row.off{opacity:.55}
-/* Admin action rows (conflicte / sync) — fără coloana de thumbnail */
-.arow{display:flex;flex-direction:column;gap:10px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
-.arow .abody{min-width:0;flex:1 1 auto}
+/* Admin action rows: poză + text + butoane (ca lista de produse) */
+.arow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.arow .ath{width:72px;height:72px;border-radius:10px;background:#f3f6f1;overflow:hidden;display:grid;place-items:center;color:#7a8a80;font-size:11px;flex:0 0 auto}
+.arow .ath img{width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
+.arow .abody{min-width:0;grid-column:2;align-self:center}
 .arow .abody b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
 .arow .abody small{display:block;color:var(--mut);margin-top:4px;line-height:1.4;overflow-wrap:anywhere}
-.arow .ara{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.arow .ara{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1 / -1}
+.arow.plain{grid-template-columns:minmax(0,1fr)}
+.arow.plain .abody{grid-column:1}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-left:6px;background:var(--warn);color:#241a00;vertical-align:middle}
 .tag.gr{background:var(--gd);color:#eaffd2}
 .tag.gy{background:#2b332e;color:#b7c2b9}
@@ -414,8 +418,11 @@ footer a:hover{color:var(--accent)}
   .fgrid{grid-template-columns:1.2fr 1fr 1fr;gap:28px}
   .row{grid-template-columns:64px minmax(0,1fr) auto}
   .row .ra{grid-column:auto;justify-content:flex-end}
-  .arow{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
-  .arow .ara{flex:0 0 auto;justify-content:flex-end}
+  .arow{grid-template-columns:80px minmax(0,1fr) auto;align-items:center}
+  .arow .ath{width:80px;height:80px}
+  .arow .abody{grid-column:auto}
+  .arow .ara{grid-column:auto;justify-content:flex-end;flex:0 0 auto}
+  .arow.plain{grid-template-columns:minmax(0,1fr) auto}
   .filters .frow .inp{flex:1 1 200px;width:auto}
   .filters select.inp{flex:0 1 220px}
   .filters .tog{flex:0 0 auto;background:none;border:0;padding:0;border-radius:0}
@@ -2006,7 +2013,7 @@ function renderAdmin(){
         <h3 style="margin-top:0">Sectoare</h3>
         ${sectors.map(s=>{
           const st=secStats[s.key]||{};
-          return `<div class="arow">
+          return `<div class="arow plain">
             <div class="abody"><b>${esc(s.label||s.key)}</b><small>${esc(s.url||"")}</small>
             <small>${st.remoteCount!=null?`remote ${st.remoteCount} · +${st.created||0} noi · ${st.updated||0} update · ${st.conflicts||0} conflicte · ${st.missing||0} lipsă`:""}</small></div>
             <div class="ara"><button class="btn sm" data-act="syncrefresh" data-id="${esc(s.key)}" data-url="${esc(s.url||"")}">Refresh</button></div>
@@ -2019,24 +2026,36 @@ function renderAdmin(){
       </div>
       <div class="panel" style="margin-top:12px">
         <h3 style="margin-top:0">Conflicte (editat pe URDA + schimbat pe rac74)</h3>
-        ${conflicts.length?conflicts.map(c=>`<div class="arow">
-          <div class="abody"><b>${esc(c.nume||c.id||"")}</b><small>${esc(c.message||"")}</small></div>
+        ${conflicts.length?conflicts.map(c=>{
+          const p=(S.products||[]).find(x=>x.id===c.id);
+          const src=p?imgSrc(coverOf(p)):"";
+          const pendingImg=p&&p.rac74Pending?imgSrc((p.rac74Pending.img)||((p.rac74Pending.imgs||[])[0]||"")):"";
+          const thumb=src||pendingImg;
+          return `<div class="arow">
+          <div class="ath">${thumb?`<img src="${esc(thumb)}" alt="">`:"fără poză"}</div>
+          <div class="abody"><b>${esc(c.nume||(p&&p.nume)||c.id||"")}</b><small>${esc(c.message||"")}</small>${p&&p.pret!=null?`<small>${lei(p.pret)}${p.rac74Pending&&p.rac74Pending.pret!=null&&Number(p.rac74Pending.pret)!==Number(p.pret)?` → RAC74 ${lei(p.rac74Pending.pret)}`:""}</small>`:""}</div>
           <div class="ara">
             <button class="btn sm ghost" data-act="synckeep" data-id="${esc(c.id||"")}">Păstrează editarea</button>
             <button class="btn sm" data-act="synctakerac" data-id="${esc(c.id||"")}">Ia din rac74</button>
           </div>
-        </div>`).join(""):`<p class="mut">Niciun conflict.</p>`}
+        </div>`;
+        }).join(""):`<p class="mut">Niciun conflict.</p>`}
       </div>
       <div class="panel" style="margin-top:12px">
         <h3 style="margin-top:0">Indisponibile momentan (lipsă pe rac74)</h3>
-        ${miss.length?miss.map(c=>`<div class="arow">
-          <div class="abody"><b>${esc(c.nume||c.id||"")}</b><small>${esc(c.rac74Url||"")}</small></div>
+        ${miss.length?miss.map(c=>{
+          const p=(S.products||[]).find(x=>x.id===c.id);
+          const src=p?imgSrc(coverOf(p)):"";
+          return `<div class="arow">
+          <div class="ath">${src?`<img src="${esc(src)}" alt="">`:"fără poză"}</div>
+          <div class="abody"><b>${esc(c.nume||(p&&p.nume)||c.id||"")}</b><small>${esc(c.rac74Url||"")}</small></div>
           <div class="ara">
             <button class="btn sm ghost" data-act="synchide" data-id="${esc(c.id||"")}">Ascunde</button>
             <button class="btn sm danger" data-act="syncdel" data-id="${esc(c.id||"")}">Șterge</button>
             <button class="btn sm" data-act="synckeepvis" data-id="${esc(c.id||"")}">Lasă pe site</button>
           </div>
-        </div>`).join(""):`<p class="mut">Niciun produs indisponibil.</p>`}
+        </div>`;
+        }).join(""):`<p class="mut">Niciun produs indisponibil.</p>`}
       </div>
       <div class="panel" style="margin-top:12px">
         <h3 style="margin-top:0">Duplicate / verificări</h3>
