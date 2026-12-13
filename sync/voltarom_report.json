@@ -1,7 +1,7 @@
 {
  "ok": true,
  "source": "voltarom",
- "startedAt": "2026-12-12T11:00:14Z",
+ "startedAt": "2026-12-13T09:05:06Z",
  "dryRun": false,
  "conflicts": [],
  "unavailable": [],
@@ -12,5 +12,5 @@
  "priceFixes": [],
  "priceErrors": [],
  "skipped": "not_midnight_bucharest",
- "finishedAt": "2026-12-12T11:00:14Z"
+ "finishedAt": "2026-12-13T09:05:06Z"
 }
