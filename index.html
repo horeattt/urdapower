@@ -523,7 +523,7 @@ footer a:hover{color:var(--accent)}
   .burger{display:none}
   .tel{width:auto;height:auto;padding:8px 16px;border-radius:999px}
   .tel span{display:inline}
-  .hubs{position:absolute;left:12px;bottom:12px;margin:0;max-width:min(520px,calc(100% - 24px));grid-template-columns:1fr 1fr}
+  .hubs{position:absolute;left:12px;bottom:12px;margin:0;max-width:min(860px,calc(100% - 24px));grid-template-columns:1fr 1fr 1fr}
   .hub-panel{margin:14px auto 0;max-width:min(640px,calc(100% - 32px));position:relative}
   .hero .banner{aspect-ratio:1500/625;object-position:center center;max-height:560px}
   .hero-band{padding:34px 0 40px}
@@ -598,6 +598,7 @@ footer a:hover{color:var(--accent)}
       <div class="hubs" id="hubs">
         <button type="button" class="banner-note" data-act="hub" data-id="vehicule" aria-pressed="false"><i><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M4 17h2M16 17h2M8 17c0-5 2-9 4-11h3l3 5h2"/><path d="M9 11h5"/></svg></i><span><b>Vehicule</b><small>Scutere, tricicluri, trotinete, ATV</small></span></button>
         <button type="button" class="banner-note" data-act="hub" data-id="electro" aria-pressed="false"><i><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="1.5"/><path d="M6 10h12M9 6v2M9 14v3"/></svg></i><span><b>Electrocasnice</b><small>Toate subcategoriile din showroom</small></span></button>
+        <button type="button" class="banner-note" data-act="hub" data-id="promo" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.2c.2-2.4 2-4 4.2-3.4 1.6.4 2.4 1.6 2.2 3.2" stroke="#c0392b" fill="#c0392b"/><path d="M6.2 7.4h12.2v1.5H6.2z" fill="#fff" stroke="#fff"/><circle cx="16.6" cy="4.2" r="1.15" fill="#fff" stroke="#fff"/><path d="M12 9.2l3.4 3.3h-2l2.5 2.8H8.1l2.5-2.8H8.6z"/><path d="M11.1 15.4h1.8V18h-1.8z"/><circle cx="11.1" cy="11.6" r=".55" fill="#e74c3c" stroke="#e74c3c"/><circle cx="13.4" cy="13.5" r=".55" fill="#f1c40f" stroke="#f1c40f"/><circle cx="10.6" cy="14.2" r=".5" fill="#3498db" stroke="#3498db"/></svg></i><span><b>Promoții</b><small>Reduceri la vehicule și electrocasnice</small></span></button>
       </div>
       <div class="hub-panel" id="hubPanel" hidden></div>
     </div>
@@ -1086,7 +1087,8 @@ function migrate(d){
   if(!T.quick4)T.quick4="Service, piese și garanție extinsă";
   if(T.heroImg==null)T.heroImg="";
 }
-const HUB_META={vehicule:{titlu:"Vehicule",sub:"Alege tipul de vehicul"},electro:{titlu:"Electrocasnice",sub:"Alege tipul de electrocasnice"}};
+const HUB_META={vehicule:{titlu:"Vehicule",sub:"Alege tipul de vehicul"},electro:{titlu:"Electrocasnice",sub:"Alege tipul de electrocasnice"},promo:{titlu:"Promoții",sub:"Alege reducerile"}};
+function isPromo(p){return disc(p)>0}
 function catsForHub(hub){return S.cats.filter(c=>(c.hub||"vehicule")===hub)}
 function hubForCat(id){const c=S.cats.find(x=>x.id===id);return c&&c.hub?c.hub:null}
 let HUB=null;
@@ -1604,9 +1606,10 @@ function renderSite(){
 function visibleProducts(){return S.products.filter(p=>p.activ!==false)}
 function renderCats(){
   const vp=visibleProducts();
-  const list=HUB?catsForHub(HUB):S.cats;
-  $("#cats").innerHTML=`<button class="catbtn" data-act="hub" data-id="vehicule">${ICO.scuter}<b>Vehicule</b><small>${vp.filter(p=>hubForCat(p.cat)==="vehicule").length} modele</small></button><button class="catbtn" data-act="hub" data-id="electro">${ICO.electro}<b>Electrocasnice</b><small>${vp.filter(p=>hubForCat(p.cat)==="electro").length} produse</small></button>`+list.map(c=>{const n=vp.filter(p=>p.cat===c.id).length;const u=(c.hub==="electro")?(n===1?"produs":"produse"):(n===1?"model":"modele");return `<button class="catbtn" data-act="cat" data-id="${esc(c.id)}">${ICO[c.ico]||ICO.alt}<b>${esc(c.nume)}</b><small>${n} ${u}</small></button>`}).join("");
-  const chipCats=HUB?catsForHub(HUB):S.cats;
+  const promoN=vp.filter(isPromo).length;
+  const list=HUB==="promo"?[]:(HUB?catsForHub(HUB):S.cats);
+  $("#cats").innerHTML=`<button class="catbtn" data-act="hub" data-id="vehicule">${ICO.scuter}<b>Vehicule</b><small>${vp.filter(p=>hubForCat(p.cat)==="vehicule").length} modele</small></button><button class="catbtn" data-act="hub" data-id="electro">${ICO.electro}<b>Electrocasnice</b><small>${vp.filter(p=>hubForCat(p.cat)==="electro").length} produse</small></button><button class="catbtn" data-act="hub" data-id="promo">${ICO.alt}<b>Promoții</b><small>${promoN} reduceri</small></button>`+list.map(c=>{const n=vp.filter(p=>p.cat===c.id).length;const u=(c.hub==="electro")?(n===1?"produs":"produse"):(n===1?"model":"modele");return `<button class="catbtn" data-act="cat" data-id="${esc(c.id)}">${ICO[c.ico]||ICO.alt}<b>${esc(c.nume)}</b><small>${n} ${u}</small></button>`}).join("");
+  const chipCats=HUB==="promo"?[{id:"promo-vehicule",nume:"Promoții vehicule"},{id:"promo-electro",nume:"Promoții electrocasnice"}]:(HUB?catsForHub(HUB):S.cats);
   $("#chips").innerHTML=[{id:"toate",nume:HUB?"Toate din "+((HUB_META[HUB]||{}).titlu||"hub"):"Toate"},...chipCats].map(c=>`<button class="chip" data-act="${c.id==="toate"&&HUB?"huball":"cat"}" data-id="${esc(c.id==="toate"&&HUB?HUB:c.id)}" aria-pressed="${(c.id==="toate"?F.cat==="toate":F.cat===c.id)}">${esc(c.nume)}</button>`).join("");
   const prices=vp.map(p=>p.pret).filter(Boolean);const mx=Math.max(1000,...prices);const top=Math.ceil(mx/500)*500;
   const r=$("#fmax");r.min=500;r.max=top;r.step=100;if(F.max===null||F.max>top)F.max=top;r.value=F.max;
@@ -1615,7 +1618,12 @@ function renderCats(){
 function filtered(){
   const top=Number($("#fmax").dataset.top);const q=F.q.trim().toLowerCase();
   let l=visibleProducts().filter(p=>{
-    const inCat=F.cat==="toate"?(HUB?hubForCat(p.cat)===HUB:true):p.cat===F.cat;
+    let inCat;
+    if(HUB==="promo"||F.cat==="promo-vehicule"||F.cat==="promo-electro"){
+      if(F.cat==="promo-vehicule")inCat=isPromo(p)&&hubForCat(p.cat)==="vehicule";
+      else if(F.cat==="promo-electro")inCat=isPromo(p)&&hubForCat(p.cat)==="electro";
+      else inCat=isPromo(p);
+    }else inCat=F.cat==="toate"?(HUB?hubForCat(p.cat)===HUB:true):p.cat===F.cat;
     return inCat&&(!F.permis||p.faraPermis)&&(!F.promo||disc(p)>0)&&(F.max>=top||(p.pret&&p.pret<=F.max))&&(!q||(p.nume+" "+catName(p.cat)+" "+(p.desc||"")).toLowerCase().includes(q));
   });
   const inf=v=>v==null?Infinity:v;
@@ -2010,7 +2018,7 @@ let VT_REPORT=null, VT_SECTORS=[], vtBusy=false;
 let STAT_RANGE="week";
 let VIEW_T0=null, VIEW_PID=null;
 let TAB="produse";let pendingImg;
-const TABS=[["produse","Produse"],["rac74","Import RAC74"],["vehicule","Vehicule electrice"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
+const TABS=[["produse","Produse"],["rac74","Import RAC74"],["vehicule","Vehicule electrice"],["promotii","Promoții"],["postari","Postări"],["blog","Blog"],["mesaje","Mesaje"],["statistici","Statistici"],["social","Social media"],["texte","Texte și contact"],["categorii","Categorii"],["rate","Rate"],["backup","Salvare automată"]];
 
 function loginDlg(){
   if(ADMIN){openAdmin();return}
@@ -2312,7 +2320,7 @@ function renderAdmin(){
     const secStats=rep.sectors||{};
     B.innerHTML=`<div class="ahead"><h3>Vehicule electrice</h3><button class="btn sm ghost" data-act="vtreload">Reîncarcă status</button></div>
       <div class="panel">
-        <p style="margin-top:0;line-height:1.5">Sincronizează produse de pe <b>voltarom.ro</b> în hub-ul Vehicule URDA (poză, descriere, cod, preț) — pe clase: scutere, tricicluri, utilitare, ATV, trotinete, biciclete. Designul site-ului nu se schimbă. Update zilnic la 00:00 (Europa/București) + refresh manual aici.</p>
+        <p style="margin-top:0;line-height:1.5">Catalogul de vehicule vine de pe <b>rdbeco.ro</b> (poză, preț, reducere, descriere), în designul URDA. Update zilnic la 00:00 (Europa/București). Produsele se pot edita, ascunde sau șterge; prețul se actualizează de pe sursă.</p>
         <p class="note">Ultima rulare: ${esc(rep.finishedAt||rep.message||"—")}${rep.dryRun?" (dry-run)":""}</p>
       </div>
       <div class="panel" style="margin-top:12px">
@@ -2369,8 +2377,15 @@ function renderAdmin(){
         ${(rep.verifyIssues||[]).length?`<ul>${(rep.verifyIssues||[]).map(v=>`<li>${esc(v.id||"")}: ${esc(v.err||"")}</li>`).join("")}</ul>`:""}
         ${notes.length?`<details style="margin-top:8px"><summary>Toate notificările (${notes.length})</summary><ul>${notes.map(n=>`<li>${esc(n.text||"")}</li>`).join("")}</ul></details>`:""}
       </div>
-      <div class="ahead" style="margin-top:18px"><h3>Produse importate Voltarom</h3><small class="mut">Doar cele cu sursa Voltarom · Vezi / Editează / Ascunde / Șterge</small></div>
-      ${adminProductsByCategoryHtml((S.products||[]).filter(p=>p.source==="voltarom"),"Niciun produs importat din Voltarom încă.")}`;
+      <div class="ahead" style="margin-top:18px"><h3>Produse vehicule</h3><small class="mut">Sursa rdbeco.ro · Vezi / Editează / Ascunde / Șterge</small></div>
+      ${adminProductsByCategoryHtml((S.products||[]).filter(p=>p.source==="rdbeco"||hubForCat(p.cat)==="vehicule"),"Niciun vehicul încă.")}`;
+  }
+  else if(TAB==="promotii"){
+    const list=(S.products||[]).filter(p=>disc(p)>0);
+    B.innerHTML=`<div class="ahead"><h3>Promoții</h3></div><p class="note">Aceleași produse din Vehicule și Electrocasnice care au reducere. Le editezi, ascunzi sau ștergi aici; dispar din promoții când nu mai au preț vechi mai mare.</p>`+
+      (list.map(p=>`<div class="row${p.activ===false?" off":""}"><div class="th">${imgSrc(coverOf(p))?`<img src="${esc(imgSrc(coverOf(p)))}" alt="">`:"fără poză"}</div>
+      <div><b>${esc(p.nume)}</b>${disc(p)?`<span class="tag gr">-${disc(p)}%</span>`:""}<small>${esc(catName(p.cat))} · ${esc(hubForCat(p.cat)==="electro"?"Electrocasnice":"Vehicule")} · ${p.pret?lei(p.pret):"preț la cerere"}</small></div>
+      <div class="ra"><button class="btn sm ghost" data-act="pedit" data-id="${esc(p.id)}">Editează</button><button class="btn sm ghost" data-act="ptoggle" data-id="${esc(p.id)}">${p.activ===false?"Afișează":"Ascunde"}</button><button class="btn sm danger" data-act="del" data-k="products" data-id="${esc(p.id)}">Șterge</button></div></div>`).join("")||`<div class="empty">Nicio promoție.</div>`);
   }
   else if(TAB==="postari"){
     B.innerHTML=`<div class="ahead"><h3>Postări și promoții</h3><button class="btn sm" data-act="nnew">+ Adaugă postare</button></div>`+
@@ -2591,7 +2606,7 @@ document.addEventListener("click",e=>{
   else if(a==="statrange"){STAT_RANGE=id||"week";if(ADMIN)renderAdmin()}
   else if(a==="pnew")prodForm();
   else if(a==="pedit")prodForm(id);
-  else if(a==="ptoggle"){const p=S.products.find(x=>x.id===id);p.activ=p.activ===false;save(false);renderAdmin()}
+  else if(a==="ptoggle"){const p=S.products.find(x=>x.id===id);p.activ=p.activ===false;if(p.activ===false)p.keepHidden=true;else delete p.keepHidden;save(false);renderAdmin()}
   else if(a==="pup"){const i=+el.dataset.i;[S.products[i-1],S.products[i]]=[S.products[i],S.products[i-1]];save(false);renderAdmin()}
   else if(a==="nnew")postForm();
   else if(a==="nedit")postForm(id);

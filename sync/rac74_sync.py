@@ -460,6 +460,17 @@ def scrape_product(
         m = re.search(r'class="price-normal"[^>]*>([^<]+)', html, re.I)
         if m:
             pret = parse_price(m.group(1))
+    pret_vechi = None
+    old_m = re.search(r'class="price-old"[^>]*>([^<]+)', html, re.I)
+    new_m = re.search(r'class="price-new"[^>]*>([^<]+)', html, re.I)
+    if new_m:
+        new_pret = parse_price(new_m.group(1))
+        if new_pret is not None:
+            pret = new_pret
+    if old_m:
+        pret_vechi = parse_price(old_m.group(1))
+    if pret_vechi is not None and pret is not None and pret_vechi <= pret:
+        pret_vechi = None
 
     stoc = "in_stoc"
     if re.search(r"product-stock[^>]*(out-of-stock|unavailable)", html, re.I) or re.search(
@@ -585,6 +596,7 @@ def scrape_product(
         "rac74Cod": cod,
         "nume": title,
         "pret": pret,
+        "pretVechi": pret_vechi,
         "desc": clip_desc(desc),
         "dotari": "",
         "stoc": stoc,
@@ -1035,6 +1047,7 @@ def merge_sector(
                 # Prețul de pe RAC74 e sursa de adevăr la comandă — îl aliniem mereu
                 if remote.get("pret") is not None:
                     existing["pret"] = remote["pret"]
+                existing["pretVechi"] = remote.get("pretVechi")
                 conflicts += 1
                 report.setdefault("conflicts", []).append(
                     {
@@ -1049,11 +1062,17 @@ def merge_sector(
             if not rac_changed and not seb_edited:
                 skipped += 1
                 existing["rac74Missing"] = False
+                existing["pretVechi"] = remote.get("pretVechi")
+                if remote.get("pret") is not None:
+                    existing["pret"] = remote["pret"]
                 continue
 
             if seb_edited and not rac_changed:
                 skipped += 1
                 existing["rac74Missing"] = False
+                existing["pretVechi"] = remote.get("pretVechi")
+                if remote.get("pret") is not None:
+                    existing["pret"] = remote["pret"]
                 continue
 
             # auto update from rac74
@@ -1067,6 +1086,7 @@ def merge_sector(
                 existing["img"] = imgs[0]
             existing["nume"] = remote["nume"]
             existing["pret"] = remote["pret"]
+            existing["pretVechi"] = remote.get("pretVechi")
             existing["desc"] = remote["desc"]
             existing["cat"] = cat_id
             existing["rac74Cod"] = remote.get("rac74Cod")
@@ -1096,7 +1116,7 @@ def merge_sector(
                     "nume": remote["nume"],
                     "cat": cat_id,
                     "pret": remote["pret"],
-                    "pretVechi": None,
+                    "pretVechi": remote.get("pretVechi"),
                     "spec": "",
                     "putere": None,
                     "autonomie": None,
