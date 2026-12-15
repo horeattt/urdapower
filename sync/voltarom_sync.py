@@ -793,8 +793,10 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    # Catalogul de vehicule vine din rdbeco.ro. Importul Voltarom nu mai rulează singur.
+    # Jobul programat cheamă acest fișier. Catalogul de vehicule vine din rdbeco.ro.
     if os.environ.get("VOLTAROM_FORCE") != "1":
-        print("Voltarom sync oprit: vehiculele se actualizează din rdbeco.ro")
+        import runpy
+        print("Actualizare vehicule din rdbeco.ro")
+        runpy.run_path(str(Path(__file__).with_name("rdbeco_sync.py")), run_name="__main__")
         raise SystemExit(0)
     raise SystemExit(main(sys.argv[1:]))
