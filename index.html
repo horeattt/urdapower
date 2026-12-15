@@ -1218,7 +1218,63 @@ async function sha1Short(bytes){
   const dig=await crypto.subtle.digest("SHA-1",bytes);
   return Array.from(new Uint8Array(dig)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,10);
 }
+async function putGithubFileViaGitData(path, contentB64, message, token){
+  /* Git Data API (blob/tree/commit/ref) — evită limita practică ~1MB a Contents API */
+  const base="https://api.github.com/repos/horeattt/urdapower";
+  const headers={Accept:"application/vnd.github+json","Content-Type":"application/json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
+  async function jfetch(url,opts){
+    const r=await fetch(url,{...opts,headers:{...headers,...((opts&&opts.headers)||{})},cache:"no-store"});
+    let body=null;
+    try{body=await r.json()}catch(e){body=null}
+    return {r,body};
+  }
+  try{
+    const ref=await jfetch(base+"/git/ref/heads/main");
+    if(ref.r.status===401||ref.r.status===403)return {ok:false,err:"Token invalid sau fără drept de scriere. Redeschide linkul de activare."};
+    if(!ref.r.ok||!ref.body||!ref.body.object||!ref.body.object.sha)return {ok:false,err:"Nu am putut citi ramura main ("+ref.r.status+")."};
+    const headSha=ref.body.object.sha;
+    const commit=await jfetch(base+"/git/commits/"+headSha);
+    if(!commit.r.ok||!commit.body||!commit.body.tree||!commit.body.tree.sha)return {ok:false,err:"Nu am putut citi commit-ul curent ("+commit.r.status+")."};
+    const baseTree=commit.body.tree.sha;
+    const blob=await jfetch(base+"/git/blobs",{method:"POST",body:JSON.stringify({content:contentB64,encoding:"base64"})});
+    if(blob.r.status===401||blob.r.status===403)return {ok:false,err:"Token respins de GitHub. Redeschide linkul de activare."};
+    if(!blob.r.ok||!blob.body||!blob.body.sha){
+      const detail=(blob.body&&blob.body.message)||"";
+      return {ok:false,err:"Nu am putut crea blob-ul ("+blob.r.status+"). "+detail};
+    }
+    const tree=await jfetch(base+"/git/trees",{method:"POST",body:JSON.stringify({
+      base_tree:baseTree,
+      tree:[{path:path,mode:"100644",type:"blob",sha:blob.body.sha}]
+    })});
+    if(!tree.r.ok||!tree.body||!tree.body.sha){
+      const detail=(tree.body&&tree.body.message)||"";
+      return {ok:false,err:"Nu am putut actualiza tree-ul ("+tree.r.status+"). "+detail};
+    }
+    const created=await jfetch(base+"/git/commits",{method:"POST",body:JSON.stringify({
+      message:message||("Upload "+path),
+      tree:tree.body.sha,
+      parents:[headSha]
+    })});
+    if(!created.r.ok||!created.body||!created.body.sha){
+      const detail=(created.body&&created.body.message)||"";
+      return {ok:false,err:"Nu am putut crea commit-ul ("+created.r.status+"). "+detail};
+    }
+    const upd=await jfetch(base+"/git/refs/heads/main",{method:"PATCH",body:JSON.stringify({sha:created.body.sha,force:false})});
+    if(upd.r.ok)return {ok:true};
+    if(upd.r.status===422||upd.r.status===409)return {ok:false,err:"Conflict la publicare. Așteaptă 1 secundă și apasă Salvează din nou."};
+    if(upd.r.status===401||upd.r.status===403)return {ok:false,err:"Token respins de GitHub. Redeschide linkul de activare."};
+    const detail=(upd.body&&upd.body.message)||"";
+    return {ok:false,err:"Publicarea a eșuat la actualizarea branch-ului ("+upd.r.status+"). "+detail};
+  }catch(e){
+    return {ok:false,err:"Eroare de rețea la publicare. Încearcă alt browser sau dezactivează AdBlock pe urdapower.ro."};
+  }
+}
 async function putGithubFile(path, contentB64, message, token){
+  /* Fișiere mari (ex. content.json) → Git Data API; restul → Contents API */
+  const approxBytes=Math.floor(String(contentB64||"").length*0.75);
+  if(approxBytes>850000||path==="content.json"){
+    return putGithubFileViaGitData(path, contentB64, message, token);
+  }
   const api="https://api.github.com/repos/horeattt/urdapower/contents/"+path;
   const headers={Accept:"application/vnd.github+json","Content-Type":"application/json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
   async function fetchSha(){
@@ -1246,6 +1302,10 @@ async function putGithubFile(path, contentB64, message, token){
       lastDetail=detail;
       if(/is the same as/i.test(detail))return {ok:true};
       if(pr.status===401||pr.status===403)return {ok:false,err:"Token respins de GitHub. Redeschide linkul de activare."};
+      /* Dacă Contents API refuză fișierul mare, fallback pe Git Data */
+      if(pr.status===413||(pr.status===422&&/too large|size limit|maximum|1 MB|1MB/i.test(detail))){
+        return putGithubFileViaGitData(path, contentB64, message, token);
+      }
       const shaConflict=pr.status===409||pr.status===422||/does not match/i.test(detail);
       if(shaConflict&&attempt<3){
         await new Promise(r=>setTimeout(r,200+attempt*250));
@@ -1326,15 +1386,15 @@ async function publishToGitHub(contentStr){
   if((payload.products||[]).length<50){
     return {ok:false,err:"PUBLICARE BLOCATĂ: catalog prea mic ("+(payload.products||[]).length+" produse). Verifică legătura cu serverul."};
   }
-  /* Compact JSON — Contents API acceptă max ~1MB fișier (nu lungimea base64) */
+  /* Compact JSON — content.json e publicat prin Git Data API (peste ~1MB) */
   const publishStr=JSON.stringify(pubSnapshot(payload));
   const rawBytes=utf8ByteLength(publishStr);
-  if(rawBytes>980000){
-    return {ok:false,err:"Catalogul e prea mare pentru API GitHub ("+Math.round(rawBytes/1024)+" KB). Publică fără poze noi în base64 — doar fișiere media/ — sau contactează suportul."};
+  if(rawBytes>20*1024*1024){
+    return {ok:false,err:"Catalogul e prea mare ("+Math.round(rawBytes/1024)+" KB). Șterge pozele rămase în base64 (data:image) și salvează din nou — trebuie doar fișiere media/."};
   }
   let contentB64;
   try{contentB64=utf8ToBase64(publishStr)}
-  catch(e){return {ok:false,err:"Conținutul e prea mare pentru publicare. Folosește poze mai mici."}}
+  catch(e){return {ok:false,err:"Conținutul e prea mare pentru publicare. Folosește poze mai mici (fișiere media/, nu base64)."}}
   const put=await putGithubFile("content.json", contentB64, "Actualizare automată site URDA Power Center", token);
   if(!put.ok)return put;
   const mediaPaths=[];
