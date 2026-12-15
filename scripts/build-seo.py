@@ -121,7 +121,7 @@ Sitemap: {BASE}/sitemap.xml
         f"- Sitemap: {BASE}/sitemap.xml",
         f"- Contact: {texts.get('telefon','')} · {texts.get('email','')}",
         f"- Adresă: {texts.get('adresa','')}",
-        f"- Partener: {texts.get('partener','Partener Voltarom')}",
+        f"- Partener: {texts.get('partener','Partener RDB & RTS')}",
         "",
         "## Despre",
         (texts.get("despre") or "").strip() or "Showroom URDA Power Center.",
